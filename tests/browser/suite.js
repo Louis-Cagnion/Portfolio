@@ -49,6 +49,7 @@ import { runProjects } from './projects.js';
 import { runSkills } from './skills.js';
 import { runSkillsLandscape } from './skills-landscape.js';
 import { runProjectsLandscape } from './projects-landscape.js';
+import { runContactLandscape } from './contact-landscape.js';
 import { runJourney } from './journey.js';
 import { runFitWords } from './fit-words.js';
 import { runNarrow } from './narrow.js';
@@ -475,6 +476,7 @@ async function main() {
     if (groups.includes('paysage')) {
       await scenario('paysage (compétences)', runSkillsLandscape);
       await scenario('paysage (projets)', runProjectsLandscape);
+      await scenario('paysage (contact)', runContactLandscape);
     }
   } catch (error) {
     skip({ group: 'Suite', section: null }, ['suite'], `erreur interne : ${errorText(error)}`);
