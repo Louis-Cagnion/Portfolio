@@ -30,7 +30,7 @@ The site is a single page with five sections, shown one at a time over an animat
 | Projects | Four star systems, one planet per project (professional, personal, school and the 42 piscine). Zooming into a system shows its projects; a planet opens a side sheet with details and links. |
 | Contact | A golden record: its label copies the email address and each groove leads to a network. |
 
-The Skills section links to [Devpedia](https://louis-cagnion.github.io/Devpedia/) for a more detailed view of each technology, and a linked project in a skill panel jumps straight to its planet in the Projects section.
+The Skills section links to [Devpedia](https://louis-cagnion.github.io/Devpedia/) for a more detailed view of each technology and to the [Solo_leveling](https://louis-cagnion.github.io/Solo_leveling/) dashboard for the measured progress, and a linked project in a skill panel jumps straight to its planet in the Projects section.
 
 ## Features
 

@@ -222,6 +222,7 @@ const LOCALE = record({
     bodies: byLevel,
     legendItem: label,
     link,
+    progress: link,
     groups: list(record({
       id,
       title: label,

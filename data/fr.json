@@ -224,6 +224,11 @@
       "label": "Devpedia",
       "href": "https://louis-cagnion.github.io/Devpedia/"
     },
+    "progress": {
+      "intro": "et suivre ma progression mesurée sur",
+      "label": "Solo_leveling",
+      "href": "https://louis-cagnion.github.io/Solo_leveling/"
+    },
     "groups": [
       {
         "id": "languages",
