@@ -49,19 +49,34 @@ function buildLegend() {
 }
 
 /**
- * @brief Phrase du lien Devpedia : l'introduction, une espace, le lien, un point final.
+ * @brief Phrase des liens (Devpedia, puis le tableau de bord) : pour chacun l'introduction,
+ *   une espace et le lien ; une virgule les sépare et un point termine la phrase.
  *
- * @returns {{ node: HTMLElement, intro: Text, anchor: HTMLAnchorElement }} la phrase, son
- *   introduction et son lien, textes vides jusqu'au premier update
+ * @returns {{
+ *   node: HTMLElement,
+ *   links: { intro: Text, anchor: HTMLAnchorElement }[],
+ * }} la phrase et, pour chaque lien, son introduction et son ancre, textes vides jusqu'au
+ *   premier update
  */
 function buildLink() {
-  const intro = document.createTextNode('');
-  const anchor = el('a', { target: '_blank', rel: 'noopener' });
-  const dot = document.createTextNode('.'); // point final en dur : la donnée n'en porte pas
+  const links = [0, 1].map(() => ({
+    intro: document.createTextNode(''),
+    anchor: el('a', { target: '_blank', rel: 'noopener' }),
+  }));
+  // virgule et point en dur : la donnée n'en porte pas
+  const [first, second] = links;
   return {
-    node: el('p', { class: 'devpedia' }, intro, anchor, dot),
-    intro,
-    anchor,
+    node: el(
+      'p',
+      { class: 'devpedia' },
+      first.intro,
+      first.anchor,
+      document.createTextNode(', '),
+      second.intro,
+      second.anchor,
+      document.createTextNode('.'),
+    ),
+    links,
   };
 }
 
@@ -151,15 +166,18 @@ export function mount(root) {
     fit();
   };
 
-  /** Phrase Devpedia : une chaîne absente est signalée, jamais inventée. */
+  /** Phrase des liens : une chaîne absente est signalée, jamais inventée. */
   const translateLink = () => {
-    const { link } = state.skills;
-    for (const key of ['intro', 'label', 'href'])
-      if (typeof link?.[key] !== 'string')
-        console.error(`skills : chaîne absente skills.link.${key}`);
-    parts.link.intro.data = `${link?.intro ?? ''} `;
-    parts.link.anchor.textContent = link?.label ?? '';
-    parts.link.anchor.setAttribute('href', link?.href ?? '');
+    ['link', 'progress'].forEach((name, i) => {
+      const entry = state.skills[name];
+      const { intro, anchor } = parts.link.links[i];
+      for (const key of ['intro', 'label', 'href'])
+        if (typeof entry?.[key] !== 'string')
+          console.error(`skills : chaîne absente skills.${name}.${key}`);
+      intro.data = `${entry?.intro ?? ''} `;
+      anchor.textContent = entry?.label ?? '';
+      anchor.setAttribute('href', entry?.href ?? '');
+    });
   };
 
   /** Légende, aide et chapeau dans la langue affichée. */
