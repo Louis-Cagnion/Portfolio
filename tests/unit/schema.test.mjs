@@ -423,3 +423,19 @@ describe('validateLocale : tableau de 10 000 chaînes', () => {
     );
   });
 });
+
+describe('validateLocale : lien du tableau de bord (skills.progress)', () => {
+  test('clé absente : skills.progress est nommé', async () => {
+    const validateLocale = await load();
+    const copy = clone(valid);
+    delete copy.skills.progress;
+    assert.deepEqual(validateLocale(copy), ['skills.progress']);
+  });
+
+  test('adresse qui n\'est pas en https : skills.progress.href est nommé', async () => {
+    const validateLocale = await load();
+    const copy = clone(valid);
+    copy.skills.progress.href = 'http://example.com/suivi';
+    assert.deepEqual(validateLocale(copy), ['skills.progress.href']);
+  });
+});

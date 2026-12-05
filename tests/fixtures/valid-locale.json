@@ -89,6 +89,7 @@
     },
     "legendItem": "{body} : {level}",
     "link": { "intro": "Mes notes :", "label": "Devpedia", "href": "https://example.com/dev" },
+    "progress": { "intro": "et mon suivi :", "label": "Suivi", "href": "https://example.com/suivi" },
     "groups": [
       {
         "id": "languages", "title": "Langages de programmation", "short": "Langages",
