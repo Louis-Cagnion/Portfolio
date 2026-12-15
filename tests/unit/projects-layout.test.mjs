@@ -2,30 +2,20 @@
 Contrat testé : js/sections/projects-layout.js (placement des planètes de Projets).
 Module pur, sans accès au DOM. Valeurs de la maquette validée (historique git, a49d2a5).
   planetSize(project) -> 7 + min(6, 1.4 x nombre de blocs) (text et list comptés) ;
-  systemRadii(systemId, { phone, maxRadius }) -> rayons des orbites :
-    - 'piscine' bureau : [0.28, 0.46, 0.64, 0.82, 1] x maxRadius ;
-    - 'piscine' téléphone : [43, 83, 123] (pixels d'écran, maxRadius ignoré) ;
-    - tout autre système : [72, 120, 168] ;
-  planetSlots(system, { phone, systemIndex, maxRadius }) ->
+  systemRadii(systemId, { phone }) -> [72, 120, 168] pour tout système, Piscine comprise,
+    au bureau comme au téléphone, sans rayon maximal à fournir (maxRadius sans effet) ;
+  planetSlots(system, { phone, systemIndex }) ->
     [{ id, ring, radius, angle, size }],
-    un élément par projet, dans l'ordre ; angle = angle initial + systemIndex (défaut 0) :
-    - hors Piscine : ring = j % 3, angle = j x 2.4 + systemIndex (bureau et téléphone) ;
-    - Piscine bureau : 5 orbites de 2, 4, 4, 5, 5 planètes, décalages [1.1, 3.59, 4.46,
-      5.18, 0.71], cases triées par angle de base, le module j prend la case j ;
-    - Piscine téléphone : 3, 6 et 11 planètes, couples [ring, angle] figés (PHONE_SLOTS) ;
-    - Piscine hors de 20 projets : lève, ou renvoie un élément fini par projet ;
-    - taille : hors Piscine, planetSize du projet ; Piscine, bureau et téléphone :
-      8.4 + (13 - 8.4) x rang / (n - 1), n = 20, rang (0 à n - 1) du projet classé par
-      longueur croissante (somme de block.html, ou de items.join('') en liste), à égalité
-      le premier de system.projects d'abord ;
+    un élément par projet, dans l'ordre ; pour tout système, Piscine comprise, quel que soit
+    le nombre de projets et le mode : ring = j % 3, angle = j x 2.4 + systemIndex (défaut 0),
+    size = planetSize du projet (la longueur des textes n'y entre jamais) ;
+  le module n'exporte plus aucun identifiant de système (PISCINE_ID retiré) ;
   splitTitle(title) -> [title] sans espace, sinon coupe à l'espace le plus proche du
     milieu (à égalité le premier), l'espace supprimé ;
-  nearestPlanet(point, planets, hitRadius = HIT_RADIUS = 22) -> la planète au centre le
-    plus proche, à une distance STRICTEMENT inférieure à hitRadius (égalité : la première),
-    sinon null.
-Position, anneau, rayon et angle ne dépendent que de `id` et de l'ordre des projets, jamais
-des textes ni de la langue ; seule la taille de la Piscine dépend des longueurs de ses textes.
-Taille de la Piscine (par rang de longueur) : projects-layout-sizes.test.mjs.
+  nearestPlanet et HIT_RADIUS n'existent plus (toucher au centre le plus proche, propre à
+    l'ancienne Piscine sur téléphone).
+Position, anneau, rayon, angle et taille ne dépendent que de l'ordre des projets et de leur
+nombre de blocs, jamais des textes, de la langue ni de l'identifiant du système.
 Lancer : node --test (depuis la racine du dépôt).
 */
 import { test, describe } from 'node:test';
@@ -33,13 +23,11 @@ import assert from 'node:assert/strict';
 import { clone, deepFreeze, importModule, readLocale } from '../helpers.mjs';
 
 const EPS = 1e-9;
-const TAU = 2 * Math.PI;
-const MAX_RADIUS = 215;
 const LANGS = ['fr', 'en'];
 
 const load = async () => {
   const mod = await importModule('js/sections/projects-layout.js');
-  const names = ['planetSize', 'systemRadii', 'planetSlots', 'splitTitle', 'nearestPlanet'];
+  const names = ['planetSize', 'systemRadii', 'planetSlots', 'splitTitle'];
   for (const name of names) {
     assert.equal(typeof mod[name], 'function', `projects-layout.js doit exporter ${name}`);
   }
@@ -71,34 +59,6 @@ const makeSystem = (id, count) => ({
   intro: 'Introduction',
   projects: Array.from({ length: count }, (_, j) => makeProject(`${id}-${j}`, (j % 6) + 1)),
 });
-
-// Valeurs attendues figées : géométrie de la Piscine téléphone.
-const PHONE_SLOTS = [
-  [2, 4.42], [2, 4.995], [1, 6.059], [2, 1.875], [1, 3.043], [2, 5.448], [2, 1.296],
-  [0, 1.113], [2, 0.444], [2, 0.902], [2, 0.007], [1, 1.565], [1, 3.903], [1, 0.659],
-  [0, 3.428], [2, 5.82], [2, 3.49], [1, 2.253], [0, 5.268], [2, 2.661],
-];
-const PHONE_RINGS = [43, 83, 123];
-const DESK_COUNTS = [2, 4, 4, 5, 5];
-const DESK_OFFSETS = [1.1, 3.59, 4.46, 5.18, 0.71];
-const DESK_RATIOS = [0.28, 0.46, 0.64, 0.82, 1];
-
-// Sorties sans la taille de la Piscine, seule taille qui dépend de la langue.
-const sansTaillePiscine = (slots, system) => {
-  if (system.id !== 'piscine') return slots;
-  return slots.map(({ size, ...reste }) => reste);
-};
-
-// Cases de la Piscine bureau, recalculées depuis le contrat : [ring, angle de base] triés.
-function deskSlots() {
-  const slots = [];
-  DESK_COUNTS.forEach((count, ring) => {
-    for (let m = 0; m < count; m++) {
-      slots.push([ring, (DESK_OFFSETS[ring] + (m * TAU) / count) % TAU]);
-    }
-  });
-  return slots.sort((a, b) => a[1] - b[1]);
-}
 
 describe('planetSize', () => {
   test('1 bloc : 8,4', async () => {
@@ -159,54 +119,21 @@ describe('planetSize', () => {
 });
 
 describe('systemRadii', () => {
-  test('Piscine bureau : rapports x maxRadius', async () => {
+  test('tous les systèmes, Piscine comprise : [72, 120, 168], sans maxRadius', async () => {
     const { systemRadii } = await load();
-    nearAll(
-      systemRadii('piscine', { phone: false, maxRadius: MAX_RADIUS }),
-      DESK_RATIOS.map(k => k * MAX_RADIUS),
-      'rayons',
-    );
-    nearAll(
-      systemRadii('piscine', { phone: false, maxRadius: 100 }),
-      [28, 46, 64, 82, 100],
-      'rayons à 100',
-    );
-  });
-
-  test('Piscine téléphone : [43, 83, 123], maxRadius ignoré', async () => {
-    const { systemRadii } = await load();
-    for (const maxRadius of [MAX_RADIUS, 1, undefined, NaN]) {
-      nearAll(systemRadii('piscine', { phone: true, maxRadius }), PHONE_RINGS, 'rayons');
-    }
-  });
-
-  test('autres systèmes : [72, 120, 168] au bureau et au téléphone', async () => {
-    const { systemRadii } = await load();
-    for (const id of ['pro', 'perso', 'school']) {
+    for (const id of ['pro', 'perso', 'school', 'piscine']) {
       for (const phone of [false, true]) {
-        nearAll(systemRadii(id, { phone, maxRadius: MAX_RADIUS }), [72, 120, 168], id);
+        nearAll(systemRadii(id, { phone }), [72, 120, 168], `${id}, phone ${phone}`);
       }
     }
   });
 
-  test('autres systèmes : maxRadius absent ou invalide sans effet', async () => {
+  test('maxRadius fourni, absent ou invalide : sans effet', async () => {
     const { systemRadii } = await load();
-    nearAll(systemRadii('pro', { phone: false }), [72, 120, 168], 'sans maxRadius');
-    nearAll(systemRadii('school', { phone: false, maxRadius: NaN }), [72, 120, 168], 'NaN');
-  });
-
-  test('Piscine bureau, maxRadius invalide : lève, ou rayons finis positifs', async () => {
-    const { systemRadii } = await load();
-    const invalid = [NaN, Infinity, -Infinity, 0, -5, undefined];
-    for (const maxRadius of invalid) {
-      try {
-        const radii = systemRadii('piscine', { phone: false, maxRadius });
-        assert.ok(radii.length > 0, `maxRadius ${maxRadius} : liste vide`);
-        for (const r of radii) {
-          assert.ok(Number.isFinite(r) && r > 0, `maxRadius ${maxRadius} : rayon ${r}`);
-        }
-      } catch (error) {
-        assert.notEqual(error.name, 'AssertionError', error.message);
+    for (const id of ['school', 'piscine']) {
+      for (const maxRadius of [215, 100, NaN, 0, -5, undefined]) {
+        const radii = systemRadii(id, { phone: false, maxRadius });
+        nearAll(radii, [72, 120, 168], `${id}, maxRadius ${maxRadius}`);
       }
     }
   });
@@ -271,125 +198,46 @@ describe('planetSlots, hors Piscine', () => {
   });
 });
 
-describe('planetSlots, Piscine bureau', () => {
-  test('20 cases : orbites de 2, 4, 4, 5 et 5 planètes', async () => {
-    const { planetSlots } = await load();
-    const system = makeSystem('piscine', 20);
-    const slots = planetSlots(system, { phone: false, maxRadius: MAX_RADIUS });
-    const perRing = [0, 1, 2, 3, 4].map(r => slots.filter(s => s.ring === r).length);
-    assert.deepEqual(perRing, DESK_COUNTS);
+describe('planetSlots, la Piscine suit la disposition commune', () => {
+  test('le module n\'exporte aucun identifiant de système', async () => {
+    const mod = await load();
+    assert.equal('PISCINE_ID' in mod, false);
   });
 
-  test('angle de base et orbite de chaque case, triés par angle croissant', async () => {
+  test('ring = j % 3, angle = j x 2.4, rayons communs, quel que soit le nombre', async () => {
     const { planetSlots } = await load();
-    const system = makeSystem('piscine', 20);
-    const slots = planetSlots(system, { phone: false, maxRadius: MAX_RADIUS });
-    const expected = deskSlots();
-    slots.forEach((slot, j) => {
-      assert.equal(slot.id, system.projects[j].id);
-      assert.equal(slot.ring, expected[j][0], `orbite ${j}`);
-      near(slot.angle, expected[j][1], `angle ${j}`);
-      near(slot.radius, DESK_RATIOS[expected[j][0]] * MAX_RADIUS, `rayon ${j}`);
-    });
-  });
-
-  test('les angles de base sont croissants', async () => {
-    const { planetSlots } = await load();
-    const system = makeSystem('piscine', 20);
-    const slots = planetSlots(system, { phone: false, maxRadius: MAX_RADIUS });
-    for (let j = 1; j < slots.length; j++) {
-      assert.ok(slots[j].angle >= slots[j - 1].angle, `angle ${j} avant l'angle ${j - 1}`);
-    }
-  });
-
-  test('systemIndex 3 : angle de base + 3', async () => {
-    const { planetSlots } = await load();
-    const system = makeSystem('piscine', 20);
-    const slots = planetSlots(system, { phone: false, systemIndex: 3, maxRadius: MAX_RADIUS });
-    const expected = deskSlots();
-    slots.forEach((slot, j) => near(slot.angle, expected[j][1] + 3, `angle ${j}`));
-  });
-
-  test('maxRadius change les rayons proportionnellement', async () => {
-    const { planetSlots } = await load();
-    const system = makeSystem('piscine', 20);
-    const small = planetSlots(system, { phone: false, maxRadius: 100 });
-    const large = planetSlots(system, { phone: false, maxRadius: 200 });
-    small.forEach((slot, j) => {
-      near(large[j].radius, slot.radius * 2, `rayon ${j}`);
-      assert.equal(large[j].ring, slot.ring);
-    });
-  });
-});
-
-describe('planetSlots, Piscine téléphone', () => {
-  test('anneaux de 3, 6 et 11 planètes', async () => {
-    const { planetSlots } = await load();
-    const slots = planetSlots(makeSystem('piscine', 20), { phone: true });
-    const perRing = [0, 1, 2].map(r => slots.filter(s => s.ring === r).length);
-    assert.deepEqual(perRing, [3, 6, 11]);
-  });
-
-  test('couples [anneau, angle] et rayons figés', async () => {
-    const { planetSlots } = await load();
-    const system = makeSystem('piscine', 20);
-    const slots = planetSlots(system, { phone: true });
-    slots.forEach((slot, j) => {
-      assert.equal(slot.id, system.projects[j].id);
-      assert.equal(slot.ring, PHONE_SLOTS[j][0], `anneau ${j}`);
-      near(slot.angle, PHONE_SLOTS[j][1], `angle ${j}`);
-      near(slot.radius, PHONE_RINGS[PHONE_SLOTS[j][0]], `rayon ${j}`);
-    });
-  });
-
-  test('maxRadius ignoré, systemIndex 2 ajouté aux angles', async () => {
-    const { planetSlots } = await load();
-    const system = makeSystem('piscine', 20);
-    const slots = planetSlots(system, { phone: true, systemIndex: 2, maxRadius: 999 });
-    slots.forEach((slot, j) => {
-      near(slot.angle, PHONE_SLOTS[j][1] + 2, `angle ${j}`);
-      near(slot.radius, PHONE_RINGS[PHONE_SLOTS[j][0]], `rayon ${j}`);
-    });
-  });
-
-  /* Zones de toucher de 44 px (2 x 22) disjointes ; la maquette mesure 45,4 px au plus bas. */
-  test('toutes les planètes sont à 44 px au moins les unes des autres', async () => {
-    const { planetSlots } = await load();
-    const slots = planetSlots(makeSystem('piscine', 20), { phone: true });
-    for (const phase of [0, 1.3, 4.1]) {
-      const points = slots.map(({ radius, angle }) => [
-        radius * Math.cos(angle + phase),
-        radius * Math.sin(angle + phase),
-      ]);
-      for (let a = 0; a < points.length; a++) {
-        for (let b = a + 1; b < points.length; b++) {
-          const d = Math.hypot(points[a][0] - points[b][0], points[a][1] - points[b][1]);
-          assert.ok(d >= 44, `planètes ${a} et ${b} à ${d.toFixed(2)} px (phase ${phase})`);
-        }
-      }
-    }
-  });
-});
-
-describe('planetSlots, Piscine hors de 20 projets', () => {
-  test('lève (nombre reçu nommé) ou renvoie un élément fini par projet', async () => {
-    const { planetSlots } = await load();
-    for (const count of [0, 1, 19, 21, 40]) {
+    for (const count of [0, 1, 8, 20]) {
       for (const phone of [false, true]) {
         const system = makeSystem('piscine', count);
-        try {
-          const slots = planetSlots(system, { phone, maxRadius: MAX_RADIUS });
-          assert.equal(slots.length, count, `${count} projets`);
-          for (const slot of slots) {
-            for (const key of ['ring', 'radius', 'angle', 'size']) {
-              assert.ok(Number.isFinite(slot[key]), `${count} projets : ${key} ${slot[key]}`);
-            }
-          }
-        } catch (error) {
-          assert.notEqual(error.name, 'AssertionError', error.message);
-          assert.match(error.message, new RegExp(`\\b${count}\\b`), 'message sans le nombre');
-        }
+        const slots = planetSlots(system, { phone });
+        assert.equal(slots.length, count, `${count} projets`);
+        slots.forEach((slot, j) => {
+          assert.equal(slot.id, system.projects[j].id);
+          assert.equal(slot.ring, j % 3, `anneau ${j}`);
+          near(slot.angle, j * 2.4, `angle ${j}`);
+          near(slot.radius, [72, 120, 168][j % 3], `rayon ${j}`);
+        });
       }
+    }
+  });
+
+  test('systemIndex s\'ajoute à l\'angle', async () => {
+    const { planetSlots } = await load();
+    const system = makeSystem('piscine', 8);
+    planetSlots(system, { phone: true, systemIndex: 3 }).forEach((slot, j) => {
+      near(slot.angle, j * 2.4 + 3, `angle ${j}`);
+    });
+  });
+
+  test('size = planetSize du projet, jamais la longueur de son texte', async () => {
+    const { planetSlots, planetSize } = await load();
+    const system = makeSystem('piscine', 8);
+    system.projects[2].blocks[0].html = 'y'.repeat(900);
+    system.projects[5].blocks[0].html = '';
+    for (const phone of [false, true]) {
+      planetSlots(system, { phone }).forEach((slot, j) => {
+        near(slot.size, planetSize(system.projects[j]), `taille ${j}`);
+      });
     }
   });
 });
@@ -402,7 +250,7 @@ describe('planetSlots, données réelles', () => {
       assert.deepEqual(systems.map(s => s.id), ['pro', 'perso', 'school', 'piscine']);
       systems.forEach((system, systemIndex) => {
         for (const phone of [false, true]) {
-          const options = { phone, systemIndex, maxRadius: MAX_RADIUS };
+          const options = { phone, systemIndex };
           const slots = planetSlots(system, options);
           const radii = systemRadii(system.id, options);
           assert.deepEqual(slots.map(s => s.id), system.projects.map(p => p.id));
@@ -419,30 +267,27 @@ describe('planetSlots, données réelles', () => {
       });
     });
 
-    test(`${lang} : la Piscine compte 20 planètes`, () => {
+    test(`${lang} : la Piscine compte 8 planètes`, () => {
       const piscine = readLocale(lang).projects.systems.find(s => s.id === 'piscine');
-      assert.equal(piscine.projects.length, 20);
+      assert.equal(piscine.projects.length, 8);
     });
   }
 });
 
 describe('planetSlots, indépendance de la langue', () => {
-  test('fr et en donnent les mêmes sorties, hors taille de la Piscine', async () => {
+  test('fr et en donnent les mêmes sorties', async () => {
     const { planetSlots } = await load();
     const fr = readLocale('fr').projects.systems;
     const en = readLocale('en').projects.systems;
     fr.forEach((system, systemIndex) => {
       for (const phone of [false, true]) {
-        const options = { phone, systemIndex, maxRadius: MAX_RADIUS };
-        assert.deepEqual(
-          sansTaillePiscine(planetSlots(system, options), system),
-          sansTaillePiscine(planetSlots(en[systemIndex], options), en[systemIndex]),
-        );
+        const options = { phone, systemIndex };
+        assert.deepEqual(planetSlots(system, options), planetSlots(en[systemIndex], options));
       }
     });
   });
 
-  test('textes réécrits : sorties inchangées, hors taille de la Piscine', async () => {
+  test('textes réécrits : sorties inchangées', async () => {
     const { planetSlots } = await load();
     const systems = readLocale('fr').projects.systems;
     systems.forEach((system, systemIndex) => {
@@ -459,11 +304,8 @@ describe('planetSlots, indépendance de la langue', () => {
         }
       }
       for (const phone of [false, true]) {
-        const options = { phone, systemIndex, maxRadius: MAX_RADIUS };
-        assert.deepEqual(
-          sansTaillePiscine(planetSlots(changed, options), changed),
-          sansTaillePiscine(planetSlots(system, options), system),
-        );
+        const options = { phone, systemIndex };
+        assert.deepEqual(planetSlots(changed, options), planetSlots(system, options));
       }
     });
   });
@@ -473,7 +315,7 @@ describe('planetSlots, indépendance de la langue', () => {
     const systems = deepFreeze(clone(readLocale('fr').projects.systems));
     const reference = readLocale('fr').projects.systems;
     systems.forEach((system, systemIndex) => {
-      const options = deepFreeze({ phone: true, systemIndex, maxRadius: MAX_RADIUS });
+      const options = deepFreeze({ phone: true, systemIndex });
       const expected = planetSlots(reference[systemIndex], options);
       assert.deepEqual(planetSlots(system, options), expected);
       systemRadii(system.id, options);
@@ -526,62 +368,5 @@ describe('splitTitle', () => {
         }
       }
     }
-  });
-});
-
-describe('nearestPlanet', () => {
-  const planets = deepFreeze([
-    { id: 'a', x: 0, y: 0 },
-    { id: 'b', x: 30, y: 0 },
-    { id: 'c', x: 100, y: 100 },
-  ]);
-
-  test('liste vide : null', async () => {
-    const { nearestPlanet } = await load();
-    assert.equal(nearestPlanet({ x: 0, y: 0 }, []), null);
-  });
-
-  test('aucune planète à moins de 22 px : null', async () => {
-    const { nearestPlanet } = await load();
-    assert.equal(nearestPlanet({ x: 60, y: 60 }, planets), null);
-  });
-
-  test('une planète touchée : renvoie cet élément même', async () => {
-    const { nearestPlanet } = await load();
-    assert.equal(nearestPlanet({ x: 98, y: 101 }, planets), planets[2]);
-  });
-
-  test('zones qui se chevauchent : le centre le plus proche gagne', async () => {
-    const { nearestPlanet } = await load();
-    assert.equal(nearestPlanet({ x: 14, y: 0 }, planets), planets[0]);
-    assert.equal(nearestPlanet({ x: 16, y: 0 }, planets), planets[1]);
-    assert.equal(nearestPlanet({ x: 16, y: 0 }, [...planets].reverse()), planets[1]);
-  });
-
-  test('distance exactement égale au rayon : null (strictement inférieur)', async () => {
-    const { HIT_RADIUS, nearestPlanet } = await load();
-    assert.equal(nearestPlanet({ x: HIT_RADIUS, y: 0 }, [{ id: 'a', x: 0, y: 0 }]), null);
-    assert.equal(nearestPlanet({ x: 3, y: 4 }, [{ id: 'a', x: 0, y: 0 }], 5), null);
-    assert.equal(nearestPlanet({ x: 21.99, y: 0 }, [planets[0]]), planets[0]);
-  });
-
-  test('rayon personnalisé', async () => {
-    const { nearestPlanet } = await load();
-    assert.equal(nearestPlanet({ x: 40, y: 0 }, planets), planets[1]);
-    assert.equal(nearestPlanet({ x: 60, y: 0 }, planets, 40), planets[1]);
-    assert.equal(nearestPlanet({ x: 60, y: 0 }, planets, 29), null);
-  });
-
-  test('distance égale entre deux planètes : la première de la liste', async () => {
-    const { nearestPlanet } = await load();
-    const tie = [{ id: 'p', x: -10, y: 0 }, { id: 'q', x: 10, y: 0 }];
-    assert.equal(nearestPlanet({ x: 0, y: 0 }, tie), tie[0]);
-    assert.equal(nearestPlanet({ x: 0, y: 0 }, [tie[1], tie[0]]), tie[1]);
-  });
-
-  test('ne modifie ni le point ni la liste gelés', async () => {
-    const { nearestPlanet } = await load();
-    const point = deepFreeze({ x: 5, y: 5 });
-    assert.equal(nearestPlanet(point, planets), planets[0]);
   });
 });

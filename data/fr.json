@@ -282,7 +282,7 @@
             "id": "bash",
             "name": "Bash",
             "level": "beginner",
-            "projects": ["shell00", "shell01", "minishell"],
+            "projects": ["terminal-scripts", "minishell"],
             "description": "Vu dans les scripts de la Piscine et de mesure de mes solveurs, et surtout dans Minishell, qui m'a fait reproduire en C le comportement de Bash (redirections, variables d'environnement, signaux, opérateurs logiques et priorités)."
           },
           {
@@ -331,7 +331,7 @@
             "id": "makefiles",
             "name": "Makefiles",
             "level": "intermediate",
-            "projects": ["minishell", "cub3d", "philosophers", "c09"],
+            "projects": ["minishell", "cub3d", "philosophers", "program-structure"],
             "description": "Vu dans chaque projet C du tronc commun de 42, de Minishell à Cub3D, Philosophers et ma première bibliothèque statique (règles de compilation, dépendances, bibliothèque statique)."
           },
           {
@@ -1362,229 +1362,135 @@
       {
         "id": "piscine",
         "name": "Piscine 42",
-        "intro": "La Piscine est le mois de sélection de 42, avant le cursus : chaque planète de ce système est l'un de ses modules. J'en ai validé une partie pendant la Piscine, et terminé le reste après, pour le plaisir, jusqu'à 100 %.",
+        "intro": "La Piscine est le mois de sélection de 42, avant le cursus : chaque planète de ce système regroupe des modules. J'en ai validé une partie pendant la Piscine, et terminé le reste après, pour le plaisir, jusqu'à 100 %.",
         "projects": [
           {
-            "id": "shell00",
-            "title": "Shell00",
-            "summary": "Premiers pas dans le terminal.",
-            "tags": ["Shell", "Git", "SSH"],
+            "id": "terminal-scripts",
+            "title": "Terminal et scripts",
+            "summary": "Premiers pas dans le terminal. Premiers scripts shell.",
+            "tags": ["Shell", "Git", "SSH", "Bash", "sed"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Premiers pas dans le terminal : droits des fichiers, liens, archives, Git et clés SSH."
+                "html": "Modules de ce groupe :"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Shell00 : Premiers pas dans le terminal : droits des fichiers, liens, archives, Git et clés SSH.",
+                  "Shell01 : Premiers scripts : recherche et comptage de fichiers, adresse MAC, lecture de /etc/passwd avec sed et rev, calcul dans des bases inventées, et un fichier au nom volontairement piégé."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "shell01",
-            "title": "Shell01",
-            "summary": "Premiers scripts shell.",
-            "tags": ["Bash", "sed"],
+            "id": "c-foundations",
+            "title": "Fondations du C",
+            "summary": "Premiers programmes en C avec la seule fonction write. Les chaînes de caractères en C. Comparer, concaténer et chercher dans des chaînes. Convertir du texte en nombre et inversement, dans n'importe quelle base. Les arguments de la ligne de commande (argc, argv).",
+            "tags": ["C", "write", "Chaînes", "Conversions", "Arguments"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Premiers scripts : recherche et comptage de fichiers, adresse MAC, lecture de /etc/passwd avec sed et rev, calcul dans des bases inventées, et un fichier au nom volontairement piégé."
+                "html": "Modules de ce groupe :"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C00 : Premiers programmes en C avec une seule fonction autorisée, write : alphabet, nombres et combinaisons.",
+                  "C02 : Les chaînes de caractères : copie, tests, majuscules, et un affichage de la mémoire à la manière de hexdump.",
+                  "C03 : Comparer, concaténer et chercher dans des chaînes.",
+                  "C04 : Convertir du texte en nombre et inversement, dans n'importe quelle base.",
+                  "C06 : Les arguments de la ligne de commande, jusqu'à les trier."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c00",
-            "title": "C00",
-            "summary": "Premiers programmes en C avec la seule fonction write.",
-            "tags": ["C", "write"],
+            "id": "memory-pointers",
+            "title": "Mémoire et pointeurs",
+            "summary": "Les pointeurs en C. L'allocation dynamique en C. Les pointeurs sur fonctions.",
+            "tags": ["C", "Pointeurs", "Allocation dynamique", "Pointeurs sur fonctions"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Premiers programmes en C avec une seule fonction autorisée, write : alphabet, nombres et combinaisons."
+                "html": "Modules de ce groupe :"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C01 : Les pointeurs : échange de valeurs, division, inversion et tri d'un tableau.",
+                  "C07 : L'allocation dynamique : duplication, concaténation, conversion de base et découpage d'une chaîne.",
+                  "C11 : Les pointeurs sur fonctions : map, foreach, tri générique et une calculatrice."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c01",
-            "title": "C01",
-            "summary": "Les pointeurs en C.",
-            "tags": ["C", "Pointeurs"],
+            "id": "program-structure",
+            "title": "Structurer un programme",
+            "summary": "En-têtes, macros et structures. Ma première bibliothèque statique et mon premier Makefile. Lire des fichiers en recréant cat, tail et hexdump.",
+            "tags": ["C", "Macros", "Structures", "Makefile", "Fichiers"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Les pointeurs : échange de valeurs, division, inversion et tri d'un tableau."
+                "html": "Modules de ce groupe :"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C08 : En-têtes, macros et structures.",
+                  "C09 : Ma première bibliothèque statique et mon premier Makefile.",
+                  "C10 : Lire des fichiers en recréant cat, tail et hexdump."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c02",
-            "title": "C02",
-            "summary": "Les chaînes de caractères en C.",
-            "tags": ["C", "Chaînes"],
+            "id": "recursion-data",
+            "title": "Récursivité et structures de données",
+            "summary": "Récursivité et mathématiques en C. Les listes chaînées. Les arbres binaires.",
+            "tags": ["C", "Récursivité", "Listes chaînées", "Arbres binaires"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Les chaînes de caractères : copie, tests, majuscules, et un affichage de la mémoire à la manière de hexdump."
+                "html": "Modules de ce groupe :"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C05 : Récursivité et mathématiques : factorielle, puissance, Fibonacci, nombres premiers et le problème des dix dames.",
+                  "C12 : Les listes chaînées.",
+                  "C13 : Les arbres binaires : insertion, recherche et parcours (préfixe, infixe, suffixe, par niveau)."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c03",
-            "title": "C03",
-            "summary": "Comparer, concaténer et chercher dans des chaînes.",
-            "tags": ["C", "Chaînes"],
-            "blocks": [
-              { "type": "text", "html": "Comparer, concaténer et chercher dans des chaînes." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c04",
-            "title": "C04",
-            "summary": "Convertir du texte en nombre et inversement, dans n'importe quelle base.",
-            "tags": ["C", "Conversions"],
+            "id": "team-rushes",
+            "title": "Rushs en équipe",
+            "summary": "Dessiner un rectangle en caractères, en équipe et en un week-end. Écrire un nombre en toutes lettres à partir d'un dictionnaire.",
+            "tags": ["C", "Travail en équipe", "Dictionnaire"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Convertir du texte en nombre et inversement, dans n'importe quelle base."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c05",
-            "title": "C05",
-            "summary": "Récursivité et mathématiques en C.",
-            "tags": ["C", "Récursivité"],
-            "blocks": [
+                "html": "Modules de ce groupe :"
+              },
               {
-                "type": "text",
-                "html": "Récursivité et mathématiques : factorielle, puissance, Fibonacci, nombres premiers et le problème des dix dames."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c06",
-            "title": "C06",
-            "summary": "Les arguments de la ligne de commande (argc, argv).",
-            "tags": ["C", "Arguments"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Les arguments de la ligne de commande, jusqu'à les trier."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c07",
-            "title": "C07",
-            "summary": "L'allocation dynamique en C.",
-            "tags": ["C", "Allocation dynamique"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "L'allocation dynamique : duplication, concaténation, conversion de base et découpage d'une chaîne."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c08",
-            "title": "C08",
-            "summary": "En-têtes, macros et structures.",
-            "tags": ["C", "Macros", "Structures"],
-            "blocks": [
-              { "type": "text", "html": "En-têtes, macros et structures." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c09",
-            "title": "C09",
-            "summary": "Ma première bibliothèque statique et mon premier Makefile.",
-            "tags": ["C", "Makefile"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Ma première bibliothèque statique et mon premier Makefile."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c10",
-            "title": "C10",
-            "summary": "Lire des fichiers en recréant cat, tail et hexdump.",
-            "tags": ["C", "Fichiers"],
-            "blocks": [
-              { "type": "text", "html": "Lire des fichiers en recréant cat, tail et hexdump." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c11",
-            "title": "C11",
-            "summary": "Les pointeurs sur fonctions.",
-            "tags": ["C", "Pointeurs sur fonctions"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Les pointeurs sur fonctions : map, foreach, tri générique et une calculatrice."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c12",
-            "title": "C12",
-            "summary": "Les listes chaînées.",
-            "tags": ["C", "Listes chaînées"],
-            "blocks": [
-              { "type": "text", "html": "Les listes chaînées." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c13",
-            "title": "C13",
-            "summary": "Les arbres binaires.",
-            "tags": ["C", "Arbres binaires"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Les arbres binaires : insertion, recherche et parcours (préfixe, infixe, suffixe, par niveau)."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "rush00",
-            "title": "Rush00",
-            "summary": "Dessiner un rectangle en caractères, en équipe et en un week-end.",
-            "tags": ["C", "Travail en équipe"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Dessiner un rectangle en caractères selon un motif imposé, en équipe et en un week-end."
+                "type": "list",
+                "items": [
+                  "Rush00 : Dessiner un rectangle en caractères selon un motif imposé, en équipe et en un week-end.",
+                  "Rush02 : Écrire un nombre en toutes lettres à partir d'un dictionnaire."
+                ]
               }
             ],
             "links": [],
@@ -1599,20 +1505,6 @@
               {
                 "type": "text",
                 "html": "Résoudre un Skyscraper 4×4. Je l'ai repris bien après, jusqu'aux grilles 9×9 ; Claude m'a aidé à améliorer mon algorithme (propagation de contraintes, retour arrière sur la ligne la plus contrainte), mais le code est le mien, et un bilan de recherche rédigé avec lui explore ensuite des tailles bien plus grandes."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "rush02",
-            "title": "Rush02",
-            "summary": "Écrire un nombre en toutes lettres à partir d'un dictionnaire.",
-            "tags": ["C", "Dictionnaire"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Écrire un nombre en toutes lettres à partir d'un dictionnaire."
               }
             ],
             "links": [],

@@ -9,7 +9,7 @@ demande aucune image, il avance dans `step(dt)` (progression cumulée des pas de
 Mouvement réduit : l'état final est posé sur-le-champ, sans image ni transition.
 
 Couture avec projects.js : `createZoom({ parts, state, renderAll, showSystem })` rend
-`{ enter, exit, step, toPlanet, release }` ; `state.view = { u, camera: { cx, w },
+`{ enter, exit, step, toPlanet, release }` ; `state.view = { u, camera: { cx, w, cy, h },
 zoomedIndex }` est tenu à jour (unité d'écran, caméra, système zoomé), `renderAll` replace
 les planètes. `exit({ quiet })` (Échap) rend le focus au soleil sans anneau, dès le début.
 */
@@ -22,7 +22,7 @@ import {
   watchReduced,
 } from '../core/motion.js';
 import { initSheet } from '../ui/sheet.js';
-import { PHONE_CAMERA, phoneUnit, setPlanetActive, tiltOrbit } from './projects-art.js';
+import { PHONE_CAMERA, setPlanetActive, tiltOrbit } from './projects-art.js';
 import { TAU } from './projects-layout.js';
 
 const ENTER_MS = 1000;
@@ -31,17 +31,10 @@ const TRACK_MS = 800; // caméra d'un projet lié : du système à la planète, 
 const SPIN = 0.00005; // rad/ms : vitesse commune des planètes du système zoomé
 const DESK_HEIGHT = 520; // hauteur du plan zoomé au bureau, en pixels
 const PHONE_RATIO = 1.25; // téléphone : hauteur du plan zoomé, en largeurs
-const PIS_HEIGHT = 320; // téléphone : hauteur du plan zoomé de la Piscine, en pixels
-const PIS_ROW = 152; // téléphone : position du centre de la Piscine depuis le haut du plan
-const PIS_LABEL = 8.4; // téléphone : hauteur d'étiquette qui fait descendre la Piscine
-const PIS_LABEL_BASE = 9.8;
 const TILT_DESK = 0.62;
 const TILT_PHONE = 0.9;
-const TILT_PISCINE = 1; // orbites en cercles
 const FOCUS_PAD = 46; // marge au-dessus et au-dessous de la plus grande orbite
 const ORBIT_PAD = 80; // marge latérale de la plus grande orbite
-// débord du plan de la Piscine (12 px de chaque côté), posé en `--bleed` sur le plan
-export const BLEED = 24;
 const SCROLL_MARGIN = 8;
 const PLANET_SHARE = 0.45; // largeur de la caméra sur une planète, en part de celle du système
 
@@ -60,15 +53,11 @@ function wrapAngle(angle) {
 /**
  * @brief Inclinaison des orbites d'un système zoomé.
  *
- * @param {object} system système construit (`phonePis`)
  * @param {boolean} phone mode téléphone
  *
- * @returns {number} 1 pour la Piscine sur téléphone, 0,9 sur téléphone, sinon 0,62
+ * @returns {number} 0,9 sur téléphone, sinon 0,62
  */
-function focusTilt(system, phone) {
-  if (system.phonePis) return TILT_PISCINE;
-  return phone ? TILT_PHONE : TILT_DESK;
-}
+const focusTilt = (phone) => (phone ? TILT_PHONE : TILT_DESK);
 
 /**
  * @brief Pose l'inclinaison d'un système et redessine ses orbites.
@@ -96,17 +85,6 @@ function setHeight(plan, pixels) {
   plan.style.aspectRatio = '';
   plan.getBoundingClientRect();
   plan.style.height = `${pixels}px`;
-}
-
-/**
- * @brief Largeur du plan sans le débord de la Piscine zoomée sur téléphone.
- *
- * @param {SVGSVGElement} plan svg#systems
- *
- * @returns {number} largeur de la colonne en pixels
- */
-function columnWidth(plan) {
-  return plan.clientWidth - (plan.classList.contains('bleed') ? BLEED : 0);
 }
 
 /**
@@ -156,20 +134,11 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     w: state.built.width,
   });
 
-  /** Hauteur du plan zoomé sur `system`, en pixels. */
-  const zoomedHeight = (system) => {
-    const width = plan.clientWidth;
-    if (!state.phone) return DESK_HEIGHT;
-    if (!system.phonePis) return width * PHONE_RATIO;
-    return PIS_HEIGHT + Math.max(0, PIS_LABEL / phoneUnit(width) - PIS_LABEL_BASE);
-  };
+  /** Hauteur du plan zoomé, en pixels. */
+  const zoomedHeight = () => (state.phone ? plan.clientWidth * PHONE_RATIO : DESK_HEIGHT);
 
-  /** Caméra centrée sur `system` (hauteur de la Piscine sur téléphone, orbite au bureau). */
+  /** Caméra centrée sur `system` : largeur fixe sur téléphone, grande orbite au bureau. */
   const focus = (system) => {
-    if (system.phonePis) {
-      const shift = (zoomedHeight(system) / 2 - PIS_ROW) * phoneUnit(plan.clientWidth);
-      return { cx: system.cx, cy: system.cy + shift, w: PHONE_CAMERA };
-    }
     if (state.phone) return { cx: system.cx, cy: system.cy, w: PHONE_CAMERA };
     const height = 2 * (system.maxRadius * TILT_DESK + FOCUS_PAD);
     const wide = height / camera.ratio();
@@ -192,7 +161,9 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     camera.set(target);
     const { view } = state;
     view.camera.cx = camera.cx;
+    view.camera.cy = camera.cy;
     view.camera.w = camera.w;
+    view.camera.h = camera.w * camera.ratio();
     view.u = camera.w / (plan.clientWidth || 1);
   };
 
@@ -217,7 +188,7 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     if (finished.kind === 'out') {
       const { view, built } = state;
       view.zoomedIndex = -1;
-      plan.classList.remove('zoomed', 'bleed');
+      plan.classList.remove('zoomed');
       plan.style.removeProperty('height');
       plan.style.aspectRatio = `${built.width} / ${built.height}`;
       place(overview());
@@ -237,7 +208,7 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
 
   /** Inclinaison visée en fin d'animation : zoomée, au repos ou inchangée. */
   const tiltAt = (kind, system) => {
-    if (kind === 'in') return focusTilt(system, state.phone);
+    if (kind === 'in') return focusTilt(state.phone);
     return kind === 'out' ? system.restTilt : system.tilt;
   };
 
@@ -300,10 +271,9 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     });
     for (const planet of planetsOf(index)) setPlanetActive(planet.nodes.g, true);
     plan.classList.add('zoomed');
-    plan.classList.toggle('bleed', system.phonePis);
     layout.classList.add('zfocus');
     showSystem(index);
-    setHeight(plan, zoomedHeight(system));
+    setHeight(plan, zoomedHeight());
     if (state.phone) scrollToPlan();
     camera.set(overview());
     start('in', system, planetsOf(index), options);
@@ -325,7 +295,7 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     if (quiet || head.contains(document.activeElement)) focusSun(system.sun, quiet);
     for (const each of built.systems) each.g.classList.remove('on', 'dim');
     for (const planet of planetsOf(system.index)) setPlanetActive(planet.nodes.g, false);
-    setHeight(plan, (columnWidth(plan) * built.height) / built.width);
+    setHeight(plan, (plan.clientWidth * built.height) / built.width);
     start('out', system, planetsOf(system.index), options);
   };
 

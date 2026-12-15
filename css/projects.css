@@ -220,24 +220,6 @@ Chargée après css/journey.css par index.html.
   cursor: pointer;
 }
 
-/* Piscine sur téléphone : zone de toucher de 44 px, choisie au centre le plus proche */
-.planet.nearest .pl-hit {
-  fill: transparent;
-  stroke: none;
-}
-
-/* Piscine zoomée : zone de toucher visible, teinte --live */
-.sys.on .planet.nearest .pl-hit {
-  fill: color-mix(in srgb, var(--live) 6%, transparent);
-  stroke: color-mix(in srgb, var(--live) 35%, transparent);
-  stroke-width: 1px;
-}
-
-.sys.on .planet.nearest,
-.sys.on .planet.nearest .pl-label {
-  pointer-events: none;
-}
-
 /* ───── Plan : le svg rogne ses étiquettes invisibles (la maquette les laisse sortir) ───── */
 .sys-layout {
   position: relative;
@@ -253,12 +235,6 @@ Chargée après css/journey.css par index.html.
   width: 100%;
   height: auto;
   transition: height var(--dur-height) var(--ease-inout);
-}
-
-.systems.bleed {
-  /* `--bleed` : BLEED de projects-zoom.js, posé par projects.js */
-  width: calc(100% + var(--bleed));
-  margin: 0 calc(var(--bleed) / -2);
 }
 
 /* Zoom : le plan zoomé rogne ce que la caméra ne montre pas (svg : overflow hidden). */

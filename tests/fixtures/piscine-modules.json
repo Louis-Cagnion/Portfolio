@@ -1,0 +1,412 @@
+{
+  "fr": [
+    {
+      "id": "shell00",
+      "title": "Shell00",
+      "summary": "Premiers pas dans le terminal.",
+      "tags": [
+        "Shell",
+        "Git",
+        "SSH"
+      ],
+      "html": "Premiers pas dans le terminal : droits des fichiers, liens, archives, Git et clés SSH."
+    },
+    {
+      "id": "shell01",
+      "title": "Shell01",
+      "summary": "Premiers scripts shell.",
+      "tags": [
+        "Bash",
+        "sed"
+      ],
+      "html": "Premiers scripts : recherche et comptage de fichiers, adresse MAC, lecture de /etc/passwd avec sed et rev, calcul dans des bases inventées, et un fichier au nom volontairement piégé."
+    },
+    {
+      "id": "c00",
+      "title": "C00",
+      "summary": "Premiers programmes en C avec la seule fonction write.",
+      "tags": [
+        "C",
+        "write"
+      ],
+      "html": "Premiers programmes en C avec une seule fonction autorisée, write : alphabet, nombres et combinaisons."
+    },
+    {
+      "id": "c01",
+      "title": "C01",
+      "summary": "Les pointeurs en C.",
+      "tags": [
+        "C",
+        "Pointeurs"
+      ],
+      "html": "Les pointeurs : échange de valeurs, division, inversion et tri d'un tableau."
+    },
+    {
+      "id": "c02",
+      "title": "C02",
+      "summary": "Les chaînes de caractères en C.",
+      "tags": [
+        "C",
+        "Chaînes"
+      ],
+      "html": "Les chaînes de caractères : copie, tests, majuscules, et un affichage de la mémoire à la manière de hexdump."
+    },
+    {
+      "id": "c03",
+      "title": "C03",
+      "summary": "Comparer, concaténer et chercher dans des chaînes.",
+      "tags": [
+        "C",
+        "Chaînes"
+      ],
+      "html": "Comparer, concaténer et chercher dans des chaînes."
+    },
+    {
+      "id": "c04",
+      "title": "C04",
+      "summary": "Convertir du texte en nombre et inversement, dans n'importe quelle base.",
+      "tags": [
+        "C",
+        "Conversions"
+      ],
+      "html": "Convertir du texte en nombre et inversement, dans n'importe quelle base."
+    },
+    {
+      "id": "c05",
+      "title": "C05",
+      "summary": "Récursivité et mathématiques en C.",
+      "tags": [
+        "C",
+        "Récursivité"
+      ],
+      "html": "Récursivité et mathématiques : factorielle, puissance, Fibonacci, nombres premiers et le problème des dix dames."
+    },
+    {
+      "id": "c06",
+      "title": "C06",
+      "summary": "Les arguments de la ligne de commande (argc, argv).",
+      "tags": [
+        "C",
+        "Arguments"
+      ],
+      "html": "Les arguments de la ligne de commande, jusqu'à les trier."
+    },
+    {
+      "id": "c07",
+      "title": "C07",
+      "summary": "L'allocation dynamique en C.",
+      "tags": [
+        "C",
+        "Allocation dynamique"
+      ],
+      "html": "L'allocation dynamique : duplication, concaténation, conversion de base et découpage d'une chaîne."
+    },
+    {
+      "id": "c08",
+      "title": "C08",
+      "summary": "En-têtes, macros et structures.",
+      "tags": [
+        "C",
+        "Macros",
+        "Structures"
+      ],
+      "html": "En-têtes, macros et structures."
+    },
+    {
+      "id": "c09",
+      "title": "C09",
+      "summary": "Ma première bibliothèque statique et mon premier Makefile.",
+      "tags": [
+        "C",
+        "Makefile"
+      ],
+      "html": "Ma première bibliothèque statique et mon premier Makefile."
+    },
+    {
+      "id": "c10",
+      "title": "C10",
+      "summary": "Lire des fichiers en recréant cat, tail et hexdump.",
+      "tags": [
+        "C",
+        "Fichiers"
+      ],
+      "html": "Lire des fichiers en recréant cat, tail et hexdump."
+    },
+    {
+      "id": "c11",
+      "title": "C11",
+      "summary": "Les pointeurs sur fonctions.",
+      "tags": [
+        "C",
+        "Pointeurs sur fonctions"
+      ],
+      "html": "Les pointeurs sur fonctions : map, foreach, tri générique et une calculatrice."
+    },
+    {
+      "id": "c12",
+      "title": "C12",
+      "summary": "Les listes chaînées.",
+      "tags": [
+        "C",
+        "Listes chaînées"
+      ],
+      "html": "Les listes chaînées."
+    },
+    {
+      "id": "c13",
+      "title": "C13",
+      "summary": "Les arbres binaires.",
+      "tags": [
+        "C",
+        "Arbres binaires"
+      ],
+      "html": "Les arbres binaires : insertion, recherche et parcours (préfixe, infixe, suffixe, par niveau)."
+    },
+    {
+      "id": "rush00",
+      "title": "Rush00",
+      "summary": "Dessiner un rectangle en caractères, en équipe et en un week-end.",
+      "tags": [
+        "C",
+        "Travail en équipe"
+      ],
+      "html": "Dessiner un rectangle en caractères selon un motif imposé, en équipe et en un week-end."
+    },
+    {
+      "id": "rush01",
+      "title": "Rush01",
+      "summary": "Résoudre un Skyscraper 4×4, repris plus tard jusqu'aux grilles 9×9.",
+      "tags": [
+        "C",
+        "Propagation de contraintes",
+        "Retour arrière"
+      ],
+      "html": "Résoudre un Skyscraper 4×4. Je l'ai repris bien après, jusqu'aux grilles 9×9 ; Claude m'a aidé à améliorer mon algorithme (propagation de contraintes, retour arrière sur la ligne la plus contrainte), mais le code est le mien, et un bilan de recherche rédigé avec lui explore ensuite des tailles bien plus grandes."
+    },
+    {
+      "id": "rush02",
+      "title": "Rush02",
+      "summary": "Écrire un nombre en toutes lettres à partir d'un dictionnaire.",
+      "tags": [
+        "C",
+        "Dictionnaire"
+      ],
+      "html": "Écrire un nombre en toutes lettres à partir d'un dictionnaire."
+    },
+    {
+      "id": "bsq",
+      "title": "BSQ",
+      "summary": "Trouver le plus grand carré libre dans une carte d'obstacles.",
+      "tags": [
+        "C",
+        "Algorithme"
+      ],
+      "html": "Le projet final : trouver le plus vite possible le plus grand carré libre dans une carte d'obstacles."
+    }
+  ],
+  "en": [
+    {
+      "id": "shell00",
+      "title": "Shell00",
+      "summary": "First steps in the terminal.",
+      "tags": [
+        "Shell",
+        "Git",
+        "SSH"
+      ],
+      "html": "First steps in the terminal: file permissions, links, archives, Git and SSH keys."
+    },
+    {
+      "id": "shell01",
+      "title": "Shell01",
+      "summary": "First shell scripts.",
+      "tags": [
+        "Bash",
+        "sed"
+      ],
+      "html": "First scripts: finding and counting files, MAC address, reading /etc/passwd with sed and rev, computing in made-up bases, and a deliberately tricky file name."
+    },
+    {
+      "id": "c00",
+      "title": "C00",
+      "summary": "First C programs with the single function write.",
+      "tags": [
+        "C",
+        "write"
+      ],
+      "html": "First C programs with a single allowed function, write: alphabet, numbers and combinations."
+    },
+    {
+      "id": "c01",
+      "title": "C01",
+      "summary": "Pointers in C.",
+      "tags": [
+        "C",
+        "Pointers"
+      ],
+      "html": "Pointers: swapping values, division, reversing and sorting an array."
+    },
+    {
+      "id": "c02",
+      "title": "C02",
+      "summary": "Strings in C.",
+      "tags": [
+        "C",
+        "Strings"
+      ],
+      "html": "Strings: copying, tests, uppercase, and a memory display in the style of hexdump."
+    },
+    {
+      "id": "c03",
+      "title": "C03",
+      "summary": "Comparing, concatenating and searching in strings.",
+      "tags": [
+        "C",
+        "Strings"
+      ],
+      "html": "Comparing, concatenating and searching in strings."
+    },
+    {
+      "id": "c04",
+      "title": "C04",
+      "summary": "Converting text to numbers and back, in any base.",
+      "tags": [
+        "C",
+        "Conversions"
+      ],
+      "html": "Converting text to numbers and back, in any base."
+    },
+    {
+      "id": "c05",
+      "title": "C05",
+      "summary": "Recursion and math in C.",
+      "tags": [
+        "C",
+        "Recursion"
+      ],
+      "html": "Recursion and math: factorial, power, Fibonacci, prime numbers and the ten queens problem."
+    },
+    {
+      "id": "c06",
+      "title": "C06",
+      "summary": "Command-line arguments (argc, argv).",
+      "tags": [
+        "C",
+        "Arguments"
+      ],
+      "html": "Command-line arguments, up to sorting them."
+    },
+    {
+      "id": "c07",
+      "title": "C07",
+      "summary": "Dynamic allocation in C.",
+      "tags": [
+        "C",
+        "Dynamic allocation"
+      ],
+      "html": "Dynamic allocation: duplication, concatenation, base conversion and splitting a string."
+    },
+    {
+      "id": "c08",
+      "title": "C08",
+      "summary": "Headers, macros and structures.",
+      "tags": [
+        "C",
+        "Macros",
+        "Structures"
+      ],
+      "html": "Headers, macros and structures."
+    },
+    {
+      "id": "c09",
+      "title": "C09",
+      "summary": "My first static library and my first Makefile.",
+      "tags": [
+        "C",
+        "Makefile"
+      ],
+      "html": "My first static library and my first Makefile."
+    },
+    {
+      "id": "c10",
+      "title": "C10",
+      "summary": "Reading files by recreating cat, tail and hexdump.",
+      "tags": [
+        "C",
+        "Files"
+      ],
+      "html": "Reading files by recreating cat, tail and hexdump."
+    },
+    {
+      "id": "c11",
+      "title": "C11",
+      "summary": "Function pointers.",
+      "tags": [
+        "C",
+        "Function pointers"
+      ],
+      "html": "Function pointers: map, foreach, generic sort and a calculator."
+    },
+    {
+      "id": "c12",
+      "title": "C12",
+      "summary": "Linked lists.",
+      "tags": [
+        "C",
+        "Linked lists"
+      ],
+      "html": "Linked lists."
+    },
+    {
+      "id": "c13",
+      "title": "C13",
+      "summary": "Binary trees.",
+      "tags": [
+        "C",
+        "Binary trees"
+      ],
+      "html": "Binary trees: insertion, search and traversal (prefix, infix, suffix, level order)."
+    },
+    {
+      "id": "rush00",
+      "title": "Rush00",
+      "summary": "Draw a rectangle in characters, as a team and in a single weekend.",
+      "tags": [
+        "C",
+        "Teamwork"
+      ],
+      "html": "Draw a rectangle in characters following a given pattern, as a team and in a single weekend."
+    },
+    {
+      "id": "rush01",
+      "title": "Rush01",
+      "summary": "Solve a 4×4 Skyscraper, later extended to 9×9 grids.",
+      "tags": [
+        "C",
+        "Constraint propagation",
+        "Backtracking"
+      ],
+      "html": "Solve a 4×4 Skyscraper. I came back to it long afterwards, up to 9×9 grids; Claude helped me improve my algorithm (constraint propagation, backtracking on the most constrained row), but the code is mine, and a research report written with it then explores much larger sizes."
+    },
+    {
+      "id": "rush02",
+      "title": "Rush02",
+      "summary": "Write a number out in words from a dictionary.",
+      "tags": [
+        "C",
+        "Dictionary"
+      ],
+      "html": "Write a number out in words from a dictionary."
+    },
+    {
+      "id": "bsq",
+      "title": "BSQ",
+      "summary": "Find the largest free square in a map of obstacles.",
+      "tags": [
+        "C",
+        "Algorithm"
+      ],
+      "html": "The final project: find, as fast as possible, the largest free square in a map of obstacles."
+    }
+  ]
+}
