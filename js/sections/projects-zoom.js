@@ -21,6 +21,7 @@ import {
   scrollBehavior,
   watchReduced,
 } from '../core/motion.js';
+import { fitHeight, screenBounds } from '../core/viewport.js';
 import { initSheet } from '../ui/sheet.js';
 import { PHONE_CAMERA, setPlanetActive, tiltOrbit } from './projects-art.js';
 import { TAU } from './projects-layout.js';
@@ -134,8 +135,25 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     w: state.built.width,
   });
 
-  /** Hauteur du plan zoomé, en pixels. */
-  const zoomedHeight = () => (state.phone ? plan.clientWidth * PHONE_RATIO : DESK_HEIGHT);
+  /**
+   * @brief Hauteur du plan zoomé, en pixels.
+   *
+   * Au bureau, hauteur fixe. Sur téléphone, `largeur x 1,25` bornée par la place visible
+   * entre la barre du haut et la barre d'onglets (`fitHeight`, comme Compétences), en
+   * comptant le haut du plan à la barre du haut plus `SCROLL_MARGIN`.
+   *
+   * @returns {number} hauteur du plan, en px
+   */
+  const zoomedHeight = () => {
+    if (!state.phone) return DESK_HEIGHT;
+    const bounds = screenBounds();
+    return fitHeight({
+      wanted: plan.clientWidth * PHONE_RATIO,
+      windowHeight: bounds.windowHeight,
+      tabbarTop: bounds.tabbarTop,
+      planTop: bounds.barHeight + SCROLL_MARGIN,
+    });
+  };
 
   /** Caméra centrée sur `system` : largeur fixe sur téléphone, grande orbite au bureau. */
   const focus = (system) => {
