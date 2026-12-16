@@ -47,7 +47,7 @@ Textes : tirés des README des trois projets, rien d'inventé ; brouillon FR et 
 
 | Famille | État attendu | Constat |
 |---|---|---|
-| Ne doit pas apparaître | Aucun fait ni chiffre sans source (125 %, 154/154, 40/40, 100 %, 04/12/2026, dix défis) | Chaque fait relu dans les README des trois projets sources : zéro sans source |
+| Ne doit pas apparaître | Aucun chiffre de la partie obligatoire (consigne de Louis du 16/12/2026) ; les bonus ne sont cités que s'ils ont été faits (ft_linux) ; aucun autre fait sans source | Chercher les notes et pourcentages (125, 154, 40/40, 100 %) dans le système `rncp6` : zéro ; chaque autre fait relu dans les README des trois projets sources |
 | Ne doit pas apparaître | Aucun cas propre à RNCP6 dans le code, hors sa teinte | `grep -rniE "rncp6" js css` : une seule ligne (clé de `TINTS`) |
 | Ne doit pas apparaître | Aucun défilement horizontal, aucune étiquette qui en chevauche une autre | groupe `projets` aux cinq largeurs : 0 rouge |
 | Ne doit pas apparaître | Console vide, aucun tiret cadratin | console du parcours Projets ; `grep -rnP '\x{2014}' data js css` : 0 résultat |
