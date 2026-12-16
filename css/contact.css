@@ -232,8 +232,11 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
     pointer-events: none;
   }
 
+  /* Disque centré par scrollIntoView (scroll-padding de layout.css) dans la place visible :
+     176 px = .tabbar (72), écart et bouton de retour (56), centrage (48). Le disque ouvert
+     est carré, donc sa largeur borne sa hauteur. */
   #contact .disc.open {
-    max-width: none;
+    max-width: calc(100svh - var(--bar-h) - 176px);
     overflow: hidden;
   }
 
