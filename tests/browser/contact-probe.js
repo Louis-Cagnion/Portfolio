@@ -30,8 +30,9 @@ export const HALF = [-165, -330, 330, 330];
 export const RIGHT = [60, -135, 270, 270];
 // rayon de la face du disque, centre à l'origine
 export const FACE = 318;
-// milieu des anneaux : (100+134)/2 ... (198+240)/2
-export const RING_RADII = [117, 150, 182, 219];
+// milieu des anneaux de toucher (RING_EDGES de js/sections/contact-disc.js) :
+// (100+163)/2, (163+209)/2, (209+255)/2, (255+305)/2
+export const RING_RADII = [131, 186, 232, 280];
 // épaisseur des anneaux (REC_EDGES)
 export const RING_WIDTHS = [34, 32, 32, 42];
 export const REVERT_MS = 2200;
@@ -96,6 +97,19 @@ export function collect() {
   const eq = (label, actual, expected) => expectEqual(problems, label, actual, expected);
   return [problems, eq];
 }
+
+/**
+ * Texte complet d'un nom gravé : son `.arc-name` suivi de sa seconde ligne `.arc-line2` s'il
+ * en a une (séparées par une espace).
+ */
+export function fullNameOf(el) {
+  const line2 = el?.nextElementSibling;
+  const second = line2?.classList.contains('arc-line2') ? textOf(line2) : '';
+  return [textOf(el), second].filter(Boolean).join(' ');
+}
+
+/** Texte complet du nom du cœur (dernier nom de la rubrique). */
+export const coreNameOf = (p) => fullNameOf(p.names.at(-1));
 
 /** Éléments de la rubrique (null si absents). */
 export function parts(site) {

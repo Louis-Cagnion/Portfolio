@@ -7,7 +7,9 @@ import {
   collect,
   contactData,
   copy,
+  coreNameOf,
   failedText,
+  fullNameOf,
   grooveText,
   openContact,
   parts,
@@ -27,7 +29,7 @@ function textProblems(c, p) {
   eq('aria-label du disque', p.disc.getAttribute('aria-label'), c.discLabel);
   p.links.forEach((a, k) => {
     eq(`aria-label du sillon ${k + 1}`, a.getAttribute('aria-label'), grooveText(c, k));
-    eq(`nom gravé ${k + 1}`, textOf(p.names[k]), c.channels[k].name.toUpperCase());
+    eq(`nom gravé ${k + 1}`, fullNameOf(p.names[k]), c.channels[k].name.toUpperCase());
   });
   return problems;
 }
@@ -42,8 +44,8 @@ async function switchTests(ctx, width, fr, en) {
       await switchTo(site, 'en');
       const q = parts(site);
       const problems = textProblems(en, q);
-      if (textOf(q.coreText) !== en.copyHint)
-        problems.push(`gravure « ${textOf(q.coreText)} » au lieu de « ${en.copyHint} »`);
+      if (coreNameOf(q) !== en.copyHint)
+        problems.push(`gravure « ${coreNameOf(q)} » au lieu de « ${en.copyHint} »`);
       if (phone && !textOf(q.hint).includes(en.backHint))
         problems.push(`aide ouverte « ${textOf(q.hint)} » sans « ${en.backHint} »`);
       problems.push(...(await noForeignText(site, 'en')));
@@ -85,14 +87,14 @@ async function announceSwitchTests(ctx, width, fr, en) {
         if (said !== '' && said !== enText)
           problems.push(`annonce « ${said} » après bascule : ni vide ni « ${enText} »`);
         if (said === frText) problems.push('annonce restée en français');
-        const engraved = textOf(q.coreText);
+        const engraved = coreNameOf(q);
         if (![en.copied, en.copyHint].includes(engraved))
           problems.push(`gravure « ${engraved} » ni EN copié ni EN invite`);
         problems.push(...(await noForeignText(site, 'en')));
         site.clip.mode = 'ok';
         copy(site, q);
         await waitAnnounce(site, 'annonce EN', () => textOf(q.status) === en.copiedStatus);
-        const back = () => !textOf(q.status) && textOf(q.coreText) === en.copyHint;
+        const back = () => !textOf(q.status) && coreNameOf(q) === en.copyHint;
         await waitAnnounce(site, 'retour EN', back);
         return problems;
       });
