@@ -1,4 +1,4 @@
-# Chantier : Piscine en 8 planètes puis système RNCP6
+# Chantier : Piscine en 6 planètes puis système RNCP6
 
 Plan validé par Louis le 15/12/2026 (texte complet : « Attractivité » de `todo.md`). La Piscine est réalisée et vérifiée ; le système RNCP6 est la suite.
 
@@ -16,15 +16,14 @@ Plan validé par Louis le 15/12/2026 (texte complet : « Attractivité » de `to
 | Ne doit pas apparaître | Aucun cas propre à la Piscine dans le code | `grep -riE 'PISCINE_ID\|phonePis\|PIS_\|nearest' js css` : 0 résultat |
 | Ne doit pas apparaître | Aucun défilement horizontal, aucune étiquette qui en chevauche une autre dans un système zoomé | groupe `projets` aux cinq largeurs : 0 rouge |
 | Ne doit pas apparaître | Console vide, aucun tiret cadratin | console du parcours Projets ; `grep -rnP '\x{2014}' data js css` : 0 résultat |
-| Cas particuliers | Groupe d'un seul module (Rush01, BSQ) : projet d'origine, identifiant gardé | test de données « groupe d'un seul module » |
+| Cas particuliers | Rush00, Rush01, Rush02 et BSQ forment un seul groupe « Rushs de la Piscine » (précision de Louis du 16/12/2026) | test de données « fiche du groupe rushes » |
 | Cas particuliers | FR et EN : mêmes identifiants, même ordre, même nombre de planètes | `node --test` : cas « indépendance de la langue » |
 | Cas particuliers | Titre long (« Récursivité et structures de données ») lisible à 320 px | rendu Chrome à 320 px, étiquette entière dans le cadre |
 | Secours | Aucune dépendance externe nouvelle ; données absentes : repli existant de la rubrique inchangé | groupe `indisponible` du banc : 0 rouge |
 
 ## Décisions de Claude à relire par Louis
 
-- Identifiants des 8 fiches : `terminal-scripts`, `c-foundations`, `memory-pointers`, `program-structure`, `recursion-data`, `team-rushes`, `rush01`, `bsq` (ceux de Rush01 et BSQ sont gardés).
-- Rush01 et BSQ, seuls dans leur groupe : fiche d'origine inchangée (pas de « Modules de ce groupe : » devant un seul module).
+- Identifiants des 6 fiches : `terminal-scripts`, `c-foundations`, `memory-pointers`, `program-structure`, `recursion-data`, `rushes` (groupe des quatre rushs, titre « Rushs de la Piscine » ; l'ancienne décision qui gardait `rush01` et `bsq` à part est remplacée).
 - Textes anglais à relire : noms des groupes (« Terminal and scripts », « C fundamentals », « Memory and pointers », « Structuring a program », « Recursion and data structures », « Team rushes »), phrase d'ouverture « Modules in this group: », introduction (« each planet in this system groups several modules »).
 - Planètes de la Piscine : taille unique (2 blocs), comme les autres systèmes.
 - Rubrique Compétences : « Shell00 » et « Shell01 » liés à une même compétence deviennent une seule puce « Terminal et scripts » ; « C09 » devient « Structurer un programme ».
