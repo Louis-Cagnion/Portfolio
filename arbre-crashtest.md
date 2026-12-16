@@ -1,7 +1,7 @@
 # Arbre : correction des bugs du crash-test de la V1 (feuilles validées 4/12, faites 6/12)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée, [>] reportée au pré-mortem
-Prochaines feuilles prêtes : CT-3.3, CT-4.2, CT-1.2 et CT-6.1
+Prochaine feuille prête : CT-6.1
 Moniteur : sonnet/high, réévalué à la création de l'arbre (aucun point de contrôle encore)
 
 Branches `agent/ct-*` et worktrees `.claude/worktrees/ct-*` locaux au PC Linux, non poussés (restent `ct-1-1` et `ct-4-1`) ; maquette de CT-1.1 relançable par `timeout 3600 python3 -m http.server 5520 --bind 127.0.0.1` depuis `.claude/worktrees/ct-1-1`, URLs `/index.html?label=current|flip|clamp&demo=1#projects`.
@@ -10,7 +10,7 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
 
 - CT-1 [nœud] : étiquette d'une planète survolée coupée au bord droit du plan Projets, au repos, bureau à la souris (mineur, cas commun) ; point de contrôle : `?groups=projets` sans nouveau rouge et test Node de `placeLabel` vert
   - [x] CT-1.1 builder : maquette jetable de 3 rendus jouables dans Chrome (actuel, étiquette basculée à gauche de la planète, étiquette décalée vers la gauche), jamais fusionnée ; dépend de : - ; fait par : sonnet/medium ; maquette servie sur le port 5520 depuis `.claude/worktrees/ct-1-1`, choix de Louis : `flip` (18/10/2026)
-  - [ ] CT-1.2 fixer : test Node rouge puis correctif de `placeLabel` (`js/sections/projects-art.js`) selon le rendu `flip` choisi par Louis (étiquette à gauche de la planète si la place manque à droite, puis bornée à gauche, au repos ; décider au brief si la borne vaut aussi pour les systèmes non zoomés quand un autre est zoomé) ; dépend de : CT-1.1 (faite) ; niveau pressenti : haiku/high (brief étoffé)
+  - [v] CT-1.2 fixer (fait le 16/12/2026, fusionné et reporté sur `main`) : test Node rouge puis correctif de `placeLabel` (`js/sections/projects-art.js`) selon le rendu `flip` choisi par Louis (étiquette à gauche de la planète si la place manque à droite, puis bornée à gauche, au repos ; décider au brief si la borne vaut aussi pour les systèmes non zoomés quand un autre est zoomé) ; dépend de : CT-1.1 (faite) ; niveau pressenti : haiku/high (brief étoffé)
 
 - CT-2 [nœud] : nom « Processus, pipes et signaux » (EN « Processes, pipes and signals ») coupé au bord droit du plan Compétences au survol, de 881 à environ 1000 px (mineur, cas commun) ; point de contrôle : zéro débord à 881 et 1000 px FR et EN, `node --test` 419/419, groupe `competences` à 390 px sans nouveau rouge
   - [>] CT-2.1 : nom sur deux lignes refusé par Louis le 15/11/2026 (texte trop compact, noms qui se chevauchent) ; le débord de 881 à 1000 px se règle dans CT-5
@@ -18,12 +18,12 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
 - CT-3 [nœud] : téléphone en paysage (844 x 390, 667 x 375) : la constellation déployée de Compétences et le système zoomé de Projets (hors Piscine) ont une hauteur fixée par la largeur seule (`PHONE_RATIO` de `js/sections/skills-pose.js:16` et `js/sections/projects-zoom.js:33`) : étoile, nom et panneau sous la barre d'onglets ou hors écran (mineur à la limite du majeur, cas commun) ; point de contrôle : cas paysage verts, cas portrait inchangés, groupes `competences` et `projets` sans nouveau rouge ; reprend le point 2 des reports de la relecture S8.C6 du `todo.md` (à retirer une fois corrigé)
   - [v] CT-3.1 tester : cas paysage de Compétences et de Projets (groupe `paysage`) ; fusionné dans `redesign/space` avec CT-3.2 le 15/11/2026
   - [v] CT-3.2 builder : `fitHeight` (`js/core/viewport.js`), hauteur du plan bornée dans Compétences ; rendu validé par Louis et fusionné le 15/11/2026 ; les 2 cas Projets du groupe `paysage` restent rouges jusqu'à CT-3.3
-  - [ ] CT-3.3 builder : même borne dans `zoomedHeight` de Projets avec la fonction de CT-3.2 ; dépend de : CT-3.2 ; niveau pressenti : haiku/high (brief étoffé)
-  - [ ] CT-3.4 checker : cas paysage verts, portrait inchangés, groupes `competences` et `projets` ; dépend de : CT-3.2 et CT-3.3
+  - [v] CT-3.3 builder (remplacé le 16/12/2026 par l'inclinaison 0,62 en paysage, reportée sur `main`) : même borne dans `zoomedHeight` de Projets avec la fonction de CT-3.2 ; dépend de : CT-3.2 ; niveau pressenti : haiku/high (brief étoffé)
+  - [v] CT-3.4 checker (groupe `paysage` du banc 27 sur 27, 16/12/2026) : cas paysage verts, portrait inchangés, groupes `competences` et `projets` ; dépend de : CT-3.2 et CT-3.3
 
 - CT-4 [nœud] : téléphone en paysage de largeur 820 px ou moins (667 x 375, 740 x 360) : le disque de Contact ouvert sur sa moitié haute devient un carré aussi large que la colonne (614 px à 667 x 375), dépasse la fenêtre en haut et en bas, bouton « ← Revenir au disque entier » sous la barre d'onglets (mineur, cas commun, même famille que CT-3) ; cause relue : `css/contact.css:235-236` (`#contact .disc.open { max-width: none; }` sous `@media (max-width: 51.25em)`), `HALF_BOX` carré dans `js/sections/contact-disc.js:9`, `scrollIntoView({ block: 'center' })` dans `js/sections/contact.js:104` ; point de contrôle : disque ouvert dans [barre du haut, haut de `.tabbar`] à 667 x 375, groupe `contact` inchangé en portrait
   - [x] CT-4.1 tester : cas rouges 667 x 375 et 740 x 360 plus garde-fou portrait, dans `tests/browser/contact-landscape.js` (groupe `paysage`) ; dépend de : CT-3.1 ; fait par : haiku/high ; rejoué par le moniteur : 3 réussis, 6 rouges comme attendu, commité sur `agent/ct-4-1` (7c102df, depuis `agent/ct-3-1`), non fusionné
-  - [ ] CT-4.2 fixer : borne CSS de la largeur du disque ouvert par la hauteur visible (`css/contact.css`) ; dépend de : CT-4.1 ; niveau pressenti : haiku/high ; rendu montré à Louis avant la fusion
+  - [v] CT-4.2 fixer (remplacé le 16/12/2026 par le disque ouvert sur sa moitié droite en paysage, reporté sur `main`) : borne CSS de la largeur du disque ouvert par la hauteur visible (`css/contact.css`) ; dépend de : CT-4.1 ; niveau pressenti : haiku/high ; rendu montré à Louis avant la fusion
 
 - CT-5 [nœud] : noms d'étoiles au survol d'une constellation, sur ordinateur : 5 chevauchements de 881 à 1920 px (Systèmes, Outils de dev, Réseau et BDD, Outils) et débord à droite de « Processus, pipes et signaux » de 881 à 1000 px (mineur, cas commun) ; point de contrôle : aucun chevauchement ni débord au survol de 881 à 2560 px, FR et EN, dans les 8 constellations
   - [v] CT-5.1 maquette jetable de 3 rendus jouables ; choix de Louis le 15/11/2026 : `avoid` (tous les noms affichés, un nom gênant change de place) ; maquette supprimée
