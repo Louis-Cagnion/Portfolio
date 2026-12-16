@@ -1,18 +1,30 @@
 /*
 Contact : disque d'or dont l'étiquette copie l'adresse e-mail et dont chaque sillon mène à un
-réseau ; sur téléphone, le disque est verrouillé puis s'ouvre sur sa moitié haute.
+réseau ; sur téléphone, le disque est verrouillé puis s'ouvre sur sa moitié haute (sa moitié
+droite en paysage), noms sur deux lignes, lettres droites en paysage.
 Structure et comportement de la maquette ;
 dessin dans contact-disc.js, styles dans css/contact.css.
 */
 import { BREAKPOINTS, el } from '../core/dom.js';
 import { ease, lerp, reduced, scrollBehavior } from '../core/motion.js';
 import { format } from '../core/i18n.js';
-import { buildDisc, FULL_BOX, HALF_BOX } from './contact-disc.js';
+import {
+  buildDisc,
+  FULL_BOX,
+  HALF_BOX,
+  layoutNames,
+  placeNames,
+  RIGHT_BOX,
+  setNameText,
+} from './contact-disc.js';
 
 const REVERT_MS = 2200; // retour de l'invite après une copie réussie
 const TWEEN_MS = 700; // ouverture et fermeture du disque
 const TOUCH = ['touch', 'pen'];
 const ARROW = '←';
+const LANDSCAPE = '(orientation: landscape) and (max-height: 32em)'; // téléphone couché
+const OFFSET_UP = 25; // début des noms le long des anneaux, en % du cercle : en haut
+const OFFSET_SIDE = 50; // et à droite, en paysage
 
 /**
  * @brief Monte la rubrique Contact : structure construite une fois, textes remplis par update.
@@ -31,6 +43,8 @@ export function mount(root) {
     copy: 'idle', // idle | ok | fail
     voice: { kind: 'none', k: 0 }, // ce que l'annonce dit, retraduit à la bascule de langue
     open: false,
+    side: false, // ouvert sur sa moitié droite (paysage)
+    offset: OFFSET_UP, // début des noms, en % du cercle
     box: FULL_BOX.slice(),
     run: 0,
     timer: 0,
@@ -42,6 +56,7 @@ export function mount(root) {
   const hint = el('button', { type: 'button', class: 'rec-hint' });
   let art = null;
   const phone = matchMedia(BREAKPOINTS.phoneDisc);
+  const landscape = matchMedia(LANDSCAPE);
 
   const voiceText = () => {
     const { kind, k } = state.voice;
@@ -59,7 +74,8 @@ export function mount(root) {
   };
   const engraving = () => ({ idle: c.copyHint, ok: c.copied, fail: c.copyFailedHint });
   const renderCore = () => {
-    art.coreText.textContent = engraving()[state.copy];
+    setNameText(art.coreText, engraving()[state.copy]);
+    if (state.open) arrange();
   };
   const preview = (k) => {
     art.grooves.forEach((groove, i) => {
@@ -77,15 +93,25 @@ export function mount(root) {
     state.box = box;
     art.disc.setAttribute('viewBox', box.map((n) => n.toFixed(1)).join(' '));
   };
-  const tween = (to, done) => {
+  /**
+   * @brief Noms sur une ou deux lignes selon l'état du disque, puis replacés sur l'anneau.
+   */
+  const arrange = () => {
+    layoutNames(art.disc, { open: state.open, side: state.side });
+    placeNames(art.disc, state.offset, state.side);
+  };
+  const tween = (to, toOffset, done) => {
     const token = ++state.run;
     const from = state.box.slice();
+    const fromOffset = state.offset;
     const start = performance.now();
     const span = reduced() ? 0 : TWEEN_MS;
     const step = () => {
       if (token !== state.run) return;
       const t = span ? Math.min(1, (performance.now() - start) / span) : 1;
       setBox(from.map((a, i) => lerp(a, to[i], ease(t))));
+      state.offset = lerp(fromOffset, toOffset, ease(t));
+      placeNames(art.disc, state.offset, state.side);
       if (t < 1) requestAnimationFrame(step);
       else done?.();
     };
@@ -101,14 +127,19 @@ export function mount(root) {
     disarm();
     art.disc.classList.add('open');
     syncDisc();
+    state.side = landscape.matches;
+    arrange();
     art.disc.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
-    tween(HALF_BOX);
+    if (state.side) tween(RIGHT_BOX, OFFSET_SIDE);
+    else tween(HALF_BOX, OFFSET_UP);
   };
   const closeDisc = () => {
     if (!state.open) return;
     state.open = false;
     syncDisc();
-    tween(FULL_BOX, () => {
+    state.side = false;
+    arrange();
+    tween(FULL_BOX, OFFSET_UP, () => {
       if (!state.open) art.disc.classList.remove('open');
     });
   };
@@ -222,6 +253,9 @@ export function mount(root) {
         state.open = false;
         state.run++;
         setBox(FULL_BOX.slice());
+        state.side = false;
+        state.offset = OFFSET_UP;
+        arrange();
         disc.classList.remove('open');
       }
       syncDisc();
@@ -254,7 +288,7 @@ export function mount(root) {
     art.grooves.forEach((groove, k) => {
       const { name } = c.channels[k];
       groove.link.setAttribute('aria-label', format(c.groove, { n: k + 1, name }));
-      groove.text.textContent = name.toUpperCase();
+      setNameText(groove.text, name.toUpperCase());
     });
     renderCore();
     syncDisc();
