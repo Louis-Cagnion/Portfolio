@@ -1,13 +1,15 @@
 /* Projets en PAYSAGE sur téléphone (844 x 390 et 667 x 375, mise en page téléphone sous
-880 px) : le système zoomé « Tressol-Chabrier » tient dans la place visible, entre la barre du
-haut et la barre d'onglets : soleil entièrement visible et au moins la moitié des planètes
-(centre) dans cette zone. Cas 3 : garde-fou en portrait (390 x 844), hauteur du plan zoomé =
-largeur x 1,25 (système hors Piscine). Mouvement réduit : état final stable ; clic réel au
-centre du soleil (piège 9 et 12), mesures en coordonnées de la fenêtre sans défilement ajouté.
-Gestes et sondes : projects-probe.js. */
+880 px) : le système zoomé « Tressol-Chabrier » tient dans la place visible, entre le bas de la
+barre du haut et le haut de la barre d'onglets : soleil entièrement visible et toutes ses
+planètes (centre de chaque `.pl-body`) dans cette zone ; orbites inclinées à 0,62 (`ry / rx`,
+comme au bureau). Cas 3 : garde-fou en portrait (390 x 844), hauteur du plan zoomé =
+largeur x 1,25 (système hors Piscine) et orbites à 0,9. Mouvement réduit : état final stable ;
+clic réel au centre du soleil (piège 9 et 12), mesures en coordonnées de la fenêtre sans
+défilement ajouté. Gestes et sondes : projects-probe.js. */
 import {
   describe,
   goTo,
+  isVisible,
   makeStorage,
   openSite,
   settle,
@@ -35,6 +37,9 @@ const SIZES = [
 ];
 const PORTRAIT = { width: 390, height: 844 };
 const PHONE_RATIO = 1.25; // hauteur du système zoomé en largeurs (hors Piscine)
+const LANDSCAPE_TILT = 0.62; // ry / rx des orbites zoomées en paysage, comme au bureau
+const PORTRAIT_TILT = 0.9; // ry / rx des orbites zoomées en portrait
+const TILT_TOLERANCE = 0.01; // écart admis sur ry / rx
 const TOLERANCE = 1; // px
 
 const px = (n) => n.toFixed(0);
@@ -81,40 +86,80 @@ async function openZoomed(size, index) {
   }
 }
 
-/** Cas 2 : soleil entièrement visible, au moins la moitié des planètes dans la zone. */
+/** Haut et bas de la place visible : bas de `header.bar`, haut de `nav.tabbar`, sinon null. */
+function zoneOf(site) {
+  const head = site.doc.querySelector('header.bar');
+  const tabbar = site.doc.querySelector('nav.tabbar');
+  if (!head || !tabbar || !tabbar.getClientRects().length) return null;
+  return {
+    top: head.getBoundingClientRect().bottom,
+    bottom: tabbar.getBoundingClientRect().top,
+  };
+}
+
+/** Vrai si le centre du `.pl-body` (corps, sans étiquette) de `project` est dans la zone. */
+function inZone(site, project, zone) {
+  const body = planetOf(site, project)?.querySelector('.pl-body');
+  if (!body) return false;
+  const { x, y } = centre(body.getBoundingClientRect());
+  return x >= 0 && x <= site.win.innerWidth && y >= zone.top && y <= zone.bottom;
+}
+
+/** Valeurs `ry / rx` des orbites visibles du système zoomé (NaN si `ry` manque). */
+function ratiosOf(site) {
+  const orbits = [...site.doc.querySelectorAll('#projects .sys.on ellipse.orbit')];
+  return orbits
+    .filter((orbit) => isVisible(orbit))
+    .map((orbit) => Number(orbit.getAttribute('ry')) / Number(orbit.getAttribute('rx')));
+}
+
+/** Problèmes des orbites visibles du système zoomé : `ry / rx` égal à `wanted` près. */
+function tiltProblems(site, wanted) {
+  const ratios = ratiosOf(site);
+  if (!ratios.length) return ['aucune orbite visible dans le système zoomé'];
+  const off = ratios.filter((ratio) => !(Math.abs(ratio - wanted) <= TILT_TOLERANCE));
+  if (!off.length) return [];
+  const low = Math.min(...ratios).toFixed(3);
+  const high = Math.max(...ratios).toFixed(3);
+  return [
+    `${off.length} orbite(s) sur ${ratios.length} hors de ${wanted.toFixed(2)} ` +
+    `à ${TILT_TOLERANCE} près (ry / rx de ${low} à ${high})`,
+  ];
+}
+
+/** Cas 2 : soleil entièrement visible, toutes les planètes dans la place visible. */
 async function runLandscape(size) {
   const ctx = { group: GROUP, section: 'projects', width: size.width, lang: 'fr' };
-  const name = `paysage ${size.width} x ${size.height} : soleil et au moins la moitié des ` +
-    'planètes dans la place visible, au-dessus de .tabbar';
+  const name = `paysage ${size.width} x ${size.height} : soleil entièrement visible et ` +
+    'toutes les planètes entre le bas de header.bar et le haut de nav.tabbar';
   await test(ctx, name, async () => {
     const { site, system } = await openZoomed(size, 0);
     try {
       const { win, doc } = site;
-      const bar = doc.querySelector('nav.tabbar')?.getBoundingClientRect();
+      const zone = zoneOf(site);
       const disc = doc.querySelector('#projects .sys.on .sun-btn > circle:not(.sun-glow)');
-      if (!bar || !disc) return ['nav.tabbar ou disque du soleil du système zoomé absent'];
+      if (!zone || !disc) {
+        return ['header.bar, nav.tabbar ou disque du soleil du système zoomé absent'];
+      }
       const sun = disc.getBoundingClientRect();
       const plan = parts(site).svg.getBoundingClientRect();
-      const ceiling = Math.min(win.innerHeight, bar.top);
-      const seen = system.projects.filter((project) => {
-        const body = planetOf(site, project)?.querySelector('.pl-body');
-        if (!body) return false;
-        const { x, y } = centre(body.getBoundingClientRect());
-        return x >= 0 && x <= win.innerWidth && y >= 0 && y < ceiling;
-      });
+      const ceiling = Math.min(win.innerHeight, zone.bottom);
+      const total = system.projects.length;
+      const away = system.projects.filter((project) => !inZone(site, project, zone));
       const where = `fenêtre ${win.innerWidth} x ${win.innerHeight}, plan ` +
         `${px(plan.top)} à ${px(plan.bottom)} (${px(plan.height)} px), soleil ` +
-        `${px(sun.top)} à ${px(sun.bottom)}, .tabbar haut ${px(bar.top)}, scrollY ` +
+        `${px(sun.top)} à ${px(sun.bottom)}, zone ${px(zone.top)} à ${px(zone.bottom)}, ` +
+        `${total - away.length} planète(s) sur ${total} dans la zone, scrollY ` +
         `${px(win.scrollY)}`;
       const problems = [];
       if (sun.top < 0 || sun.bottom > ceiling)
         problems.push(
           `soleil (${px(sun.top)} à ${px(sun.bottom)}) hors de 0 à ${px(ceiling)}`,
         );
-      const total = system.projects.length;
-      if (seen.length * 2 < total)
-        problems.push(`${seen.length} planète(s) sur ${total} au centre visible, ` +
-          `au moins ${Math.ceil(total / 2)} attendue(s)`);
+      if (away.length) {
+        const names = away.map((project) => plain(project.title)).join(', ');
+        problems.push(`${away.length} planète(s) sur ${total} hors de la zone : ${names}`);
+      }
       return problems.length ? [...problems, where] : [];
     } finally {
       site.close();
@@ -122,17 +167,35 @@ async function runLandscape(size) {
   });
 }
 
-/** Cas 3 : portrait, plan zoomé de hauteur largeur x 1,25 (système 0, hors Piscine). */
+/** Cas 2 bis : orbites visibles du système zoomé inclinées à 0,62 (`ry / rx`). */
+async function runLandscapeTilt(size) {
+  const ctx = { group: GROUP, section: 'projects', width: size.width, lang: 'fr' };
+  const name = `paysage ${size.width} x ${size.height} : orbites inclinées à 0,62 ` +
+    '(ry / rx) dans le système zoomé';
+  await test(ctx, name, async () => {
+    const { site } = await openZoomed(size, 0);
+    try {
+      return tiltProblems(site, LANDSCAPE_TILT);
+    } finally {
+      site.close();
+    }
+  });
+}
+
+/** Cas 3 : portrait, plan zoomé de hauteur largeur x 1,25 et orbites à 0,9 (système 0). */
 async function runPortrait() {
   const ctx = { group: GROUP, section: 'projects', width: PORTRAIT.width, lang: 'fr' };
-  await test(ctx, 'portrait 390 x 844 : plan zoomé de hauteur largeur x 1,25', async () => {
+  const name = 'portrait 390 x 844 : plan zoomé de hauteur largeur x 1,25, orbites à 0,9';
+  await test(ctx, name, async () => {
     const { site, system } = await openZoomed(PORTRAIT, 0);
     try {
       const plan = parts(site).svg.getBoundingClientRect();
       const wanted = plan.width * PHONE_RATIO;
-      if (Math.abs(plan.height - wanted) <= TOLERANCE) return [];
-      return [`plan de « ${plain(system.name)} » : ${plan.height.toFixed(1)} px au lieu de ` +
-        `${wanted.toFixed(1)} px (largeur ${plan.width.toFixed(1)} px)`];
+      const problems = [];
+      if (Math.abs(plan.height - wanted) > TOLERANCE)
+        problems.push(`plan de « ${plain(system.name)} » : ${plan.height.toFixed(1)} px au ` +
+          `lieu de ${wanted.toFixed(1)} px (largeur ${plan.width.toFixed(1)} px)`);
+      return [...problems, ...tiltProblems(site, PORTRAIT_TILT)];
     } finally {
       site.close();
     }
@@ -141,6 +204,9 @@ async function runPortrait() {
 
 /** Joue les trois cas du paysage de Projets (hors du filtre `widths`). */
 export async function runProjectsLandscape() {
-  for (const size of SIZES) await runLandscape(size);
+  for (const size of SIZES) {
+    await runLandscape(size);
+    await runLandscapeTilt(size);
+  }
   await runPortrait();
 }
