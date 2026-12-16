@@ -244,10 +244,10 @@ describe('planetSlots, la Piscine suit la disposition commune', () => {
 
 describe('planetSlots, données réelles', () => {
   for (const lang of LANGS) {
-    test(`${lang} : 4 systèmes, une orbite et des valeurs finies par projet`, async () => {
+    test(`${lang} : 5 systèmes, une orbite et des valeurs finies par projet`, async () => {
       const { planetSlots, systemRadii } = await load();
       const systems = readLocale(lang).projects.systems;
-      assert.deepEqual(systems.map(s => s.id), ['pro', 'perso', 'school', 'piscine']);
+      assert.deepEqual(systems.map(s => s.id), ['pro', 'perso', 'rncp6', 'school', 'piscine']);
       systems.forEach((system, systemIndex) => {
         for (const phone of [false, true]) {
           const options = { phone, systemIndex };
