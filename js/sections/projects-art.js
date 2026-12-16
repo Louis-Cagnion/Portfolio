@@ -411,8 +411,9 @@ export function buildSystems(systems, text, { phone = false, width = 0 } = {}) {
 /**
  * @brief Décalage et échelle de l'étiquette d'une planète.
  *
- * Au repos, à droite de la planète. Système zoomé : écartée du soleil selon l'angle,
- * toujours dans la vue de la caméra.
+ * Au repos, à droite de la planète, à gauche si la place manque à droite ; bornée au bord
+ * gauche de la vue. Système zoomé : écartée du soleil selon l'angle, toujours dans la vue
+ * de la caméra.
  *
  * @param {object} planet planète (`size`, `angle`, `systemIndex`, mesures)
  * @param {{ x: number, y: number }} point position de la planète dans le plan
@@ -431,6 +432,10 @@ export function placeLabel(planet, point, view) {
   let boxY = y - labelHeight / 2;
   const left = camera.cx - camera.w / 2 + EDGE * u;
   const right = camera.cx + camera.w / 2 - EDGE * u;
+  if (zoomedIndex < 0 && boxX + labelWidth > right)
+    boxX = x - offset - labelWidth;
+  if (zoomedIndex < 0)
+    boxX = Math.max(left, boxX);
   if (zoomedIndex === planet.systemIndex) {
     const cos = Math.cos(planet.angle);
     const sin = Math.sin(planet.angle);
