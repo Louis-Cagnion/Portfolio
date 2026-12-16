@@ -19,6 +19,7 @@ export const TINTS = Object.freeze({
   perso: { sun: ['#f3e1ff', '#a46bd8'], planet: ['#e3c3ff', '#7a45b0'] },
   school: { sun: ['#dcfff8', '#4fd1c5'], planet: ['#b8f5ec', '#25857c'] },
   piscine: { sun: ['#e2f0ff', '#4f8cff'], planet: ['#bcd8ff', '#2f62c9'] },
+  rncp6: { sun: ['#ffe9e2', '#ee6a52'], planet: ['#ffcabb', '#b8412c'] },
 });
 const TILT = 0.42;
 const SYSTEM_ROW = 270;
@@ -61,7 +62,7 @@ let measurer = null; // contexte canvas de mesure, créé une seule fois
 /**
  * @brief Teinte d'un système.
  *
- * @param {string} systemId identifiant (`pro`, `perso`, `school` ou `piscine`)
+ * @param {string} systemId identifiant d'un système (clé de `TINTS`)
  *
  * @returns {{ sun: string[], planet: string[] }} deux couleurs, du centre vers le bord
  * @throws {Error} Si l'identifiant n'a pas de teinte (il est cité dans le message).
@@ -73,7 +74,8 @@ export function tintOf(systemId) {
 }
 
 /**
- * @brief Plan des systèmes : deux par deux au bureau, en colonne sur téléphone.
+ * @brief Plan des systèmes : deux par deux au bureau, le dernier centré quand il est seul
+ *   sur sa rangée, en colonne sur téléphone.
  *
  * @param {number} count nombre de systèmes
  * @param {boolean} phone mode téléphone
@@ -92,12 +94,15 @@ export function geometry(count, phone) {
     return { width: PHONE_WIDTH, height: SYSTEM_ROW * count, cells };
   }
   const half = DESK_WIDTH / 2;
-  const cells = Array.from({ length: count }, (_, k) => ({
-    x: half * (k % 2),
-    y: SYSTEM_ROW * Math.floor(k / 2),
-    w: half,
-    h: SYSTEM_ROW,
-  }));
+  const cells = Array.from({ length: count }, (_, k) => {
+    const alone = k === count - 1 && count % 2 === 1;
+    return {
+      x: alone ? half / 2 : half * (k % 2),
+      y: SYSTEM_ROW * Math.floor(k / 2),
+      w: half,
+      h: SYSTEM_ROW,
+    };
+  });
   return { width: DESK_WIDTH, height: SYSTEM_ROW * Math.ceil(count / 2), cells };
 }
 
@@ -332,7 +337,7 @@ function buildPlanet(system, project, slot, phone) {
  * @brief Système au repos : cellule, orbites, soleil et planètes.
  *
  * @param {object} data système de `projects.systems`
- * @param {number} index rang du système dans `projects.systems`, entier de 0 à 3
+ * @param {number} index rang du système dans `projects.systems`, à partir de 0
  * @param {object} cell cellule { x, y, w, h } du plan
  * @param {{ text: object, phone: boolean }} context textes et mode
  *

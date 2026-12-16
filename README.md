@@ -27,7 +27,7 @@ The site is a single page with five sections, shown one at a time over an animat
 | Home | The mission, the name, a short pitch, two calls to action, a telemetry panel with the key steps of the career and a "pilot file" with the author's background. |
 | Journey | A ship that travels from stop to stop (from Earth to a galaxy) along a path; choosing a stop flies the ship there and shows its story below. |
 | Skills | Eight constellations whose stars are skills, each star drawn according to its level (unknown, beginner, intermediate, advanced). A constellation unfolds into a panel with a description and linked projects. |
-| Projects | Four star systems, one planet per project (professional, personal, school and the 42 piscine). Zooming into a system shows its projects; a planet opens a side sheet with details and links. |
+| Projects | Five star systems, one planet per project (professional, personal, RNCP6, school and the 42 piscine). Zooming into a system shows its projects; a planet opens a side sheet with details and links. |
 | Contact | A golden record: its label copies the email address and each groove leads to a network. |
 
 The Skills section links to [Devpedia](https://louis-cagnion.github.io/Devpedia/) for a more detailed view of each technology and to the [Solo_leveling](https://louis-cagnion.github.io/Solo_leveling/) dashboard for the measured progress, and a linked project in a skill panel jumps straight to its planet in the Projects section.

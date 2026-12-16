@@ -537,7 +537,7 @@
   },
   "projects": {
     "title": "Mes projets",
-    "lede": "Quatre systèmes stellaires, un par univers : chaque planète en orbite est un projet. Sélectionne un système pour t'en approcher, puis une planète pour ouvrir son projet.",
+    "lede": "Cinq systèmes stellaires, un par univers : chaque planète en orbite est un projet. Sélectionne un système pour t'en approcher, puis une planète pour ouvrir son projet.",
     "back": "Tous les systèmes",
     "count": "{n} projets",
     "approach": "Approcher le système {name}",
@@ -901,6 +901,113 @@
                   "Bloons TD 6 : un catalogue des statistiques des ballons (par vie et par manche), celles des singes restant à brancher (non terminé)",
                   "Tusmo : un chercheur de mots (lettres imposées, préfixe, lettres exclues, dictionnaire français)",
                   "Solo Leveling : un système de jeu inspiré de la série, en C, avec sauvegardes (non terminé)"
+                ]
+              }
+            ],
+            "links": [],
+            "media": []
+          }
+        ]
+      },
+      {
+        "id": "rncp6",
+        "name": "RNCP6",
+        "intro": "Les projets du titre « Concepteur développeur de solutions informatiques » (RNCP6) de l'école 42 que j'ai terminés : un moteur de rendu 3D en C et deux projets autour du noyau Linux.",
+        "projects": [
+          {
+            "id": "scop",
+            "title": "Scop",
+            "summary": "Une visionneuse 3D en C : lecture des fichiers .obj et .mtl, matrices et triangulation écrites à la main, rendu avec OpenGL 3.3, bonus compris dont un cristal de verre qu'on déforme à la souris.",
+            "tags": ["C", "OpenGL", "GLSL"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "Le sujet demande un petit programme qui affiche en 3D un objet exporté d'un logiciel comme Blender (un fichier .obj), en perspective, qu'on peut tourner et déplacer selon ses trois axes. Les faces doivent se distinguer par des couleurs, et une touche applique une texture avec une transition douce. Aucune bibliothèque ne doit charger l'objet, calculer les matrices ou lire les shaders : seules la fenêtre et les événements en ont une. Le logo 42 doit tourner autour de son axe central. Les bonus portent sur les objets complexes, les textures sans étirement et une fonction de son choix."
+              },
+              {
+                "type": "text",
+                "html": "J'ai conçu et écrit seul le moteur de rendu, les matrices, les shaders, la triangulation et la première version de chaque analyseur (.obj, .mtl et PPM). Un fichier mal formé est refusé avec un message qui en nomme la cause, au lieu de faire planter le programme. Claude Code a servi pour la documentation, quelques explications et le durcissement du programme après un crash-test ; j'ai relu chaque modification."
+              },
+              {
+                "type": "text",
+                "html": "Ce que j'ai ajouté ou choisi, en particulier pour les bonus :"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Objets complexes : une triangulation par découpe d'oreilles que j'ai écrite à la main gère les faces concaves, ce qui rend correctement la théière d'origine, aux artefacts de bord inhabituels",
+                  "Textures sans étirement : sans coordonnées de texture dans le fichier, l'image est plaquée selon les trois axes puis mélangée selon l'orientation de chaque face",
+                  "Ma propre fonctionnalité : un cristal à douze côtés qui flotte dans la scène, dont le verre réfracte la lumière avec une dispersion des couleurs ; les touches R et F le font passer de solide à liquide, et il se déforme comme du caoutchouc quand on le saisit à la souris, un ressort amorti le ramenant à sa forme",
+                  "Une vue en gris par triangle (touche G) pour voir chaque triangle, plusieurs objets affichés ensemble sur une grille et une caméra qui se cadre seule"
+                ]
+              }
+            ],
+            "links": [],
+            "media": []
+          },
+          {
+            "id": "ft_linux",
+            "title": "ft_linux",
+            "summary": "Une distribution Linux construite à la main dans une machine virtuelle QEMU, bonus compris : serveur X et gestionnaire de fenêtres Fluxbox.",
+            "tags": ["Linux", "Noyau", "QEMU", "SSH"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "Le sujet demande de construire sa propre distribution Linux en suivant le livre « Linux From Scratch » : compiler un noyau, installer les programmes à la main, sans gestionnaire de paquets, respecter la hiérarchie des fichiers et avoir accès à Internet. Le bonus laisse installer en plus un serveur X et un gestionnaire de fenêtres."
+              },
+              {
+                "type": "text",
+                "html": "Je l'ai construite dans une machine virtuelle QEMU pilotée en ligne de commande (disques qcow2, script de lancement), depuis un hôte Ubuntu d'appoint : disque partitionné (démarrage, swap, racine et une partition pour les sources du noyau), chaîne d'outils temporaire, chroot, paquets du système, scripts de démarrage SysV, noyau compilé avec ses modules, puis GRUB."
+              },
+              { "type": "text", "html": "Ce que j'ai ajouté ou choisi :" },
+              {
+                "type": "list",
+                "items": [
+                  "Un port SSH : le port 2222 de mon poste est redirigé vers le port 22 de la machine, ce qui permet de lancer les commandes et de copier des fichiers depuis mon terminal, au lieu de les taper dans la fenêtre de la machine virtuelle",
+                  "OpenSSH installé à la main depuis ses sources, comme exemple d'installation d'un paquet sans gestionnaire",
+                  "Un noyau préparé pour la suite : modules chargeables, USB, debugfs et console série, utiles au projet Little Penguin 1",
+                  "Pour le bonus, un serveur X (Xorg) et le gestionnaire de fenêtres Fluxbox, sans bureau complet, car c'est ce qui demande le moins de paquets en plus ; Mesa en rendu logiciel, libinput et D-Bus complètent l'ensemble",
+                  "Un bureau personnalisé : style de fenêtres « Nuit », polices Inter et JetBrains Mono, image de fond, xcompmgr et dmenu",
+                  "Le bonus réalisé sur un clone du disque, jamais sur celui qui est défendu, pour ne pas risquer la partie obligatoire"
+                ]
+              },
+              {
+                "type": "text",
+                "html": "Le disque est trop gros pour être publié : seule sa somme de contrôle est rendue. J'en ai gardé la documentation (les commandes de chaque chapitre, la préparation de la défense et un glossaire). Claude Code a préparé les blocs de commandes et les tests de vérification, que j'ai lancés dans la machine. Cette distribution m'a ensuite servi de machine pour le projet Little Penguin 1."
+              }
+            ],
+            "links": [],
+            "media": []
+          },
+          {
+            "id": "little_penguin_1",
+            "title": "Little Penguin 1",
+            "summary": "Dix défis de développement noyau Linux : compiler un noyau, puis écrire des modules, dans une machine virtuelle pilotée par SSH.",
+            "tags": ["C", "Noyau Linux", "Modules", "QEMU", "SSH"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "Dix défis inspirés d'Eudyptula pour apprendre le développement du noyau Linux : compiler et démarrer un noyau, puis écrire des modules. Tout se fait sur la distribution faite à la main de ft_linux, et certains défis se rendent par une preuve, comme un journal de démarrage, plutôt que par du code."
+              },
+              { "type": "text", "html": "Parmi les modules écrits :" },
+              {
+                "type": "list",
+                "items": [
+                  "Un module chargé automatiquement au branchement d'un clavier USB, par une règle udev",
+                  "Un périphérique misc dont on lit et écrit l'identifiant",
+                  "Des fichiers debugfs protégés par un verrou",
+                  "Un fichier /proc/mymounts qui liste les points de montage"
+                ]
+              },
+              { "type": "text", "html": "Ce que j'ai mis en place pour y travailler :" },
+              {
+                "type": "list",
+                "items": [
+                  "Un port SSH redirigé vers la machine virtuelle : j'écris le code dans mon éditeur sur mon poste et je compile dans la machine, au lieu de travailler dans sa fenêtre",
+                  "Les journaux de démarrage capturés par le port série de la machine dans un fichier de mon poste, complets et prêts à être rendus",
+                  "Un contrôleur USB virtuel dans la machine, pour brancher un clavier à chaud et prouver que le module se charge au branchement",
+                  "Git et sudo ajoutés à la distribution, installés depuis leurs sources",
+                  "Des documents pour comprendre : une carte des mécanismes, un glossaire et le récapitulatif de l'endroit où chaque module crée ses fichiers"
                 ]
               }
             ],
