@@ -6,31 +6,24 @@ Le placement vient de projects-layout.js ; le zoom, la boucle et la liste sont a
 
 Chaque export est documenté par son docstring.
 
-`view` : { u, camera: { cx, w }, zoomedIndex } ; u = unités du plan par pixel d'écran,
-camera = centre et largeur du plan visible, zoomedIndex = système zoomé (-1 au repos).
+`view` : { u, camera: { cx, w, cy, h }, zoomedIndex } ; u = unités du plan par pixel d'écran,
+camera = centre et taille du plan visible (`cy` et `h` posés par le zoom seulement),
+zoomedIndex = système zoomé (-1 au repos).
 */
 import { svg } from '../core/dom.js';
 import { format } from '../core/i18n.js';
-import {
-  HIT_RADIUS,
-  PISCINE_ID,
-  TAU,
-  planetSlots,
-  splitTitle,
-  systemRadii,
-} from './projects-layout.js';
+import { TAU, planetSlots, spreadBoxes, splitTitle, systemRadii } from './projects-layout.js';
 
 export const TINTS = Object.freeze({
   pro: { sun: ['#fff6da', '#e8b45a'], planet: ['#ffd88f', '#b9822f'] },
   perso: { sun: ['#f3e1ff', '#a46bd8'], planet: ['#e3c3ff', '#7a45b0'] },
   school: { sun: ['#dcfff8', '#4fd1c5'], planet: ['#b8f5ec', '#25857c'] },
-  [PISCINE_ID]: { sun: ['#e2f0ff', '#4f8cff'], planet: ['#bcd8ff', '#2f62c9'] },
+  piscine: { sun: ['#e2f0ff', '#4f8cff'], planet: ['#bcd8ff', '#2f62c9'] },
 });
 const TILT = 0.42;
 const SYSTEM_ROW = 270;
 const DESK_WIDTH = 1100;
 const PHONE_WIDTH = 360;
-const PISCINE_MAX_RADIUS = 215; // bureau : rayon de l'orbite extérieure de la Piscine
 export const PHONE_CAMERA = 370; // largeur du plan zoomé sur téléphone, en unités du plan
 const SUN_OFFSET_Y = -26; // le soleil est remonté pour laisser la place à son nom
 const SUN_GLOW_RADIUS = 44;
@@ -106,17 +99,6 @@ export function geometry(count, phone) {
     h: SYSTEM_ROW,
   }));
   return { width: DESK_WIDTH, height: SYSTEM_ROW * Math.ceil(count / 2), cells };
-}
-
-/**
- * @brief Unités du plan par pixel d'écran quand la caméra est à la largeur du zoom téléphone.
- *
- * @param {number} width largeur affichée du SVG en pixels (0 : largeur du plan téléphone)
- *
- * @returns {number} facteur appliqué aux rayons en pixels de la Piscine sur téléphone
- */
-export function phoneUnit(width) {
-  return PHONE_CAMERA / (width || PHONE_WIDTH);
 }
 
 /**
@@ -279,14 +261,13 @@ export function setPlanetActive(node, active) {
  *
  * @param {string} systemId identifiant du système (teinte)
  * @param {string} title titre brut
- * @param {{ size: number, lines: string[], phonePis: boolean }} shape rayon, lignes de
- *   l'étiquette et Piscine sur téléphone (classe `nearest`)
+ * @param {{ size: number, lines: string[] }} shape rayon et lignes de l'étiquette
  * @param {{ width: number, height: number }} box dimensions de l'étiquette
  *
  * @returns {object} nœuds : `g`, `hit`, `body`, `label`, `bg`, `name`
  */
 function buildPlanetNodes(systemId, title, shape, box) {
-  const { size, lines, phonePis } = shape;
+  const { size, lines } = shape;
   const hit = svg('circle', {
     class: 'pl-hit',
     r: size + HIT_MARGIN,
@@ -303,7 +284,7 @@ function buildPlanetNodes(systemId, title, shape, box) {
   const g = svg(
     'g',
     {
-      class: phonePis ? 'planet nearest' : 'planet',
+      class: 'planet',
       role: 'button',
       'aria-label': title,
     },
@@ -318,19 +299,19 @@ function buildPlanetNodes(systemId, title, shape, box) {
 /**
  * @brief Planète d'un projet : nœuds, taille, orbite, angle, vitesse et mesure d'étiquette.
  *
- * @param {object} system système construit (`index`, `phonePis`)
+ * @param {object} system système construit (`id`, `index`)
  * @param {object} project projet (`id`, `title`)
- * @param {object} slot emplacement de `planetSlots` (rayon déjà converti en unités du plan)
+ * @param {object} slot emplacement de `planetSlots` (rayon en unités du plan)
  * @param {boolean} phone mode téléphone
  *
  * @returns {object} planète : `id`, `nodes`, `size`, `radius`, `angle`, `speed`, `ring`,
- *   `systemIndex`, `lines`, `labelWidth`, `labelHeight`, `below`
+ *   `systemIndex`, `lines`, `labelWidth`, `labelHeight`
  */
 function buildPlanet(system, project, slot, phone) {
   const title = plainTitle(project.title);
   const lines = phone && title.length > SPLIT_OVER ? splitTitle(title) : [title];
   const box = labelSize(lines);
-  const shape = { size: slot.size, lines, phonePis: system.phonePis };
+  const shape = { size: slot.size, lines };
   const nodes = buildPlanetNodes(system.id, title, shape, box);
   return {
     id: project.id,
@@ -344,22 +325,7 @@ function buildPlanet(system, project, slot, phone) {
     lines,
     labelWidth: box.width,
     labelHeight: box.height,
-    below: system.phonePis,
   };
-}
-
-/**
- * @brief Écart d'angle de chaque planète à la première, pour l'espacement régulier du zoom.
- *
- * @param {object[]} slots emplacements du système, dans l'ordre des projets
- * @param {boolean} isPiscine vrai pour le système de la Piscine, faux pour les autres
- *
- * @returns {number[]} `rel` de chaque planète
- */
-function relativeAngles(slots, isPiscine) {
-  return slots.map((slot, j) => (isPiscine
-    ? slot.angle - slots[0].angle
-    : (j * TAU) / slots.length));
 }
 
 /**
@@ -368,23 +334,15 @@ function relativeAngles(slots, isPiscine) {
  * @param {object} data système de `projects.systems`
  * @param {number} index rang du système dans `projects.systems`, entier de 0 à 3
  * @param {object} cell cellule { x, y, w, h } du plan
- * @param {{ text: object, phone: boolean, width: number }} context textes, mode, largeur
+ * @param {{ text: object, phone: boolean }} context textes et mode
  *
  * @returns {{ system: object, planets: object[] }} références du système et de ses planètes
  */
 function buildSystem(data, index, cell, context) {
-  const { text, phone, width } = context;
-  const isPiscine = data.id === PISCINE_ID;
-  const phonePis = isPiscine && phone;
-  const scale = phonePis ? phoneUnit(width) : 1;
+  const { text, phone } = context;
   const center = { x: cell.x + cell.w / 2, y: cell.y + SYSTEM_ROW / 2 + SUN_OFFSET_Y };
-  const radii = systemRadii(data.id, { phone, maxRadius: PISCINE_MAX_RADIUS })
-    .map((radius) => radius * scale);
-  const slots = planetSlots(data, {
-    phone,
-    systemIndex: index,
-    maxRadius: PISCINE_MAX_RADIUS,
-  }).map((slot) => ({ ...slot, radius: slot.radius * scale }));
+  const radii = systemRadii();
+  const slots = planetSlots(data, { systemIndex: index });
   const orbits = radii.map((radius) => svg('ellipse', {
     class: 'orbit', cx: center.x, cy: center.y, rx: radius, ry: radius * TILT,
   }));
@@ -400,14 +358,12 @@ function buildSystem(data, index, cell, context) {
     restTilt: TILT,
     orbits,
     maxRadius: Math.max(...radii),
-    phonePis,
     hit,
     sun: buildSun(data, center, text),
   };
-  const rel = relativeAngles(slots, isPiscine);
   const planets = data.projects.map((project, j) => ({
     ...buildPlanet(system, project, slots[j], phone),
-    rel: rel[j],
+    rel: (j * TAU) / slots.length,
   }));
   system.g = svg('g', { class: 'sys' }, hit, ...orbits, system.sun,
     ...planets.map((planet) => planet.nodes.g));
@@ -425,15 +381,15 @@ function buildSystem(data, index, cell, context) {
  *
  * @returns {{ children: SVGElement[], width: number, height: number, unit: number,
  *   systems: object[], planets: object[] }} systèmes (`id`, `index`, `g`, `cx`, `cy`, `tilt`,
- *   `orbits`, `maxRadius`, `phonePis`), planètes (`id`, `nodes`, `size`, `radius`, `angle`,
- *   `speed`, `rel`, `ring`, `systemIndex`, `lines`, `labelWidth`, `labelHeight`, `below`)
- * @throws {Error} Entrée invalide (dont Piscine hors de 20 projets) : nomme le fautif.
+ *   `orbits`, `maxRadius`), planètes (`id`, `nodes`, `size`, `radius`, `angle`, `speed`,
+ *   `rel`, `ring`, `systemIndex`, `lines`, `labelWidth`, `labelHeight`)
+ * @throws {Error} Entrée invalide : nomme le fautif.
  */
 export function buildSystems(systems, text, { phone = false, width = 0 } = {}) {
   validate(systems);
   const plan = geometry(systems.length, phone);
   const unit = plan.width / (width || plan.width);
-  const context = { text, phone, width };
+  const context = { text, phone };
   const built = systems.map((data, i) => buildSystem(data, i, plan.cells[i], context));
   const result = {
     children: [
@@ -455,10 +411,11 @@ export function buildSystems(systems, text, { phone = false, width = 0 } = {}) {
 /**
  * @brief Décalage et échelle de l'étiquette d'une planète.
  *
- * Au repos, à droite de la planète. Système zoomé : sous la planète si `below` (Piscine
- * téléphone), sinon écartée du soleil selon l'angle ; toujours dans la vue de la caméra.
+ * Au repos, à droite de la planète, à gauche si la place manque à droite ; bornée au bord
+ * gauche de la vue. Système zoomé : écartée du soleil selon l'angle, toujours dans la vue
+ * de la caméra.
  *
- * @param {object} planet planète (`size`, `angle`, `below`, `systemIndex`, mesures)
+ * @param {object} planet planète (`size`, `angle`, `systemIndex`, mesures)
  * @param {{ x: number, y: number }} point position de la planète dans le plan
  * @param {{ u: number, camera: { cx: number, w: number }, zoomedIndex: number }} view vue
  *
@@ -475,20 +432,19 @@ export function placeLabel(planet, point, view) {
   let boxY = y - labelHeight / 2;
   const left = camera.cx - camera.w / 2 + EDGE * u;
   const right = camera.cx + camera.w / 2 - EDGE * u;
+  if (zoomedIndex < 0 && boxX + labelWidth > right)
+    boxX = x - offset - labelWidth;
+  if (zoomedIndex < 0)
+    boxX = Math.max(left, boxX);
   if (zoomedIndex === planet.systemIndex) {
-    if (planet.below) {
-      boxX = Math.max(left, Math.min(right - labelWidth, x - labelWidth / 2));
-      boxY = y + planet.size + EDGE * u;
-    } else {
-      const cos = Math.cos(planet.angle);
-      const sin = Math.sin(planet.angle);
-      boxX = x + offset * cos - (labelWidth * (1 - cos)) / 2;
-      boxY = y + offset * sin - (labelHeight * (1 - sin)) / 2;
-      const clamped = Math.max(left, Math.min(right - labelWidth, boxX));
-      if (Math.abs(clamped - boxX) > LABEL_CLAMP_TOLERANCE && Math.abs(sin) < LABEL_SIDE_SIN)
-        boxY = sin >= 0 ? y + offset : y - offset - labelHeight;
-      boxX = clamped;
-    }
+    const cos = Math.cos(planet.angle);
+    const sin = Math.sin(planet.angle);
+    boxX = x + offset * cos - (labelWidth * (1 - cos)) / 2;
+    boxY = y + offset * sin - (labelHeight * (1 - sin)) / 2;
+    const clamped = Math.max(left, Math.min(right - labelWidth, boxX));
+    if (Math.abs(clamped - boxX) > LABEL_CLAMP_TOLERANCE && Math.abs(sin) < LABEL_SIDE_SIN)
+      boxY = sin >= 0 ? y + offset : y - offset - labelHeight;
+    boxX = clamped;
   }
   return { dx: boxX - x, dy: boxY - y, scale: u };
 }
@@ -496,13 +452,12 @@ export function placeLabel(planet, point, view) {
 /**
  * @brief Position d'une planète sur son orbite inclinée, avec son étiquette.
  *
- * @param {object} planet planète (`radius`, `angle`, `below`, mesures)
+ * @param {object} planet planète (`radius`, `angle`, mesures)
  * @param {{ cx: number, cy: number, tilt: number }} system système de la planète
  * @param {{ u: number, camera: { cx: number, w: number }, zoomedIndex: number }} view vue
  *
- * @returns {{ x: number, y: number, opacity: number, hitRadius: number | null,
- *   label: object }} position, opacité (0,75 derrière le soleil), rayon de la zone de
- *   toucher (Piscine téléphone, sinon null) et résultat de `placeLabel`
+ * @returns {{ x: number, y: number, opacity: number, label: object }} position, opacité
+ *   (0,75 derrière le soleil) et résultat de `placeLabel`
  */
 export function placePlanet(planet, system, view) {
   const x = system.cx + planet.radius * Math.cos(planet.angle);
@@ -511,13 +466,12 @@ export function placePlanet(planet, system, view) {
     x,
     y,
     opacity: Math.sin(planet.angle) < 0 ? FAR_OPACITY : 1,
-    hitRadius: planet.below ? HIT_RADIUS * view.u : null,
     label: placeLabel(planet, { x, y }, view),
   };
 }
 
 /**
- * @brief Pose une planète : translation, opacité, zone de toucher et étiquette.
+ * @brief Pose une planète : translation, opacité et étiquette.
  *
  * @param {object} planet planète renvoyée par `buildSystems`
  * @param {object} system système de la planète
@@ -534,14 +488,50 @@ export function renderPlanet(planet, system, view) {
   const position = `translate(${px} ${py})`;
   nodes.g.setAttribute('transform', position);
   nodes.g.style.opacity = placed.opacity;
-  if (placed.hitRadius !== null)
-    nodes.hit.setAttribute('r', placed.hitRadius.toFixed(RADIUS_DIGITS));
   nodes.label.setAttribute(
     'transform',
     `translate(${dx.toFixed(POSITION_DIGITS)} ${dy.toFixed(POSITION_DIGITS)})`
       + ` scale(${scale.toFixed(SCALE_DIGITS)})`,
   );
   return placed;
+}
+
+/**
+ * @brief Écarte les étiquettes qui se chevauchent dans le système zoomé, cadre de la caméra.
+ *
+ * À appeler après `renderPlanet` de chaque planète du système zoomé ; sans effet au repos.
+ *
+ * @param {{ planet: object, placed: object }[]} items planètes du système zoomé et résultat
+ *   de leur `renderPlanet`
+ * @param {{ u: number, camera: object, zoomedIndex: number }} view vue (`camera.cy` et
+ *   `camera.h` posés par le zoom)
+ */
+export function spreadLabels(items, view) {
+  const { u, camera } = view;
+  if (view.zoomedIndex < 0 || !Number.isFinite(camera.h)) return;
+  const edge = EDGE * u;
+  const bounds = {
+    left: camera.cx - camera.w / 2 + edge,
+    right: camera.cx + camera.w / 2 - edge,
+    top: camera.cy - camera.h / 2 + edge,
+    bottom: camera.cy + camera.h / 2 - edge,
+  };
+  const boxes = items.map(({ planet, placed }) => ({
+    x: placed.x + placed.label.dx,
+    y: placed.y + placed.label.dy,
+    w: planet.labelWidth * u,
+    h: planet.labelHeight * u,
+  }));
+  spreadBoxes(boxes, bounds).forEach((position, i) => {
+    const { planet, placed } = items[i];
+    const dx = position.x - placed.x;
+    const dy = position.y - placed.y;
+    planet.nodes.label.setAttribute(
+      'transform',
+      `translate(${dx.toFixed(POSITION_DIGITS)} ${dy.toFixed(POSITION_DIGITS)})`
+        + ` scale(${placed.label.scale.toFixed(SCALE_DIGITS)})`,
+    );
+  });
 }
 
 /**
@@ -565,27 +555,4 @@ export function tiltOrbit(orbit, tilt) {
  */
 export function restView(width, unit) {
   return { u: unit, camera: { cx: width / 2, w: width }, zoomedIndex: -1 };
-}
-
-/**
- * @brief Rayons de la Piscine sur téléphone : fixes en pixels, donc suivent la largeur.
- *
- * Sans effet sur les autres systèmes. L'appelant replace ensuite les planètes.
- *
- * @param {object} system système construit
- * @param {object[]} planets toutes les planètes de `buildSystems`
- * @param {number} width largeur affichée du SVG en pixels
- */
-export function rescalePhone(system, planets, width) {
-  if (!system.phonePis) return;
-  const k = phoneUnit(width);
-  const rings = systemRadii(system.id, { phone: true }).map((radius) => radius * k);
-  system.orbits.forEach((orbit, n) => {
-    orbit.setAttribute('rx', rings[n].toFixed(RADIUS_DIGITS));
-    tiltOrbit(orbit, system.tilt);
-  });
-  for (const planet of planets) {
-    if (planet.systemIndex === system.index) planet.radius = rings[planet.ring];
-  }
-  system.maxRadius = Math.max(...rings);
 }

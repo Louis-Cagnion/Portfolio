@@ -1,5 +1,5 @@
 /*
-Projets : quatre systèmes stellaires (une planète par projet), liste des projets et fiche.
+Projets : des systèmes stellaires (une planète par projet), liste des projets et fiche.
 Dessin dans projects-art.js, placement dans projects-layout.js, boucle d'animation dans
 projects-loop.js, zoom sur un système dans projects-zoom.js, fiche dans ui/sheet.js, styles
 dans css/projects.css.
@@ -14,14 +14,13 @@ import {
   plainTitle,
   remeasureLabels,
   renderPlanet,
+  spreadLabels,
   LABEL_FONT_SIZE,
-  rescalePhone,
   restView,
   tintOf,
 } from './projects-art.js';
-import { HIT_RADIUS, nearestPlanet } from './projects-layout.js';
 import { createLoop } from './projects-loop.js';
-import { BLEED, createZoom } from './projects-zoom.js';
+import { createZoom } from './projects-zoom.js';
 
 const ARROW = '←';
 const HELD = ':hover, :focus-visible'; // une planète survolée ou focalisée cesse de tourner
@@ -80,7 +79,6 @@ function buildParts() {
   const head = el('div', { class: 'sys-head' }, back, title, count);
   const plan = svg('svg', { class: 'systems', id: 'systems', role: 'group' });
   plan.style.setProperty('--label-size', `${LABEL_FONT_SIZE}px`);
-  plan.style.setProperty('--bleed', `${BLEED}px`);
   const layout = el(
     'div',
     { class: 'sys-layout', id: 'sysLayout' },
@@ -205,38 +203,6 @@ function bindRaise(node, next) {
 }
 
 /**
- * @brief Centre d'un nœud à l'écran.
- *
- * @param {Element} node nœud affiché
- *
- * @returns {{ x: number, y: number }} centre de sa boîte, en pixels de la fenêtre
- */
-function centerOf(node) {
-  const box = node.getBoundingClientRect();
-  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-}
-
-/**
- * @brief Planète touchée sur la Piscine zoomée sur téléphone : centre le plus proche du
- *   toucher, sinon planète dont l'étiquette est touchée.
- *
- * @param {{ x: number, y: number }} point toucher, en pixels de la fenêtre
- * @param {object[]} planets planètes du système zoomé
- *
- * @returns {object | null} planète, null si rien n'est sous le doigt
- */
-function planetUnder(point, planets) {
-  const centers = planets.map((planet) => ({ planet, ...centerOf(planet.nodes.body) }));
-  const near = nearestPlanet(point, centers, HIT_RADIUS);
-  if (near) return near.planet;
-  return planets.find((planet) => {
-    const box = planet.nodes.bg.getBoundingClientRect();
-    return point.x >= box.left && point.x <= box.right
-      && point.y >= box.top && point.y <= box.bottom;
-  }) ?? null;
-}
-
-/**
  * @brief Monte la rubrique Projets : structure construite une fois, systèmes au premier
  *   `update`.
  *
@@ -272,20 +238,22 @@ export function mount(root) {
     initSheet(document).open(sheetView(state.projects, found), origin, options);
   };
 
-  /** Replace chaque planète selon l'angle et la vue courants. */
+  /** Replace chaque planète selon l'angle et la vue courants, puis écarte les étiquettes. */
   const renderAll = () => {
     const { built, view } = state;
-    for (const planet of built.planets)
-      renderPlanet(planet, built.systems[planet.systemIndex], view);
+    const items = built.planets.map((planet) => ({
+      planet,
+      placed: renderPlanet(planet, built.systems[planet.systemIndex], view),
+    }));
+    spreadLabels(items.filter(({ planet }) => planet.systemIndex === view.zoomedIndex), view);
   };
 
-  /** Suit la largeur affichée : unité d'écran au repos, rayons de la Piscine sur téléphone. */
+  /** Suit la largeur affichée : unité d'écran au repos. */
   const fit = () => {
     const { built, view } = state;
     const width = parts.plan.clientWidth;
     if (!built || !width) return;
     if (view.zoomedIndex < 0) view.u = built.width / width;
-    for (const system of built.systems) rescalePhone(system, built.planets, width);
     renderAll();
   };
 
@@ -366,7 +334,7 @@ export function mount(root) {
     parts.plan.setAttribute('viewBox', `0 0 ${built.width} ${built.height}`);
     parts.plan.style.aspectRatio = `${built.width} / ${built.height}`;
     parts.plan.style.removeProperty('height');
-    parts.plan.classList.remove('zoomed', 'bleed');
+    parts.plan.classList.remove('zoomed');
     parts.layout.classList.remove('zfocus');
     Object.assign(view, restView(built.width, built.unit));
     wire(built);
@@ -408,16 +376,6 @@ export function mount(root) {
   const loop = createLoop(root, step);
   const syncStill = () => root.toggleAttribute('data-still', reduced());
 
-  parts.plan.addEventListener('click', (event) => {
-    if (event.defaultPrevented) return;
-    const { built, view } = state;
-    const index = view.zoomedIndex;
-    if (index < 0 || !built.systems[index].phonePis) return;
-    if (event.target.closest('.planet')) return;
-    const mine = built.planets.filter((planet) => planet.systemIndex === index);
-    const hit = planetUnder({ x: event.clientX, y: event.clientY }, mine);
-    if (hit) open(hit.id, hit.nodes.g);
-  });
   parts.back.addEventListener('click', () => zoom.exit());
   narrow.addEventListener('change', () => {
     if (state.projects) build();

@@ -1,33 +1,20 @@
 /*
 Placement des planètes de la section Projets : module pur, sans accès au DOM.
 Valeurs de la maquette validée (historique git, a49d2a5).
-Le placement ne dépend que de l'identifiant du système. La taille dépend du nombre de blocs,
-sauf à la Piscine, où elle dépend de la longueur du texte.
+Tous les systèmes, Piscine comprise, suivent la même disposition : le placement ne dépend que
+de l'ordre des projets, la taille que de leur nombre de blocs.
 */
 
 export const TAU = 2 * Math.PI;
-export const PISCINE_ID = 'piscine';
-const PISCINE_PROJECT_COUNT = 20;
 const SIZE_BASE = 7;
 const SIZE_PER_BLOCK = 1.4;
 const SIZE_BONUS_MAX = 6;
-// Piscine : du projet le plus court (taille d'un bloc) au plus long (taille maximale).
-const PISCINE_SIZE_MIN = SIZE_BASE + SIZE_PER_BLOCK;
-const PISCINE_SIZE_MAX = SIZE_BASE + SIZE_BONUS_MAX;
-export const HIT_RADIUS = 22; // rayon de toucher, en pixels d'écran (44 px de diamètre)
 const DEFAULT_RADII = [72, 120, 168];
-const RING_COUNT_OTHER = DEFAULT_RADII.length;
-const ANGLE_STEP_OTHER = 2.4;
-const DESK_RATIOS = [0.28, 0.46, 0.64, 0.82, 1];
-const DESK_COUNTS = [2, 4, 4, 5, 5];
-const DESK_OFFSETS = [1.1, 3.59, 4.46, 5.18, 0.71];
-const PHONE_RINGS_PX = [43, 83, 123];
-// Téléphone : un couple [anneau, angle] par module de la Piscine.
-const PHONE_SLOTS = [
-  [2, 4.42], [2, 4.995], [1, 6.059], [2, 1.875], [1, 3.043], [2, 5.448], [2, 1.296],
-  [0, 1.113], [2, 0.444], [2, 0.902], [2, 0.007], [1, 1.565], [1, 3.903], [1, 0.659],
-  [0, 3.428], [2, 5.82], [2, 3.49], [1, 2.253], [0, 5.268], [2, 2.661],
-];
+const RING_COUNT = DEFAULT_RADII.length;
+const ANGLE_STEP = 2.4;
+const SPREAD_PASSES = 200; // tours de séparation au plus par appel de spreadBoxes
+const SPREAD_TOLERANCE = 1e-9; // chevauchement ignoré (arrondis), en unités du plan
+const X_PUSH_RATIO = 0.25; // écart horizontal seulement s'il vaut moins du quart du vertical
 
 /**
  * @brief taille d'une planète selon le nombre de blocs du projet
@@ -47,141 +34,40 @@ export function planetSize(project) {
 }
 
 /**
- * @brief longueur du texte d'un projet, pour classer les planètes de la Piscine
+ * @brief rayons des orbites, les mêmes pour tous les systèmes
  *
- * @example textLength({ blocks: [{ type: 'list', items: ['ab', 'c'] }] }) -> 3
- *
- * @param {{ blocks: Array }} project projet : blocs `text` (`html`) ou `list` (`items`)
- *
- * @returns {number} nombre de caractères, sans séparateur entre les items
- */
-function textLength(project) {
-  return project.blocks
-    .map(block => (block.type === 'list' ? block.items.join('') : block.html).length)
-    .reduce((total, length) => total + length, 0);
-}
-
-/**
- * @brief tailles des planètes de la Piscine, selon le rang de longueur du texte
- *
- * @example piscineSizes([{ blocks: [] }, { blocks: [{ html: 'ab' }] }]) -> [8.4, 13]
- *
- * @param {{ blocks: Array }[]} projects projets de la Piscine
- *
- * @returns {number[]} une taille par projet, dans l'ordre des projets, de 8,4 à 13
- */
-function piscineSizes(projects) {
-  const count = projects.length;
-  const range = PISCINE_SIZE_MAX - PISCINE_SIZE_MIN;
-  const ranked = projects
-    .map((project, index) => ({ index, length: textLength(project) }))
-    .sort((a, b) => a.length - b.length || a.index - b.index);
-  const sizes = [];
-  ranked.forEach(({ index }, rank) => {
-    sizes[index] = count > 1
-      ? PISCINE_SIZE_MIN + (range * rank) / (count - 1)
-      : PISCINE_SIZE_MIN;
-  });
-  return sizes;
-}
-
-/**
- * @brief rayons des orbites d'un système
- *
- * @example systemRadii('pro', { phone: false }) -> [72, 120, 168]
- *
- * @param {string} systemId identifiant du système
- * @param {{ phone?: boolean, maxRadius?: number }} options mode et rayon maximal
+ * @example systemRadii() -> [72, 120, 168]
  *
  * @returns {number[]} rayons, du centre vers le bord (tableau neuf)
- * @throws {RangeError} Piscine au bureau sans `maxRadius` fini et positif
  */
-export function systemRadii(systemId, { phone, maxRadius } = {}) {
-  if (systemId !== PISCINE_ID) return [...DEFAULT_RADII];
-  if (phone) return [...PHONE_RINGS_PX];
-  if (!Number.isFinite(maxRadius) || maxRadius <= 0)
-    throw new RangeError(`systemRadii : maxRadius invalide (${String(maxRadius)})`);
-  return DESK_RATIOS.map((ratio) => ratio * maxRadius);
+export function systemRadii() {
+  return [...DEFAULT_RADII];
 }
 
 /**
- * @brief cases de la Piscine au bureau, triées par angle de base
+ * @brief emplacement de chaque planète d'un système, dans l'ordre des projets
  *
- * @param {number[]} radii rayons des cinq orbites
+ * @example planetSlots(system, { systemIndex: 1 })[0] -> { id, ring: 0, radius: 72, ... }
  *
- * @returns {{ ring: number, radius: number, angle: number }[]} cases triées
- */
-function deskSlots(radii) {
-  const slots = [];
-  DESK_COUNTS.forEach((count, ring) => {
-    for (let m = 0; m < count; m++) {
-      const angle = (DESK_OFFSETS[ring] + (m * TAU) / count) % TAU;
-      slots.push({ ring, radius: radii[ring], angle });
-    }
-  });
-  return slots.sort((a, b) => a.angle - b.angle);
-}
-
-/**
- * @brief cases de la Piscine au téléphone, dans l'ordre des modules
- *
- * @returns {{ ring: number, radius: number, angle: number }[]} cases figées
- */
-function phoneSlots() {
-  return PHONE_SLOTS.map(([ring, angle]) => ({ ring, radius: PHONE_RINGS_PX[ring], angle }));
-}
-
-/**
- * @brief cases (orbite, rayon, angle de base) d'un système, avant décalage et taille
- *
- * @param {object} system système à placer
- * @param {boolean} phone mode téléphone
- * @param {number} maxRadius rayon maximal de la Piscine au bureau
- *
- * @returns {{ ring: number, radius: number, angle: number }[]} une case par projet
- * @throws {Error} Piscine qui n'a pas 20 projets
- */
-function baseSlots(system, phone, maxRadius) {
-  const count = system.projects.length;
-  if (system.id === PISCINE_ID) {
-    if (count !== PISCINE_PROJECT_COUNT)
-      throw new Error(
-        `planetSlots : le système ${system.id} attend ${PISCINE_PROJECT_COUNT} projets,`
-        + ` reçu ${count}`,
-      );
-    return phone ? phoneSlots() : deskSlots(systemRadii(system.id, { phone, maxRadius }));
-  }
-  const radii = systemRadii(system.id, { phone, maxRadius });
-  return system.projects.map((_, j) => {
-    const ring = j % RING_COUNT_OTHER;
-    return { ring, radius: radii[ring], angle: j * ANGLE_STEP_OTHER };
-  });
-}
-
-/**
- * @brief emplacement de chaque planète d'un système, dans l'ordre des projets.
- * Taille : `planetSize`, sauf à la Piscine (rang de longueur du texte)
- *
- * @example planetSlots(system, { phone: false })[0] -> { id, ring: 0, radius: 72, ... }
- *
- * @param {object} system système (`id` et `projects`)
- * @param {{ phone?: boolean, systemIndex?: number, maxRadius?: number }} options mode,
- *   décalage d'angle (0 par défaut) et rayon maximal
+ * @param {{ projects: object[] }} system système à placer
+ * @param {{ systemIndex?: number }} options décalage d'angle du système (0 par défaut)
  *
  * @returns {{ id: string, ring: number, radius: number, angle: number, size: number }[]}
- *   un élément par projet
- * @throws {Error} Piscine hors de 20 projets, ou `maxRadius` invalide au bureau
+ *   un élément par projet : anneau `j % 3`, angle `j x 2,4` plus le décalage, taille
+ *   `planetSize`
  */
-export function planetSlots(system, { phone, systemIndex = 0, maxRadius } = {}) {
-  const slots = baseSlots(system, phone, maxRadius);
-  const piscine = system.id === PISCINE_ID ? piscineSizes(system.projects) : null;
-  return system.projects.map((project, j) => ({
-    id: project.id,
-    ring: slots[j].ring,
-    radius: slots[j].radius,
-    angle: slots[j].angle + systemIndex,
-    size: piscine ? piscine[j] : planetSize(project),
-  }));
+export function planetSlots(system, { systemIndex = 0 } = {}) {
+  const radii = systemRadii();
+  return system.projects.map((project, j) => {
+    const ring = j % RING_COUNT;
+    return {
+      id: project.id,
+      ring,
+      radius: radii[ring],
+      angle: j * ANGLE_STEP + systemIndex,
+      size: planetSize(project),
+    };
+  });
 }
 
 /**
@@ -204,25 +90,130 @@ export function splitTitle(title) {
 }
 
 /**
- * @brief planète au centre le plus proche d'un point, sous un rayon de toucher
+ * @brief chevauchement de deux segments d'un axe
  *
- * @example nearestPlanet({ x: 1, y: 0 }, [{ x: 0, y: 0 }]) -> la planète
+ * @param {number} a début du premier segment
+ * @param {number} sizeA longueur du premier segment
+ * @param {number} b début du second segment
+ * @param {number} sizeB longueur du second segment
  *
- * @param {{ x: number, y: number }} point point visé
- * @param {{ x: number, y: number }[]} planets planètes (centres en x et y)
- * @param {number} [hitRadius] distance à ne pas atteindre (22 par défaut)
- *
- * @returns {object | null} planète à distance strictement inférieure, la première à égalité
+ * @returns {number} longueur commune (négative ou nulle si les segments sont disjoints)
  */
-export function nearestPlanet(point, planets, hitRadius = HIT_RADIUS) {
-  let best = null;
-  let bestDistance = hitRadius;
-  for (const planet of planets) {
-    const distance = Math.hypot(planet.x - point.x, planet.y - point.y);
-    if (distance < bestDistance) {
-      best = planet;
-      bestDistance = distance;
+const axisOverlap = (a, sizeA, b, sizeB) => Math.min(a + sizeA, b + sizeB) - Math.max(a, b);
+
+/**
+ * @brief ramène chaque boîte dans le cadre (une boîte trop grande : bord haut gauche)
+ *
+ * @param {{ w: number, h: number }[]} boxes boîtes
+ * @param {{ x: number, y: number }[]} pos positions, modifiées sur place
+ * @param {{ left: number, right: number, top: number, bottom: number }} bounds cadre
+ */
+function clampBoxes(boxes, pos, bounds) {
+  boxes.forEach((box, i) => {
+    pos[i].x = Math.max(bounds.left, Math.min(bounds.right - box.w, pos[i].x));
+    pos[i].y = Math.max(bounds.top, Math.min(bounds.bottom - box.h, pos[i].y));
+  });
+}
+
+/**
+ * @brief paires de boîtes qui se chevauchent
+ *
+ * @param {{ w: number, h: number }[]} boxes boîtes
+ * @param {{ x: number, y: number }[]} pos positions
+ *
+ * @returns {number[][]} un `[i, j, ox, oy]` par paire qui se chevauche (`i < j`) : indices
+ *   des boîtes et profondeurs du chevauchement en x et en y
+ */
+function collisions(boxes, pos) {
+  const found = [];
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const ox = axisOverlap(pos[i].x, boxes[i].w, pos[j].x, boxes[j].w);
+      const oy = axisOverlap(pos[i].y, boxes[i].h, pos[j].y, boxes[j].h);
+      if (ox > SPREAD_TOLERANCE && oy > SPREAD_TOLERANCE) found.push([i, j, ox, oy]);
     }
   }
-  return best;
+  return found;
+}
+
+/**
+ * @brief sépare les paires qui se chevauchent, moitié-moitié, tour après tour
+ *
+ * @param {{ x: number, y: number, w: number, h: number }[]} boxes boîtes
+ * @param {{ left: number, right: number, top: number, bottom: number }} bounds cadre
+ *
+ * @returns {{ x: number, y: number }[]} positions écartées, dans le cadre
+ */
+function relaxBoxes(boxes, bounds) {
+  const pos = boxes.map(({ x, y }) => ({ x, y }));
+  clampBoxes(boxes, pos, bounds);
+  for (let pass = 0; pass < SPREAD_PASSES; pass++) {
+    const found = collisions(boxes, pos);
+    if (!found.length) break;
+    for (const [i, j, ox, oy] of found) {
+      const axis = ox < oy * X_PUSH_RATIO ? 'x' : 'y';
+      const size = axis === 'x' ? 'w' : 'h';
+      const half = (axis === 'x' ? ox : oy) / 2;
+      const after = pos[j][axis] + boxes[j][size] / 2 >= pos[i][axis] + boxes[i][size] / 2;
+      pos[j][axis] += after ? half : -half;
+      pos[i][axis] += after ? -half : half;
+    }
+    clampBoxes(boxes, pos, bounds);
+  }
+  return pos;
+}
+
+/**
+ * @brief place les boîtes une à une, du haut vers le bas, à la position libre la plus proche
+ *
+ * Repli de `relaxBoxes` quand le cadre est dense : chaque boîte prend, parmi sa position
+ * voulue et celles collées aux boîtes déjà placées, la plus proche qui ne chevauche personne.
+ *
+ * @param {{ x: number, y: number, w: number, h: number }[]} boxes boîtes
+ * @param {{ left: number, right: number, top: number, bottom: number }} bounds cadre
+ * @param {{ x: number, y: number }[]} wanted positions voulues
+ *
+ * @returns {{ x: number, y: number }[]} positions, une par boîte (la voulue, recalée dans le
+ *   cadre, si aucune place libre n'existe)
+ */
+function packBoxes(boxes, bounds, wanted) {
+  const order = wanted.map((_, i) => i).sort((a, b) => wanted[a].y - wanted[b].y || a - b);
+  const pos = [];
+  const done = [];
+  const fits = (i, p) => p.x >= bounds.left && p.y >= bounds.top
+    && p.x + boxes[i].w <= bounds.right && p.y + boxes[i].h <= bounds.bottom
+    && done.every((j) => axisOverlap(p.x, boxes[i].w, pos[j].x, boxes[j].w) <= SPREAD_TOLERANCE
+      || axisOverlap(p.y, boxes[i].h, pos[j].y, boxes[j].h) <= SPREAD_TOLERANCE);
+  for (const i of order) {
+    const want = { ...wanted[i] };
+    clampBoxes([boxes[i]], [want], bounds);
+    const beside = done.flatMap((j) => [pos[j].x - boxes[i].w, pos[j].x + boxes[j].w, want.x]
+      .flatMap((x) => [pos[j].y - boxes[i].h, pos[j].y + boxes[j].h, want.y]
+        .map((y) => ({ x, y }))));
+    const distance = (p) => Math.hypot(p.x - wanted[i].x, p.y - wanted[i].y);
+    const free = [want, ...beside].filter((p) => fits(i, p));
+    pos[i] = free.length ? free.reduce((a, b) => (distance(b) < distance(a) ? b : a)) : want;
+    done.push(i);
+  }
+  return pos;
+}
+
+/**
+ * @brief écarte des boîtes qui se chevauchent, sans les sortir d'un cadre
+ *
+ * Écartement progressif (chaque paire se sépare, de préférence en hauteur : les étiquettes
+ * sont plus larges que hautes), puis, si le cadre est trop dense pour qu'il aboutisse,
+ * placement une boîte après l'autre. Une boîte trop grande se cale sur son bord haut gauche.
+ *
+ * @example spreadBoxes([{ x: 0, y: 0, w: 10, h: 10 }, { x: 4, y: 0, w: 10, h: 10 }], bounds)
+ *   -> [{ x: -2, y: 0 }, { x: 6, y: 0 }] avant recalage dans le cadre
+ *
+ * @param {{ x: number, y: number, w: number, h: number }[]} boxes boîtes (coin haut gauche)
+ * @param {{ left: number, right: number, top: number, bottom: number }} bounds cadre
+ *
+ * @returns {{ x: number, y: number }[]} une position par boîte, dans l'ordre
+ */
+export function spreadBoxes(boxes, bounds) {
+  const relaxed = relaxBoxes(boxes, bounds);
+  return collisions(boxes, relaxed).length ? packBoxes(boxes, bounds, relaxed) : relaxed;
 }

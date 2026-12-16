@@ -282,7 +282,7 @@
             "id": "bash",
             "name": "Bash",
             "level": "beginner",
-            "projects": ["shell00", "shell01", "minishell"],
+            "projects": ["terminal-scripts", "minishell"],
             "description": "Seen in the Piscine scripts and the scripts measuring my solvers, and above all in Minishell, which made me reproduce Bash's behaviour in C (redirections, environment variables, signals, logical operators and priorities)."
           },
           {
@@ -331,7 +331,7 @@
             "id": "makefiles",
             "name": "Makefiles",
             "level": "intermediate",
-            "projects": ["minishell", "cub3d", "philosophers", "c09"],
+            "projects": ["minishell", "cub3d", "philosophers", "program-structure"],
             "description": "Seen in every C project of the 42 common core, from Minishell to Cub3D, Philosophers and my first static library (build rules, dependencies, static library)."
           },
           {
@@ -1356,259 +1356,137 @@
       {
         "id": "piscine",
         "name": "Piscine 42",
-        "intro": "The Piscine is 42's month-long selection, before the curriculum: each planet in this system is one of its modules. I validated some of them during the Piscine and completed the rest afterwards, for fun, up to 100%.",
+        "intro": "The Piscine is 42's month-long selection, before the curriculum: each planet in this system groups several modules. I validated some of them during the Piscine and completed the rest afterwards, for fun, up to 100%.",
         "projects": [
           {
-            "id": "shell00",
-            "title": "Shell00",
-            "summary": "First steps in the terminal.",
-            "tags": ["Shell", "Git", "SSH"],
+            "id": "terminal-scripts",
+            "title": "Terminal and scripts",
+            "summary": "First steps in the terminal. First shell scripts.",
+            "tags": ["Shell", "Git", "SSH", "Bash", "sed"],
             "blocks": [
               {
                 "type": "text",
-                "html": "First steps in the terminal: file permissions, links, archives, Git and SSH keys."
+                "html": "Modules in this group:"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "Shell00 : First steps in the terminal: file permissions, links, archives, Git and SSH keys.",
+                  "Shell01 : First scripts: finding and counting files, MAC address, reading /etc/passwd with sed and rev, computing in made-up bases, and a deliberately tricky file name."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "shell01",
-            "title": "Shell01",
-            "summary": "First shell scripts.",
-            "tags": ["Bash", "sed"],
+            "id": "c-foundations",
+            "title": "C fundamentals",
+            "summary": "First C programs with the single function write. Strings in C. Comparing, concatenating and searching in strings. Converting text to numbers and back, in any base. Command-line arguments (argc, argv).",
+            "tags": ["C", "write", "Strings", "Conversions", "Arguments"],
             "blocks": [
               {
                 "type": "text",
-                "html": "First scripts: finding and counting files, MAC address, reading /etc/passwd with sed and rev, computing in made-up bases, and a deliberately tricky file name."
+                "html": "Modules in this group:"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C00 : First C programs with a single allowed function, write: alphabet, numbers and combinations.",
+                  "C02 : Strings: copying, tests, uppercase, and a memory display in the style of hexdump.",
+                  "C03 : Comparing, concatenating and searching in strings.",
+                  "C04 : Converting text to numbers and back, in any base.",
+                  "C06 : Command-line arguments, up to sorting them."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c00",
-            "title": "C00",
-            "summary": "First C programs with the single function write.",
-            "tags": ["C", "write"],
+            "id": "memory-pointers",
+            "title": "Memory and pointers",
+            "summary": "Pointers in C. Dynamic allocation in C. Function pointers.",
+            "tags": ["C", "Pointers", "Dynamic allocation", "Function pointers"],
             "blocks": [
               {
                 "type": "text",
-                "html": "First C programs with a single allowed function, write: alphabet, numbers and combinations."
+                "html": "Modules in this group:"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C01 : Pointers: swapping values, division, reversing and sorting an array.",
+                  "C07 : Dynamic allocation: duplication, concatenation, base conversion and splitting a string.",
+                  "C11 : Function pointers: map, foreach, generic sort and a calculator."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c01",
-            "title": "C01",
-            "summary": "Pointers in C.",
-            "tags": ["C", "Pointers"],
+            "id": "program-structure",
+            "title": "Structuring a program",
+            "summary": "Headers, macros and structures. My first static library and my first Makefile. Reading files by recreating cat, tail and hexdump.",
+            "tags": ["C", "Macros", "Structures", "Makefile", "Files"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Pointers: swapping values, division, reversing and sorting an array."
+                "html": "Modules in this group:"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C08 : Headers, macros and structures.",
+                  "C09 : My first static library and my first Makefile.",
+                  "C10 : Reading files by recreating cat, tail and hexdump."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c02",
-            "title": "C02",
-            "summary": "Strings in C.",
-            "tags": ["C", "Strings"],
+            "id": "recursion-data",
+            "title": "Recursion and data structures",
+            "summary": "Recursion and math in C. Linked lists. Binary trees.",
+            "tags": ["C", "Recursion", "Linked lists", "Binary trees"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Strings: copying, tests, uppercase, and a memory display in the style of hexdump."
+                "html": "Modules in this group:"
+              },
+              {
+                "type": "list",
+                "items": [
+                  "C05 : Recursion and math: factorial, power, Fibonacci, prime numbers and the ten queens problem.",
+                  "C12 : Linked lists.",
+                  "C13 : Binary trees: insertion, search and traversal (prefix, infix, suffix, level order)."
+                ]
               }
             ],
             "links": [],
             "media": []
           },
           {
-            "id": "c03",
-            "title": "C03",
-            "summary": "Comparing, concatenating and searching in strings.",
-            "tags": ["C", "Strings"],
-            "blocks": [
-              { "type": "text", "html": "Comparing, concatenating and searching in strings." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c04",
-            "title": "C04",
-            "summary": "Converting text to numbers and back, in any base.",
-            "tags": ["C", "Conversions"],
-            "blocks": [
-              { "type": "text", "html": "Converting text to numbers and back, in any base." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c05",
-            "title": "C05",
-            "summary": "Recursion and math in C.",
-            "tags": ["C", "Recursion"],
+            "id": "rushes",
+            "title": "Piscine rushes",
+            "summary": "Draw a rectangle in characters, as a team and in a single weekend. Solve a 4×4 Skyscraper, later extended to 9×9 grids. Write a number out in words from a dictionary. Find the largest free square in a map of obstacles.",
+            "tags": ["C", "Teamwork", "Constraint propagation", "Backtracking", "Dictionary", "Algorithm"],
             "blocks": [
               {
                 "type": "text",
-                "html": "Recursion and math: factorial, power, Fibonacci, prime numbers and the ten queens problem."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c06",
-            "title": "C06",
-            "summary": "Command-line arguments (argc, argv).",
-            "tags": ["C", "Arguments"],
-            "blocks": [
-              { "type": "text", "html": "Command-line arguments, up to sorting them." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c07",
-            "title": "C07",
-            "summary": "Dynamic allocation in C.",
-            "tags": ["C", "Dynamic allocation"],
-            "blocks": [
+                "html": "Modules in this group:"
+              },
               {
-                "type": "text",
-                "html": "Dynamic allocation: duplication, concatenation, base conversion and splitting a string."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c08",
-            "title": "C08",
-            "summary": "Headers, macros and structures.",
-            "tags": ["C", "Macros", "Structures"],
-            "blocks": [
-              { "type": "text", "html": "Headers, macros and structures." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c09",
-            "title": "C09",
-            "summary": "My first static library and my first Makefile.",
-            "tags": ["C", "Makefile"],
-            "blocks": [
-              { "type": "text", "html": "My first static library and my first Makefile." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c10",
-            "title": "C10",
-            "summary": "Reading files by recreating cat, tail and hexdump.",
-            "tags": ["C", "Files"],
-            "blocks": [
-              { "type": "text", "html": "Reading files by recreating cat, tail and hexdump." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c11",
-            "title": "C11",
-            "summary": "Function pointers.",
-            "tags": ["C", "Function pointers"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Function pointers: map, foreach, generic sort and a calculator."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c12",
-            "title": "C12",
-            "summary": "Linked lists.",
-            "tags": ["C", "Linked lists"],
-            "blocks": [
-              { "type": "text", "html": "Linked lists." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "c13",
-            "title": "C13",
-            "summary": "Binary trees.",
-            "tags": ["C", "Binary trees"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Binary trees: insertion, search and traversal (prefix, infix, suffix, level order)."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "rush00",
-            "title": "Rush00",
-            "summary": "Draw a rectangle in characters, as a team and in a single weekend.",
-            "tags": ["C", "Teamwork"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Draw a rectangle in characters following a given pattern, as a team and in a single weekend."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "rush01",
-            "title": "Rush01",
-            "summary": "Solve a 4×4 Skyscraper, later extended to 9×9 grids.",
-            "tags": ["C", "Constraint propagation", "Backtracking"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Solve a 4×4 Skyscraper. I came back to it long afterwards, up to 9×9 grids; Claude helped me improve my algorithm (constraint propagation, backtracking on the most constrained row), but the code is mine, and a research report written with it then explores much larger sizes."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "rush02",
-            "title": "Rush02",
-            "summary": "Write a number out in words from a dictionary.",
-            "tags": ["C", "Dictionary"],
-            "blocks": [
-              { "type": "text", "html": "Write a number out in words from a dictionary." }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "bsq",
-            "title": "BSQ",
-            "summary": "Find the largest free square in a map of obstacles.",
-            "tags": ["C", "Algorithm"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "The final project: find, as fast as possible, the largest free square in a map of obstacles."
+                "type": "list",
+                "items": [
+                  "Rush00 : Draw a rectangle in characters following a given pattern, as a team and in a single weekend.",
+                  "Rush01 : Solve a 4×4 Skyscraper. I came back to it long afterwards, up to 9×9 grids; Claude helped me improve my algorithm (constraint propagation, backtracking on the most constrained row), but the code is mine, and a research report written with it then explores much larger sizes.",
+                  "Rush02 : Write a number out in words from a dictionary.",
+                  "BSQ : The final project: find, as fast as possible, the largest free square in a map of obstacles."
+                ]
               }
             ],
             "links": [],
