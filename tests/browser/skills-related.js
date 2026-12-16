@@ -46,8 +46,10 @@ import { openSkillsSite, parts, rest, skillsData, sleep, textOf } from './skills
 const GROUP = 'Compétences';
 const LANGS = ['fr', 'en'];
 const WIDTHS = [390, 1280];
-const REAL_SYSTEMS = [0, 3]; // systèmes joués en mouvement réel (les autres : réduit)
-const CLOSERS = ['Échap', 'bouton', 'fond', 'Échap']; // fermeture jouée par système
+// Systèmes joués en mouvement réel (les autres : réduit), par identifiant.
+const REAL_SYSTEMS = ['pro', 'piscine'];
+// Fermeture jouée par système, par identifiant.
+const CLOSERS = { pro: 'Échap', perso: 'bouton', school: 'fond', piscine: 'Échap' };
 const MOVE = 1e-4; // mouvement de caméra perceptible : part de la largeur
 const STALL = 1e-3; // pas d'image sous lequel la caméra est à l'arrêt : part de la largeur
 const STALL_MS = 100; // arrêt toléré hors du saut de rubrique
@@ -64,9 +66,16 @@ const OPEN_MS = 400; // la fiche s'ouvre au plus 400 ms après l'arrivée de la 
 
 // ---------- Choix des projets et caméra de référence ----------
 
-/** Rang (système) → { k, itemId, projectId, chip } : première étoile qui cite un projet. */
+/** Système (identifiant) de la liste `systems`, ou undefined. */
+const systemOf = (systems, id) => systems.find((system) => system.id === id);
+
+/**
+ * Identifiant de système → { k, itemId, projectId, chip, s } : première étoile qui cite
+ * un projet de ce système, ou null si aucune n'en cite.
+ */
 function pickFor(skills, projects, s) {
-  const mine = new Set(projects.systems[s].projects.map((project) => project.id));
+  const system = systemOf(projects.systems, s);
+  const mine = new Set(system.projects.map((project) => project.id));
   for (const [k, group] of skills.groups.entries())
     for (const item of group.items) {
       const chip = item.projects.findIndex((id) => mine.has(id));
@@ -87,10 +96,10 @@ async function referenceCameras(width, projects) {
   const site = await openProjectsSite(width, { reduce: true });
   try {
     const found = projectParts(site);
-    const out = { overview: viewBoxOf(found.svg), systems: [] };
+    const out = { overview: viewBoxOf(found.svg), systems: {} };
     for (const system of projects.fr.systems) {
       await zoomIn(site, sunOf(site, projects.fr, system), 'clic');
-      out.systems.push(viewBoxOf(found.svg));
+      out.systems[system.id] = viewBoxOf(found.svg);
       click(site, found.back);
       await waitFor(() => !found.layout.classList.contains('zfocus'), 3000, 'retour');
       await projectsRest(site);
@@ -311,7 +320,7 @@ function sheetProblems(kit, run, pick) {
   const opened = frames.find((f) => f.sheet);
   const wait = SHEET_WAIT[kit.real ? 'real' : 'still'];
   if (!opened) return [`fiche non ouverte ${wait} ms après le clic`];
-  const system = text.projects.systems[pick.s];
+  const system = systemOf(text.projects.systems, pick.s);
   const problems = [];
   const title = sheetText(site, 'sTitle');
   const wanted = plain(project.title);
@@ -386,7 +395,7 @@ async function languageProblems(kit, pick) {
   await switchTo(site, other);
   await sleep(150);
   const project = findProject(pd[other], pick.projectId);
-  const system = pd[other].systems[pick.s];
+  const system = systemOf(pd[other].systems, pick.s);
   const problems = [];
   need(problems, sheetOpen(site), 'fiche fermée par la bascule de langue');
   const title = sheetText(site, 'sTitle');
@@ -591,7 +600,10 @@ export async function runSkillsRelated(widths, mainWidth) {
   for (const width of widths.filter((w) => WIDTHS.includes(w)))
     for (const lang of LANGS) {
       await restCases(width, lang, datas);
-      for (const s of datas.projects.fr.systems.keys())
+      for (const { id: s } of datas.projects.fr.systems) {
+        // Sans étoile qui cite un projet du système, aucun parcours de puce à jouer.
+        if (!pickFor(datas.skills.fr, datas.projects.fr, s)) continue;
         await tripCases(width, lang, datas, s, real(s, width, mainWidth));
+      }
     }
 }
