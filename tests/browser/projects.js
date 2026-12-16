@@ -14,7 +14,7 @@
   (projects.count) ; intro sous le plan sur toute la largeur de #sysLayout, seulement zoomé ;
   Échap (fiche fermée) ou .back sortent du zoom, focus rendu au soleil ; Échap avec fiche
   ouverte ne ferme que la fiche, focus rendu à l'origine (planète ou entrée de la liste) ;
-- bureau (plus de 880 px) : quatre soleils deux par deux au repos ;
+- bureau (plus de 880 px) : cinq soleils deux par deux au repos, le dernier centré ;
 - langue : la bascule garde le système zoomé, la fiche ouverte (update(view), mêmes nœuds) et
   le focus ; mouvement réduit lu par matchMedia (stubMotion de warp.js) : zoom et sortie
   immédiats ; une seule boucle requestAnimationFrame, demandée depuis js/sections/projects*.js.
@@ -56,7 +56,7 @@ import { runHitRest, runLabelsApart, runPiscine } from './projects-piscine.js';
 import { runSwitch } from './projects-lang.js';
 
 export const GROUP = 'Projets';
-const DESKTOP_MIN = 881; // plus de 55em (880 px) : bureau, quatre systèmes deux par deux
+const DESKTOP_MIN = 881; // plus de 55em (880 px) : bureau, cinq systèmes deux par deux
 const PHONE_MAX = 430;
 const TOLERANCE = 2;
 const GRID_TOLERANCE = 8; // px d'écart admis entre soleils alignés
@@ -109,26 +109,31 @@ function restStateProblems(site, text) {
   return problems;
 }
 
-/** Bureau : soleils sur deux colonnes et deux lignes, dans l'ordre des systèmes. */
+/**
+ * Bureau : soleils sur deux colonnes, dans l'ordre des systèmes ; le cinquième, seul sous
+ * la deuxième ligne, est centré entre les deux colonnes.
+ */
 function gridProblems(site) {
   const points = suns(site).map((sun) => {
     const box = rect(sun);
     return [box.x + box.width / 2, box.y + box.height / 2];
   });
   const near = (a, b) => Math.abs(a - b) <= GRID_TOLERANCE;
-  if (points.length !== 4) return [`${points.length} soleils au lieu de 4`];
-  const [a, b, c, d] = points;
+  if (points.length !== 5) return [`${points.length} soleils au lieu de 5`];
+  const [a, b, c, d, e] = points;
   const problems = [];
   if (!near(a[1], b[1]) || !near(c[1], d[1])) problems.push('pas deux lignes de soleils');
   if (!near(a[0], c[0]) || !near(b[0], d[0])) problems.push('pas deux colonnes de soleils');
   if (!(a[0] < b[0] && a[1] < c[1])) problems.push('ordre des systèmes : deux par deux');
+  if (!(e[1] > c[1] + GRID_TOLERANCE)) problems.push('cinquième soleil pas sous la ligne 2');
+  if (!near(e[0], (a[0] + b[0]) / 2)) problems.push('cinquième soleil pas centré');
   return problems;
 }
 
 async function restTests(site, ctx, text, systems) {
   const names = systems.flatMap((s) => s.projects.map((p) => plain(p.title)));
   const counts = systems.map((s) => s.projects.length).join(', ');
-  await test(ctx, 'quatre soleils : boutons focalisables nommés par projects.approach', () => {
+  await test(ctx, 'un soleil par système : boutons focalisables (projects.approach)', () => {
     const missing = gate(site);
     if (missing.length) return missing;
     const found = suns(site);
@@ -167,7 +172,7 @@ async function restTests(site, ctx, text, systems) {
     return missing.length ? missing : restStateProblems(site, text);
   });
   if (ctx.width >= DESKTOP_MIN)
-    await test(ctx, 'bureau : quatre systèmes deux par deux au repos', () => {
+    await test(ctx, 'bureau : cinq systèmes deux par deux, le dernier centré', () => {
       const missing = gate(site);
       return missing.length ? missing : gridProblems(site);
     });

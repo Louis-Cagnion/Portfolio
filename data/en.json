@@ -537,7 +537,7 @@
   },
   "projects": {
     "title": "My projects",
-    "lede": "Four star systems, one per world: each orbiting planet is a project. Select a system to fly closer, then a planet to open its project.",
+    "lede": "Five star systems, one per world: each orbiting planet is a project. Select a system to fly closer, then a planet to open its project.",
     "back": "All systems",
     "count": "{n} projects",
     "approach": "Approach the {name} system",
@@ -901,6 +901,110 @@
                   "Bloons TD 6: a catalogue of the bloon stats (by health and by round), the monkey stats still to be wired in (unfinished)",
                   "Tusmo: a word finder (required letters, prefix, excluded letters, French dictionary)",
                   "Solo Leveling: a game system inspired by the series, in C, with saves (unfinished)"
+                ]
+              }
+            ],
+            "links": [],
+            "media": []
+          }
+        ]
+      },
+      {
+        "id": "rncp6",
+        "name": "RNCP6",
+        "intro": "The projects I have finished for 42's « Concepteur développeur de solutions informatiques » title (RNCP6): a 3D rendering engine in C and two Linux kernel projects.",
+        "projects": [
+          {
+            "id": "scop",
+            "title": "Scop",
+            "summary": "A 3D viewer in C: .obj and .mtl parsing, matrices and triangulation written by hand, rendered with OpenGL 3.3, bonuses included, with a glass crystal you can deform with the mouse.",
+            "tags": ["C", "OpenGL", "GLSL"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "The subject asks for a small program that displays in 3D an object exported from a tool like Blender (an .obj file), in perspective, that can be rotated and moved along its three axes. Faces must be told apart by colour, and a key applies a texture with a smooth transition. No library may load the object, build the matrices or load the shaders: only the window and events have one. The 42 logo must spin around its central axis. The bonuses cover complex objects, textures without stretching and a feature of your own choice."
+              },
+              {
+                "type": "text",
+                "html": "I designed and wrote the renderer, the matrices, the shaders, the triangulation and the first version of every parser (.obj, .mtl and PPM) myself. A malformed file is rejected with a message naming its cause instead of crashing the program. Claude Code was used for documentation, a few explanations and hardening the program after a crash-test; I reviewed every change."
+              },
+              { "type": "text", "html": "What I added or chose, in particular for the bonuses:" },
+              {
+                "type": "list",
+                "items": [
+                  "Complex objects: an ear-clipping triangulation that I wrote by hand handles concave faces, which renders the original teapot, with its unusual edge artifacts, correctly",
+                  "Textures without stretching: with no texture coordinates in the file, the image is projected along the three axes and blended according to each face's orientation",
+                  "My own feature: a twelve-sided crystal floating in the scene, whose glass refracts light with colour dispersion; the R and F keys turn it from solid to liquid, and it deforms like rubber when grabbed with the mouse, a damped spring bringing it back to its shape",
+                  "A per-triangle gray view (G key) to see every triangle, several objects shown together on a grid and a camera that frames the scene by itself"
+                ]
+              }
+            ],
+            "links": [],
+            "media": []
+          },
+          {
+            "id": "ft_linux",
+            "title": "ft_linux",
+            "summary": "A Linux distribution built by hand in a QEMU virtual machine, bonus included: X server and the Fluxbox window manager.",
+            "tags": ["Linux", "Kernel", "QEMU", "SSH"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "The subject asks you to build your own Linux distribution by following the \"Linux From Scratch\" book: build a kernel, install programs by hand without a package manager, follow the filesystem hierarchy and get Internet access. The bonus lets you install an X server and a window manager on top."
+              },
+              {
+                "type": "text",
+                "html": "I built it in a QEMU virtual machine driven from the command line (qcow2 disks, a launch script), from a temporary Ubuntu host: a partitioned disk (boot, swap, root and a partition for the kernel sources), a temporary toolchain, a chroot, the system packages, SysV boot scripts, a kernel built with its modules, then GRUB."
+              },
+              { "type": "text", "html": "What I added or chose:" },
+              {
+                "type": "list",
+                "items": [
+                  "An SSH port: port 2222 of my computer is forwarded to port 22 of the machine, so I can run commands and copy files from my own terminal instead of typing in the virtual machine's window",
+                  "OpenSSH installed by hand from its sources, as the example of installing a package without a package manager",
+                  "A kernel prepared for what comes next: loadable modules, USB, debugfs and a serial console, useful for the Little Penguin 1 project",
+                  "For the bonus, an X server (Xorg) and the Fluxbox window manager, without a full desktop, because it needs the fewest extra packages; Mesa with software rendering, libinput and D-Bus complete the set",
+                  "A customised desktop: a \"Nuit\" window style, Inter and JetBrains Mono fonts, a background image, xcompmgr and dmenu",
+                  "The bonus done on a clone of the disk, never on the one being defended, so as not to put the mandatory part at risk"
+                ]
+              },
+              {
+                "type": "text",
+                "html": "The disk is too big to publish: only its checksum is handed in. I kept the documentation (the commands of each chapter, the defense preparation and a glossary). Claude Code prepared the command blocks and the verification tests, which I ran in the machine. This distribution then served as the machine for the Little Penguin 1 project."
+              }
+            ],
+            "links": [],
+            "media": []
+          },
+          {
+            "id": "little_penguin_1",
+            "title": "Little Penguin 1",
+            "summary": "Ten Linux kernel development challenges: building a kernel, then writing modules, in a virtual machine driven over SSH.",
+            "tags": ["C", "Linux kernel", "Modules", "QEMU", "SSH"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "Ten challenges inspired by Eudyptula to learn Linux kernel development: building and booting a kernel, then writing modules. Everything is done on the hand-built distribution from ft_linux, and some challenges are handed in as a proof, such as a boot log, rather than as code."
+              },
+              { "type": "text", "html": "Among the modules written:" },
+              {
+                "type": "list",
+                "items": [
+                  "A module loaded automatically when a USB keyboard is plugged in, through a udev rule",
+                  "A misc device whose identifier can be read and written",
+                  "debugfs files protected by a lock",
+                  "A /proc/mymounts file listing the mount points"
+                ]
+              },
+              { "type": "text", "html": "What I set up to work on it:" },
+              {
+                "type": "list",
+                "items": [
+                  "An SSH port forwarded to the virtual machine: I write the code in my editor on my computer and build in the machine, instead of working in its window",
+                  "Boot logs captured through the machine's serial port into a file on my computer, complete and ready to hand in",
+                  "A virtual USB controller in the machine, to plug a keyboard in live and prove that the module loads on plug-in",
+                  "Git and sudo added to the distribution, installed from their sources",
+                  "Documents to understand things: a map of the mechanisms, a glossary and a summary of where each module creates its files"
                 ]
               }
             ],
