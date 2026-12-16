@@ -24,8 +24,12 @@ export const PHONE_MAX = 820; // @media (max-width: 51.25em)
 export const DISC_PHONE_MAX = 320; // Valeurs de la maquette validée (historique git, a49d2a5).
 export const DISC_WIDE_MAX = 460;
 export const TOLERANCE = 1;
-export const FULL = [-250, -250, 500, 500];
-export const HALF = [-125, -250, 250, 250];
+export const FULL = [-330, -330, 660, 660];
+export const HALF = [-165, -330, 330, 330];
+// moitié droite, téléphone en paysage (hauteur 512 px au plus) : disque ouvert à droite
+export const RIGHT = [60, -135, 270, 270];
+// rayon de la face du disque, centre à l'origine
+export const FACE = 318;
 // milieu des anneaux : (100+134)/2 ... (198+240)/2
 export const RING_RADII = [117, 150, 182, 219];
 // épaisseur des anneaux (REC_EDGES)
@@ -98,7 +102,8 @@ export function parts(site) {
   const view = site.doc.getElementById('contact');
   const q = (selector) => view?.querySelector(selector) ?? null;
   const all = (selector) => [...(view?.querySelectorAll(selector) ?? [])];
-  const names = all('svg.disc .arc-name');
+  // les secondes lignes (.arc-line2) ouvrent le disque sans être un nom de plus
+  const names = all('svg.disc .arc-name:not(.arc-line2)');
   return {
     view,
     h2: q('h2'),
