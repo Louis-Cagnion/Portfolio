@@ -33,7 +33,8 @@ const SPIN = 0.00005; // rad/ms : vitesse commune des planètes du système zoom
 const DESK_HEIGHT = 520; // hauteur du plan zoomé au bureau, en pixels
 const PHONE_RATIO = 1.25; // téléphone : hauteur du plan zoomé, en largeurs
 const TILT_DESK = 0.62;
-const TILT_PHONE = 0.9;
+const TILT_PHONE = 0.9; // téléphone en portrait
+const TILT_PHONE_LANDSCAPE = 0.62; // téléphone en paysage, comme au bureau
 const FOCUS_PAD = 46; // marge au-dessus et au-dessous de la plus grande orbite
 const ORBIT_PAD = 80; // marge latérale de la plus grande orbite
 const SCROLL_MARGIN = 8;
@@ -52,13 +53,26 @@ function wrapAngle(angle) {
 }
 
 /**
+ * @brief Vrai sur téléphone tenu en paysage, où le système zoomé se cadre comme au bureau.
+ *
+ * @param {boolean} phone mode téléphone
+ *
+ * @returns {boolean} vrai sur téléphone en paysage, faux en portrait et au bureau
+ */
+const isLandscapePhone = (phone) => phone
+  && matchMedia('(orientation: landscape)').matches;
+
+/**
  * @brief Inclinaison des orbites d'un système zoomé.
  *
  * @param {boolean} phone mode téléphone
  *
- * @returns {number} 0,9 sur téléphone, sinon 0,62
+ * @returns {number} 0,9 sur téléphone en portrait, sinon 0,62 (paysage téléphone compris)
  */
-const focusTilt = (phone) => (phone ? TILT_PHONE : TILT_DESK);
+const focusTilt = (phone) => {
+  if (isLandscapePhone(phone)) return TILT_PHONE_LANDSCAPE;
+  return phone ? TILT_PHONE : TILT_DESK;
+};
 
 /**
  * @brief Pose l'inclinaison d'un système et redessine ses orbites.
@@ -155,10 +169,14 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     });
   };
 
-  /** Caméra centrée sur `system` : largeur fixe sur téléphone, grande orbite au bureau. */
+  /**
+   * Caméra centrée sur `system` : largeur fixe sur téléphone en portrait, grande orbite au
+   * bureau et en paysage téléphone.
+   */
   const focus = (system) => {
-    if (state.phone) return { cx: system.cx, cy: system.cy, w: PHONE_CAMERA };
-    const height = 2 * (system.maxRadius * TILT_DESK + FOCUS_PAD);
+    if (state.phone && !isLandscapePhone(state.phone))
+      return { cx: system.cx, cy: system.cy, w: PHONE_CAMERA };
+    const height = 2 * (system.maxRadius * focusTilt(state.phone) + FOCUS_PAD);
     const wide = height / camera.ratio();
     const width = Math.max(wide, 2 * system.maxRadius + ORBIT_PAD);
     return { cx: system.cx, cy: system.cy, w: width };
