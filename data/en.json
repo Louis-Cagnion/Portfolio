@@ -1470,10 +1470,10 @@
             "media": []
           },
           {
-            "id": "team-rushes",
-            "title": "Team rushes",
-            "summary": "Draw a rectangle in characters, as a team and in a single weekend. Write a number out in words from a dictionary.",
-            "tags": ["C", "Teamwork", "Dictionary"],
+            "id": "rushes",
+            "title": "Piscine rushes",
+            "summary": "Draw a rectangle in characters, as a team and in a single weekend. Solve a 4×4 Skyscraper, later extended to 9×9 grids. Write a number out in words from a dictionary. Find the largest free square in a map of obstacles.",
+            "tags": ["C", "Teamwork", "Constraint propagation", "Backtracking", "Dictionary", "Algorithm"],
             "blocks": [
               {
                 "type": "text",
@@ -1483,36 +1483,10 @@
                 "type": "list",
                 "items": [
                   "Rush00 : Draw a rectangle in characters following a given pattern, as a team and in a single weekend.",
-                  "Rush02 : Write a number out in words from a dictionary."
+                  "Rush01 : Solve a 4×4 Skyscraper. I came back to it long afterwards, up to 9×9 grids; Claude helped me improve my algorithm (constraint propagation, backtracking on the most constrained row), but the code is mine, and a research report written with it then explores much larger sizes.",
+                  "Rush02 : Write a number out in words from a dictionary.",
+                  "BSQ : The final project: find, as fast as possible, the largest free square in a map of obstacles."
                 ]
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "rush01",
-            "title": "Rush01",
-            "summary": "Solve a 4×4 Skyscraper, later extended to 9×9 grids.",
-            "tags": ["C", "Constraint propagation", "Backtracking"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Solve a 4×4 Skyscraper. I came back to it long afterwards, up to 9×9 grids; Claude helped me improve my algorithm (constraint propagation, backtracking on the most constrained row), but the code is mine, and a research report written with it then explores much larger sizes."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "bsq",
-            "title": "BSQ",
-            "summary": "Find the largest free square in a map of obstacles.",
-            "tags": ["C", "Algorithm"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "The final project: find, as fast as possible, the largest free square in a map of obstacles."
               }
             ],
             "links": [],

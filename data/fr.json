@@ -1476,10 +1476,10 @@
             "media": []
           },
           {
-            "id": "team-rushes",
-            "title": "Rushs en équipe",
-            "summary": "Dessiner un rectangle en caractères, en équipe et en un week-end. Écrire un nombre en toutes lettres à partir d'un dictionnaire.",
-            "tags": ["C", "Travail en équipe", "Dictionnaire"],
+            "id": "rushes",
+            "title": "Rushs de la Piscine",
+            "summary": "Dessiner un rectangle en caractères, en équipe et en un week-end. Résoudre un Skyscraper 4×4, repris plus tard jusqu'aux grilles 9×9. Écrire un nombre en toutes lettres à partir d'un dictionnaire. Trouver le plus grand carré libre dans une carte d'obstacles.",
+            "tags": ["C", "Travail en équipe", "Propagation de contraintes", "Retour arrière", "Dictionnaire", "Algorithme"],
             "blocks": [
               {
                 "type": "text",
@@ -1489,36 +1489,10 @@
                 "type": "list",
                 "items": [
                   "Rush00 : Dessiner un rectangle en caractères selon un motif imposé, en équipe et en un week-end.",
-                  "Rush02 : Écrire un nombre en toutes lettres à partir d'un dictionnaire."
+                  "Rush01 : Résoudre un Skyscraper 4×4. Je l'ai repris bien après, jusqu'aux grilles 9×9 ; Claude m'a aidé à améliorer mon algorithme (propagation de contraintes, retour arrière sur la ligne la plus contrainte), mais le code est le mien, et un bilan de recherche rédigé avec lui explore ensuite des tailles bien plus grandes.",
+                  "Rush02 : Écrire un nombre en toutes lettres à partir d'un dictionnaire.",
+                  "BSQ : Le projet final : trouver le plus vite possible le plus grand carré libre dans une carte d'obstacles."
                 ]
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "rush01",
-            "title": "Rush01",
-            "summary": "Résoudre un Skyscraper 4×4, repris plus tard jusqu'aux grilles 9×9.",
-            "tags": ["C", "Propagation de contraintes", "Retour arrière"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Résoudre un Skyscraper 4×4. Je l'ai repris bien après, jusqu'aux grilles 9×9 ; Claude m'a aidé à améliorer mon algorithme (propagation de contraintes, retour arrière sur la ligne la plus contrainte), mais le code est le mien, et un bilan de recherche rédigé avec lui explore ensuite des tailles bien plus grandes."
-              }
-            ],
-            "links": [],
-            "media": []
-          },
-          {
-            "id": "bsq",
-            "title": "BSQ",
-            "summary": "Trouver le plus grand carré libre dans une carte d'obstacles.",
-            "tags": ["C", "Algorithme"],
-            "blocks": [
-              {
-                "type": "text",
-                "html": "Le projet final : trouver le plus vite possible le plus grand carré libre dans une carte d'obstacles."
               }
             ],
             "links": [],

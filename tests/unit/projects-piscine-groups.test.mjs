@@ -1,12 +1,11 @@
 /*
 Contrat testé : data/fr.json et data/en.json, système `piscine` regroupé par notion (plan du
 15/12/2026, « Attractivité » de todo.md). Les 20 modules d'origine sont figés dans
-tests/fixtures/piscine-modules.json ; ils se retrouvent, sans perdre un texte, dans 8 fiches.
-  - 8 projets, dans l'ordre des groupes, mêmes identifiants en FR et en EN ;
+tests/fixtures/piscine-modules.json ; ils se retrouvent, sans perdre un texte, dans 6 fiches.
+  - 6 projets, dans l'ordre des groupes, mêmes identifiants en FR et en EN ;
   - groupe de plusieurs modules : titre du groupe, `summary` = résumés d'origine joints par
     une espace, `tags` = tags d'origine sans doublon (ordre d'apparition), deux blocs :
     texte « Modules de ce groupe : » puis liste d'items « <titre du module> : <phrase> » ;
-  - groupe d'un seul module (Rush01, BSQ) : le projet d'origine, inchangé ;
   - chaque phrase et chaque résumé d'origine se retrouve mot pour mot, une fois ;
   - l'introduction du système dit que chaque planète regroupe des modules.
 Lancer : node --test (depuis la racine du dépôt).
@@ -30,10 +29,8 @@ const GROUPS = [
       fr: 'Récursivité et structures de données',
       en: 'Recursion and data structures',
     } },
-  { id: 'team-rushes', modules: ['rush00', 'rush02'],
-    title: { fr: 'Rushs en équipe', en: 'Team rushes' } },
-  { id: 'rush01', modules: ['rush01'], title: { fr: 'Rush01', en: 'Rush01' } },
-  { id: 'bsq', modules: ['bsq'], title: { fr: 'BSQ', en: 'BSQ' } },
+  { id: 'rushes', modules: ['rush00', 'rush01', 'rush02', 'bsq'],
+    title: { fr: 'Rushs de la Piscine', en: 'Piscine rushes' } },
 ];
 const LEAD = { fr: 'Modules de ce groupe :', en: 'Modules in this group:' };
 const INTRO = { fr: /regroupe des modules/, en: /groups several modules/ };
@@ -46,7 +43,7 @@ const unique = (list) => [...new Set(list)];
 
 describe('Piscine regroupée par notion : structure', () => {
   for (const lang of LANGS) {
-    test(`${lang} : les 8 groupes, dans l'ordre`, () => {
+    test(`${lang} : les 6 groupes, dans l'ordre`, () => {
       assert.deepEqual(piscineOf(lang).projects.map((p) => p.id), GROUPS.map((g) => g.id));
     });
 
@@ -90,26 +87,6 @@ describe('Piscine regroupée par notion : fiche d\'un groupe de plusieurs module
       test(`${lang} ${group.id} : ni lien ni média`, () => {
         assert.deepEqual(project().links, []);
         assert.deepEqual(project().media, []);
-      });
-    }
-  }
-});
-
-describe('Piscine regroupée par notion : groupe d\'un seul module', () => {
-  for (const lang of LANGS) {
-    for (const group of GROUPS.filter((g) => g.modules.length === 1)) {
-      test(`${lang} ${group.id} : le projet d'origine, inchangé`, () => {
-        const original = originalOf(lang, group.modules[0]);
-        const project = piscineOf(lang).projects.find((p) => p.id === group.id);
-        assert.deepEqual(project, {
-          id: original.id,
-          title: original.title,
-          summary: original.summary,
-          tags: original.tags,
-          blocks: [{ type: 'text', html: original.html }],
-          links: [],
-          media: [],
-        });
       });
     }
   }

@@ -1,5 +1,5 @@
 /* Projets : la Piscine zoomée suit la disposition commune des systèmes, au bureau comme sur
-téléphone (plan.md, Critères S6 ; décision de Louis du 15/12/2026 : 8 planètes).
+téléphone (plan.md, Critères S6 ; décisions de Louis des 15 et 16/12/2026 : 6 planètes).
 Hypothèses de contrat, tirées de la maquette validée (historique git, a49d2a5) : chaque
 `.planet` contient `.pl-body`, `.pl-hit` (la zone de toucher) et `.pl-label` (l'étiquette,
 avec un `text`) ; plan dans `svg#systems`.

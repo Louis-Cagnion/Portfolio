@@ -267,9 +267,9 @@ describe('planetSlots, données réelles', () => {
       });
     });
 
-    test(`${lang} : la Piscine compte 8 planètes`, () => {
+    test(`${lang} : la Piscine compte 6 planètes`, () => {
       const piscine = readLocale(lang).projects.systems.find(s => s.id === 'piscine');
-      assert.equal(piscine.projects.length, 8);
+      assert.equal(piscine.projects.length, 6);
     });
   }
 });
