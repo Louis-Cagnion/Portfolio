@@ -973,7 +973,7 @@
               },
               {
                 "type": "text",
-                "html": "Le disque est trop gros pour être publié : seule sa somme de contrôle est rendue. J'en ai gardé la documentation (les commandes de chaque chapitre, la préparation de la défense et un glossaire). Claude Code a préparé les blocs de commandes et les tests de vérification, que j'ai lancés dans la machine. Cette distribution m'a ensuite servi de machine pour le projet Little Penguin 1."
+                "html": "Le disque est trop gros pour être publié : seule sa somme de contrôle est rendue. Claude Code a préparé les blocs de commandes et les tests de vérification, que j'ai lancés dans la machine. Cette distribution m'a ensuite servi de machine pour le projet Little Penguin 1."
               }
             ],
             "links": [],
@@ -1006,8 +1006,7 @@
                   "Un port SSH redirigé vers la machine virtuelle : j'écris le code dans mon éditeur sur mon poste et je compile dans la machine, au lieu de travailler dans sa fenêtre",
                   "Les journaux de démarrage capturés par le port série de la machine dans un fichier de mon poste, complets et prêts à être rendus",
                   "Un contrôleur USB virtuel dans la machine, pour brancher un clavier à chaud et prouver que le module se charge au branchement",
-                  "Git et sudo ajoutés à la distribution, installés depuis leurs sources",
-                  "Des documents pour comprendre : une carte des mécanismes, un glossaire et le récapitulatif de l'endroit où chaque module crée ses fichiers"
+                  "Git et sudo ajoutés à la distribution, installés depuis leurs sources"
                 ]
               }
             ],

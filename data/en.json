@@ -970,7 +970,7 @@
               },
               {
                 "type": "text",
-                "html": "The disk is too big to publish: only its checksum is handed in. I kept the documentation (the commands of each chapter, the defense preparation and a glossary). Claude Code prepared the command blocks and the verification tests, which I ran in the machine. This distribution then served as the machine for the Little Penguin 1 project."
+                "html": "The disk is too big to publish: only its checksum is handed in. Claude Code prepared the command blocks and the verification tests, which I ran in the machine. This distribution then served as the machine for the Little Penguin 1 project."
               }
             ],
             "links": [],
@@ -1003,8 +1003,7 @@
                   "An SSH port forwarded to the virtual machine: I write the code in my editor on my computer and build in the machine, instead of working in its window",
                   "Boot logs captured through the machine's serial port into a file on my computer, complete and ready to hand in",
                   "A virtual USB controller in the machine, to plug a keyboard in live and prove that the module loads on plug-in",
-                  "Git and sudo added to the distribution, installed from their sources",
-                  "Documents to understand things: a map of the mechanisms, a glossary and a summary of where each module creates its files"
+                  "Git and sudo added to the distribution, installed from their sources"
                 ]
               }
             ],
