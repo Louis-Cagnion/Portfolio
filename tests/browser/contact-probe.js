@@ -24,10 +24,15 @@ export const PHONE_MAX = 820; // @media (max-width: 51.25em)
 export const DISC_PHONE_MAX = 320; // Valeurs de la maquette validée (historique git, a49d2a5).
 export const DISC_WIDE_MAX = 460;
 export const TOLERANCE = 1;
-export const FULL = [-250, -250, 500, 500];
-export const HALF = [-125, -250, 250, 250];
-// milieu des anneaux : (100+134)/2 ... (198+240)/2
-export const RING_RADII = [117, 150, 182, 219];
+export const FULL = [-330, -330, 660, 660];
+export const HALF = [-165, -330, 330, 330];
+// moitié droite, téléphone en paysage (hauteur 512 px au plus) : disque ouvert à droite
+export const RIGHT = [60, -135, 270, 270];
+// rayon de la face du disque, centre à l'origine
+export const FACE = 318;
+// milieu des anneaux de toucher (RING_EDGES de js/sections/contact-disc.js) :
+// (100+163)/2, (163+209)/2, (209+255)/2, (255+305)/2
+export const RING_RADII = [131, 186, 232, 280];
 // épaisseur des anneaux (REC_EDGES)
 export const RING_WIDTHS = [34, 32, 32, 42];
 export const REVERT_MS = 2200;
@@ -93,12 +98,26 @@ export function collect() {
   return [problems, eq];
 }
 
+/**
+ * Texte complet d'un nom gravé : son `.arc-name` suivi de sa seconde ligne `.arc-line2` s'il
+ * en a une (séparées par une espace).
+ */
+export function fullNameOf(el) {
+  const line2 = el?.nextElementSibling;
+  const second = line2?.classList.contains('arc-line2') ? textOf(line2) : '';
+  return [textOf(el), second].filter(Boolean).join(' ');
+}
+
+/** Texte complet du nom du cœur (dernier nom de la rubrique). */
+export const coreNameOf = (p) => fullNameOf(p.names.at(-1));
+
 /** Éléments de la rubrique (null si absents). */
 export function parts(site) {
   const view = site.doc.getElementById('contact');
   const q = (selector) => view?.querySelector(selector) ?? null;
   const all = (selector) => [...(view?.querySelectorAll(selector) ?? [])];
-  const names = all('svg.disc .arc-name');
+  // les secondes lignes (.arc-line2) ouvrent le disque sans être un nom de plus
+  const names = all('svg.disc .arc-name:not(.arc-line2)');
   return {
     view,
     h2: q('h2'),

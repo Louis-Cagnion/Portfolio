@@ -21,6 +21,9 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
   max-width: 460px;
   justify-self: center;
   overflow: visible;
+  /* Le cadre qui glisse déplace les liens du disque : sans cela, l'ancrage de défilement
+     du navigateur corrige le défilement à chaque image et décentre le disque ouvert. */
+  overflow-anchor: none;
   filter: drop-shadow(var(--shadow-disc));
 }
 
@@ -167,7 +170,8 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
   pointer-events: none;
 }
 
-#contact .arc-name.on {
+#contact .arc-name.on,
+#contact .arc-name.on + .arc-line2 {
   opacity: 1;
 }
 
@@ -232,8 +236,11 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
     pointer-events: none;
   }
 
+  /* Disque centré par scrollIntoView (scroll-padding de layout.css) dans la place visible :
+     176 px = .tabbar (72), écart et bouton de retour (56), centrage (48). Le disque ouvert
+     est carré, donc sa largeur borne sa hauteur. */
   #contact .disc.open {
-    max-width: none;
+    max-width: calc(100svh - var(--bar-h) - 176px);
     overflow: hidden;
   }
 
@@ -253,6 +260,36 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
     color: var(--accent);
     font: 500 0.85rem var(--mono);
     cursor: pointer;
+  }
+}
+
+/* Téléphone en paysage : disque ouvert à droite, bouton de retour à sa gauche, texte masqué.
+   88 px = .tabbar (72) et marge (16) sous le disque, centré dans la place visible. */
+@media (max-width: 51.25em) and (orientation: landscape) and (max-height: 32em) {
+  #contact .record-wrap {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "msg disc"
+      "hint disc";
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 12px;
+  }
+
+  #contact .record-wrap:has(.disc.open) {
+    grid-template-areas: "hint disc";
+  }
+
+  #contact .record-wrap:has(.disc.open) .msg {
+    display: none;
+  }
+
+  #contact .disc.open {
+    max-width: calc(100svh - var(--bar-h) - 88px);
+  }
+
+  #contact .rec-hint {
+    justify-self: start;
   }
 }
 

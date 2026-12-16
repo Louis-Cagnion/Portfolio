@@ -5,22 +5,29 @@ css/contact.css. contact.js câble les événements et traduit.
 */
 import { svg } from '../core/dom.js';
 
-export const FULL_BOX = [-250, -250, 500, 500]; // disque entier
-export const HALF_BOX = [-125, -250, 250, 250]; // moitié haute
+export const FULL_BOX = [-330, -330, 660, 660]; // disque entier
+export const HALF_BOX = [-165, -330, 330, 330]; // moitié haute
+export const RIGHT_BOX = [60, -135, 270, 270]; // moitié droite, téléphone en paysage
 
-const TRACK_RADII = [118, 150, 182, 214]; // sillons allumables
-const RING_EDGES = [100, 134, 166, 198, 240]; // bords des anneaux de toucher
+const FACE_RADIUS = 318; // rayon de la face et du reflet
+const TRACK_RADII = [140, 186, 232, 278]; // sillons allumables
+const RING_EDGES = [100, 163, 209, 255, 305]; // bords des anneaux de toucher
 const GROOVE_FIRST = 100; // premier sillon décoratif
-const GROOVE_LAST = 236;
+const GROOVE_LAST = 308;
 const GROOVE_STEP = 2.2;
 const GROOVE_BASE = 0.16; // opacité de la maquette, relative à --groove
 const GROOVE_SWING = 0.12;
 const GROOVE_WAVE = 0.7;
 const GROOVE_ALPHA = 0.35; // opacité propre de --groove, que stroke-opacity vient moduler
-const NAME_ARC_GAP = 16; // l'arc du nom passe 16 unités au-delà du sillon
-const CORE_ARC = 104; // rayon de l'arc de l'invite du cœur, entre l'étiquette et le sillon 1
+const NAME_ARC_GAP = 23; // l'arc du nom passe 23 unités au-delà du sillon
+const CORE_ARC = 120; // rayon de l'arc de l'invite du cœur, entre l'étiquette et le sillon 1
 const LABEL_ARC = 62; // rayon de l'arc de l'adresse gravée sur l'étiquette
 const SEPARATOR = '  ✶  ';
+const LINE_GAP = 8; // écart d'un arc de ligne à l'arc d'origine, en unités
+const SCALE_ONE = 1.2; // police d'un nom sur une ligne, disque ouvert
+const SCALE_TWO = 1.05; // police d'un nom sur deux lignes, disque ouvert
+const SCALE_SIDE = 1.1; // majoration en paysage
+const UPRIGHT_SPACING = '0.35em'; // espacement des lettres droites, en paysage
 
 /**
  * @brief Chemin d'un cercle complet de rayon `r` qui démarre à gauche et tourne par le haut.
@@ -112,7 +119,9 @@ function buildEngravings(mail) {
  * @returns {{ name: SVGTextElement, text: SVGTextPathElement }} texte et son textPath
  */
 function buildArcName(arcId, radius, holder) {
-  holder.append(svg('path', { id: arcId, d: circlePath(radius), fill: 'none' }));
+  holder.append(
+    svg('path', { id: arcId, d: circlePath(radius), fill: 'none', 'data-radius': radius }),
+  );
   const text = svg('textPath', {
     href: `#${arcId}`,
     startOffset: '25%',
@@ -192,10 +201,10 @@ export function buildDisc(channels) {
     'svg',
     { class: 'disc', viewBox: FULL_BOX.join(' '), role: 'group' },
     defs,
-    svg('circle', { class: 'face', r: 240 }),
+    svg('circle', { class: 'face', r: FACE_RADIUS }),
     buildGrooves(),
     svg('g', { class: 'tracks' }, ...grooves.map((groove) => groove.track)),
-    svg('circle', { class: 'sheen', r: 240 }),
+    svg('circle', { class: 'sheen', r: FACE_RADIUS }),
     label,
     svg('circle', { class: 'spindle', r: 8 }),
     ...engraved,
@@ -210,4 +219,143 @@ export function buildDisc(channels) {
     coreText: core.text,
     label,
   };
+}
+
+/**
+ * @brief Écrit le texte d'un nom gravé et le retient en entier, avant toute coupe en lignes.
+ *
+ * @param {SVGTextPathElement} part textPath du nom
+ * @param {string} text nom complet
+ */
+export function setNameText(part, text) {
+  part.dataset.full = text;
+  part.textContent = text;
+}
+
+/**
+ * @brief Seconde ligne d'un nom : texte et arc créés au besoin, juste après le nom.
+ *
+ * @param {SVGTextElement} name premier .arc-name
+ * @param {SVGPathElement} path arc du nom
+ *
+ * @returns {{ line: SVGTextElement, part: SVGTextPathElement, arc: SVGPathElement }} éléments
+ */
+function secondLine(name, path) {
+  const id = `${path.id}b`;
+  let line = name.nextElementSibling;
+  if (!line?.classList.contains('arc-line2')) {
+    const arc = svg('path', { id, fill: 'none', 'data-radius': path.dataset.radius });
+    const part = svg('textPath', {
+      href: `#${id}`,
+      startOffset: '25%',
+      'text-anchor': 'middle',
+    });
+    line = svg('text', { class: 'arc-name arc-line2' }, part);
+    path.after(arc);
+    name.after(line);
+  }
+  return { line, part: line.firstChild, arc: path.ownerSVGElement.getElementById(id) };
+}
+
+/**
+ * @brief Remet un nom sur une ligne : seconde ligne et son arc supprimés, arc d'origine.
+ *
+ * @param {SVGTextElement} name premier .arc-name
+ * @param {SVGPathElement} path arc du nom
+ */
+function joinName(name, path) {
+  const line = name.nextElementSibling;
+  if (!line?.classList.contains('arc-line2')) return;
+  path.ownerSVGElement.getElementById(`${path.id}b`)?.remove();
+  line.remove();
+}
+
+/**
+ * @brief Police en ligne d'un nom : la police de la feuille de style (lue une fois) grossie à
+ *   l'ouverture, vidée à la fermeture.
+ *
+ * @param {SVGTextElement} name premier .arc-name
+ * @param {boolean} two vrai si le nom tient sur deux lignes
+ * @param {{ open: boolean, side: boolean }} mode état du disque
+ *
+ * @returns {string} valeur de font-size en ligne ('' à la fermeture)
+ */
+function nameSize(name, two, mode) {
+  name.dataset.size ??= String(parseFloat(getComputedStyle(name).fontSize));
+  if (!mode.open) return '';
+  const scale = (two ? SCALE_TWO : SCALE_ONE) * (mode.side ? SCALE_SIDE : 1);
+  return `${(Number(name.dataset.size) * scale).toFixed(1)}px`;
+}
+
+/**
+ * @brief Écrit un nom sur deux lignes : la première dans le .arc-name, la seconde dans un
+ *   .arc-line2 juste après, sur un second arc (intérieur d'abord en paysage).
+ *
+ * @param {SVGTextElement} name premier .arc-name
+ * @param {SVGPathElement} path arc du nom
+ * @param {string[]} lines les deux lignes
+ * @param {boolean} side vrai en paysage
+ */
+function splitName(name, path, lines, side) {
+  const radius = Number(path.dataset.radius);
+  const next = secondLine(name, path);
+  name.firstChild.textContent = lines[0];
+  path.setAttribute('d', circlePath(side ? radius - LINE_GAP : radius + LINE_GAP));
+  next.part.textContent = lines[1];
+  next.arc.setAttribute('d', circlePath(side ? radius + LINE_GAP : radius - LINE_GAP));
+  next.line.style.fontSize = name.style.fontSize;
+}
+
+/**
+ * @brief Dispose un nom gravé : une ligne, ou deux coupées à l'espace le plus proche du milieu
+ *   quand le disque est ouvert.
+ *
+ * @param {SVGSVGElement} disc le disque
+ * @param {SVGTextElement} name premier .arc-name
+ * @param {{ open: boolean, side: boolean }} mode disque ouvert, portion droite en paysage
+ */
+function layoutName(disc, name, mode) {
+  const part = name.firstChild;
+  const path = disc.querySelector(part.getAttribute('href'));
+  const full = part.dataset.full ?? part.textContent;
+  const cut = mode.open ? full.indexOf(' ', Math.floor(full.length / 2) - 1) : -1;
+  name.style.fontSize = nameSize(name, cut >= 0, mode);
+  if (cut >= 0) {
+    splitName(name, path, [full.slice(0, cut), full.slice(cut + 1)], mode.side);
+    return;
+  }
+  joinName(name, path);
+  part.textContent = full;
+  path.setAttribute('d', circlePath(Number(path.dataset.radius)));
+}
+
+/**
+ * @brief Dispose tous les noms gravés, cœur compris, selon l'état du disque.
+ *
+ * @param {SVGSVGElement} disc le disque
+ * @param {{ open: boolean, side: boolean }} mode disque ouvert, portion droite en paysage
+ */
+export function layoutNames(disc, mode) {
+  for (const name of disc.querySelectorAll('.arc-name:not(.arc-line2)'))
+    layoutName(disc, name, mode);
+}
+
+/**
+ * @brief Place les noms le long des anneaux ; en paysage, chaque lettre est redressée.
+ *
+ * @param {SVGSVGElement} disc le disque
+ * @param {number} percent début du texte, en % du cercle
+ * @param {boolean} upright vrai pour garder chaque lettre droite (attribut rotate)
+ */
+export function placeNames(disc, percent, upright) {
+  for (const part of disc.querySelectorAll('.arc-name textPath'))
+    part.setAttribute('startOffset', `${percent.toFixed(1)}%`);
+  for (const text of disc.querySelectorAll('.arc-name')) {
+    text.removeAttribute('rotate');
+    text.style.letterSpacing = upright ? UPRIGHT_SPACING : '';
+    if (!upright) continue;
+    const turns = [...Array(text.getNumberOfChars()).keys()]
+      .map((i) => (-text.getRotationOfChar(i)).toFixed(1));
+    text.setAttribute('rotate', turns.join(' '));
+  }
 }

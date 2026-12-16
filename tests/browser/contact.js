@@ -1,6 +1,6 @@
 /* Contact (S9). Contrat (plan.md, Critères S9) :
 - #contact > h2 (contact.title) puis div.record-wrap [svg.disc[role=group]
-  [aria-label=discLabel][viewBox="-250 -250 500 500"], section.msg > h3 (question) + p
+  [aria-label=discLabel][viewBox="-330 -330 660 660"], section.msg > h3 (question) + p
   (message), p.rec-status[role=status], button.rec-hint[type=button]];
 - svg.disc : 4 a.rec-hit[href=channels[k].href][aria-label="Sillon n : nom"] (k>0 :
   target=_blank rel=noopener), 4 .groove-track, 4 .arc-name (nom en majuscules)
@@ -9,7 +9,7 @@
   {mail} dans .rec-status, retour à copyHint, annonce vide après 2200 ms ;
 - Entrée et Espace copient ; focus d'un sillon : piste .lit, nom .on, annonce ;
 - <= 820 px (51,25em, checklist §5, 820 px) : une colonne message, disque, aide ;
-  disque <= 320 px, .locked sans pointeur ; clic = .open, viewBox "-125 -250 250 250" ;
+  disque <= 320 px, .locked sans pointeur ; clic = .open, viewBox "-165 -330 330 330" ;
   .rec-hint (44 px) tapHint puis backHint ; Échap referme (checklist §7, Échap) ;
 - > 820 px : deux colonnes, disque <= 460 px, aide masquée ; css/contact.css lié. */
 import {
