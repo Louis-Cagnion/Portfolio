@@ -411,3 +411,16 @@ mouvement réduit est déjà coupé pour toutes les animations par css/layout.cs
     filter: brightness(1.45) drop-shadow(0 0 2px var(--lava));
   }
 }
+
+/* Téléphone en paysage : puces resserrées, pour que le titre du panneau reste dans la place
+   visible avec les 8 étoiles de « Langages ». */
+@media (max-width: 51.25em) and (orientation: landscape) and (max-height: 32em) {
+  .chips {
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .chips button {
+    padding: 4px 10px;
+  }
+}
