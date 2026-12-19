@@ -474,6 +474,13 @@
             "level": "beginner",
             "projects": ["search_tool"],
             "description": "Seen in the conversational search tool, where a crash-test campaign fixed about thirty bugs and vulnerabilities with the help of Claude Code: I did not run it myself, I read up on the flaws encountered (HMAC-signed token, rate limiting per IP address, CSRF protection, access control per dealership, CSP headers, session fixation)."
+          },
+          {
+            "id": "binary-security",
+            "name": "Binary security",
+            "level": "beginner",
+            "projects": ["creativity_box"],
+            "description": "First steps: I recognize the classic flaws of a C program (buffer overflow, format string, command injection, TOCTOU) and have run into them in my own code; the exploitation challenges (snow-crash, rainfall, override) are still to come."
           }
         ]
       },
@@ -509,6 +516,13 @@
             "level": "beginner",
             "projects": ["chatbot"],
             "description": "Seen in my chatbot: a Mistral model run locally by Ollama, queried from a small Express server that relays the messages, with no external API."
+          },
+          {
+            "id": "math-ai",
+            "name": "Maths for AI",
+            "level": "beginner",
+            "projects": ["scop", "fract-ol", "chatbot"],
+            "description": "Learned mostly by practice: matrices and projections in Scop, complex numbers in Fract-ol, then expectation, variance and weight initialization in my AI experiments."
           }
         ]
       },

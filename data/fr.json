@@ -474,6 +474,13 @@
             "level": "beginner",
             "projects": ["search_tool"],
             "description": "Vu dans l'outil de recherche conversationnelle, où une campagne de crash-test a permis de corriger une trentaine de bugs et de failles avec l'assistance de Claude Code : je ne l'ai pas menée moi-même, je me suis documenté sur les failles rencontrées (token signé HMAC, limitation de débit par adresse IP, protection CSRF, contrôle d'accès par concession, en-têtes CSP, fixation de session)."
+          },
+          {
+            "id": "binary-security",
+            "name": "Sécurité binaire",
+            "level": "beginner",
+            "projects": ["creativity_box"],
+            "description": "Premiers pas : je reconnais les failles classiques d'un programme C (débordement de tampon, chaîne de format, injection de commande, TOCTOU) et je les ai rencontrées dans mon propre code ; les défis d'exploitation (snow-crash, rainfall, override) sont à venir."
           }
         ]
       },
@@ -509,6 +516,13 @@
             "level": "beginner",
             "projects": ["chatbot"],
             "description": "Vu dans mon chatbot : un modèle Mistral exécuté en local par Ollama, interrogé depuis un petit serveur Express qui relaie les messages, sans aucune API externe."
+          },
+          {
+            "id": "math-ai",
+            "name": "Maths pour l'IA",
+            "level": "beginner",
+            "projects": ["scop", "fract-ol", "chatbot"],
+            "description": "Vues surtout par la pratique : matrices et projections dans Scop, nombres complexes dans Fract-ol, puis espérance, variance et initialisation de poids dans mes expériences d'IA."
           }
         ]
       },
