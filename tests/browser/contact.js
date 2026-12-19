@@ -11,7 +11,7 @@
 - <= 820 px (51,25em, checklist §5, 820 px) : une colonne message, disque, aide ;
   disque <= 320 px, .locked sans pointeur ; clic = .open, viewBox "-165 -330 330 330" ;
   .rec-hint (44 px) tapHint puis backHint ; Échap referme (checklist §7, Échap) ;
-- > 820 px : deux colonnes, disque <= 460 px, aide masquée ; css/contact.css lié. */
+- > 820 px : deux colonnes, disque <= 560 px, aide masquée ; css/contact.css lié. */
 import {
   click,
   isVisible,

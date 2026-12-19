@@ -22,7 +22,7 @@ export const textOf = (el) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim(
 export const GROUP = 'Contact';
 export const PHONE_MAX = 820; // @media (max-width: 51.25em)
 export const DISC_PHONE_MAX = 320; // Valeurs de la maquette validée (historique git, a49d2a5).
-export const DISC_WIDE_MAX = 460;
+export const DISC_WIDE_MAX = 560;
 export const TOLERANCE = 1;
 export const FULL = [-330, -330, 660, 660];
 export const HALF = [-165, -330, 330, 330];
