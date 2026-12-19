@@ -298,6 +298,13 @@
             "level": "beginner",
             "projects": ["transcendence"],
             "description": "Seen with the Transcendence Pong: the opposing AI on the server side and the 3D rendering on the client side."
+          },
+          {
+            "id": "ocaml",
+            "name": "OCaml",
+            "level": "beginner",
+            "projects": [],
+            "description": "Learning it right now for the OCaml projects of the RNCP6 curriculum: functions as values, pattern matching, sum types, modules, exceptions and building with dune, still leaning heavily on the documentation and AI."
           }
         ]
       },
@@ -402,8 +409,8 @@
             "id": "linux-kernel",
             "name": "Linux and kernel",
             "level": "beginner",
-            "projects": ["born2beroot"],
-            "description": "Seen in Born2beroot (a Debian installed and secured by hand) and in ft_linux, which I am working on: building a Linux distribution by hand (partitions and mounts, cross-compilation, boot, kernel and distribution)."
+            "projects": ["born2beroot", "ft_linux", "little_penguin_1"],
+            "description": "Seen in Born2beroot (a Debian installed and secured by hand), in ft_linux (a Linux distribution built by hand: partitions and mounts, cross-compilation, boot, kernel) and in Little Penguin 1 (ten Linux kernel development challenges: building the kernel, then modules, a misc device, debugfs and /proc)."
           }
         ]
       },
@@ -418,6 +425,13 @@
             "level": "intermediate",
             "projects": ["webserv"],
             "description": "Seen in Webserv, a non-blocking server written from scratch (GET, POST and DELETE requests, status codes, cookies and sessions, CGI)."
+          },
+          {
+            "id": "web-backend",
+            "name": "Server-side web",
+            "level": "beginner",
+            "projects": ["webserv", "chatbot"],
+            "description": "Seen in Webserv (configuration, GET, POST and DELETE requests, cookies and sessions, error pages) and in the small Express server of my chatbot."
           },
           {
             "id": "ip-networking",
@@ -488,6 +502,13 @@
             "level": "beginner",
             "projects": ["chatbot"],
             "description": "My first steps in deep learning, in my AI experiments (a linear neural network whose training I follow, GPU detection with TensorFlow)."
+          },
+          {
+            "id": "llm",
+            "name": "LLM",
+            "level": "beginner",
+            "projects": ["chatbot"],
+            "description": "Seen in my chatbot: a Mistral model run locally by Ollama, queried from a small Express server that relays the messages, with no external API."
           }
         ]
       },
@@ -530,6 +551,13 @@
             "level": "beginner",
             "projects": ["transcendence"],
             "description": "Seen in the 3D version of the Transcendence Pong (models, lighting, animated camera)."
+          },
+          {
+            "id": "graphics-3d",
+            "name": "3D graphics",
+            "level": "intermediate",
+            "projects": ["scop", "cub3d", "fract-ol"],
+            "description": "Seen in Scop, an OpenGL 3.3 rendering engine I wrote alone in C (matrices, GLSL shaders, lighting, textures, triangulation), then in Cub3D (raycasting) and Fract-ol (pixel-by-pixel rendering)."
           }
         ]
       }
