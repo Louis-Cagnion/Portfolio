@@ -298,6 +298,13 @@
             "level": "beginner",
             "projects": ["transcendence"],
             "description": "Vu avec le Pong de Transcendence : l'IA adverse côté serveur et le rendu 3D côté client."
+          },
+          {
+            "id": "ocaml",
+            "name": "OCaml",
+            "level": "beginner",
+            "projects": [],
+            "description": "Appris en ce moment pour les projets OCaml du cursus RNCP6 : fonctions comme valeurs, filtrage par motif, types somme, modules, exceptions et compilation avec dune, en m'aidant encore beaucoup de la documentation et de l'IA."
           }
         ]
       },
@@ -402,8 +409,8 @@
             "id": "linux-kernel",
             "name": "Linux et noyau",
             "level": "beginner",
-            "projects": ["born2beroot"],
-            "description": "Vu dans Born2beroot (Debian installée et sécurisée à la main) et dans ft_linux, que je suis en train de réaliser : construire une distribution Linux à la main (partitions et montages, compilation croisée, démarrage, noyau et distribution)."
+            "projects": ["born2beroot", "ft_linux", "little_penguin_1"],
+            "description": "Vu dans Born2beroot (Debian installée et sécurisée à la main), dans ft_linux (une distribution Linux construite à la main : partitions et montages, compilation croisée, démarrage, noyau) et dans Little Penguin 1 (dix défis de développement noyau : compilation du noyau, puis modules, périphérique misc, debugfs et /proc)."
           }
         ]
       },
@@ -418,6 +425,13 @@
             "level": "intermediate",
             "projects": ["webserv"],
             "description": "Vu dans Webserv, un serveur non bloquant écrit de zéro (requêtes GET, POST et DELETE, codes de statut, cookies et sessions, CGI)."
+          },
+          {
+            "id": "web-backend",
+            "name": "Web côté serveur",
+            "level": "beginner",
+            "projects": ["webserv", "chatbot"],
+            "description": "Vu dans Webserv (configuration, requêtes GET, POST et DELETE, cookies et sessions, pages d'erreur) et dans le petit serveur Express de mon chatbot."
           },
           {
             "id": "ip-networking",
@@ -460,6 +474,13 @@
             "level": "beginner",
             "projects": ["search_tool"],
             "description": "Vu dans l'outil de recherche conversationnelle, où une campagne de crash-test a permis de corriger une trentaine de bugs et de failles avec l'assistance de Claude Code : je ne l'ai pas menée moi-même, je me suis documenté sur les failles rencontrées (token signé HMAC, limitation de débit par adresse IP, protection CSRF, contrôle d'accès par concession, en-têtes CSP, fixation de session)."
+          },
+          {
+            "id": "binary-security",
+            "name": "Sécurité binaire",
+            "level": "beginner",
+            "projects": ["creativity_box"],
+            "description": "Premiers pas : je reconnais les failles classiques d'un programme C (débordement de tampon, chaîne de format, injection de commande, TOCTOU) et je les ai rencontrées dans mon propre code ; les défis d'exploitation (snow-crash, rainfall, override) sont à venir."
           }
         ]
       },
@@ -488,6 +509,20 @@
             "level": "beginner",
             "projects": ["chatbot"],
             "description": "Mes premiers pas en deep learning, dans mes expériences d'IA (réseau de neurones linéaire dont je suis l'apprentissage, détection du GPU avec TensorFlow)."
+          },
+          {
+            "id": "llm",
+            "name": "LLM",
+            "level": "beginner",
+            "projects": ["chatbot"],
+            "description": "Vu dans mon chatbot : un modèle Mistral exécuté en local par Ollama, interrogé depuis un petit serveur Express qui relaie les messages, sans aucune API externe."
+          },
+          {
+            "id": "math-ai",
+            "name": "Maths pour l'IA",
+            "level": "beginner",
+            "projects": ["scop", "fract-ol", "chatbot"],
+            "description": "Vues surtout par la pratique : matrices et projections dans Scop, nombres complexes dans Fract-ol, puis espérance, variance et initialisation de poids dans mes expériences d'IA."
           }
         ]
       },
@@ -530,6 +565,13 @@
             "level": "beginner",
             "projects": ["transcendence"],
             "description": "Vu dans la version 3D du Pong de Transcendence (modèles, éclairage, caméra animée)."
+          },
+          {
+            "id": "graphics-3d",
+            "name": "Infographie 3D",
+            "level": "intermediate",
+            "projects": ["scop", "cub3d", "fract-ol"],
+            "description": "Vue dans Scop, un moteur de rendu OpenGL 3.3 écrit seul en C (matrices, shaders GLSL, éclairage, textures, triangulation), puis dans Cub3D (raycasting) et Fract-ol (rendu pixel par pixel)."
           }
         ]
       }

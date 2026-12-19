@@ -271,8 +271,9 @@ function joinName(name, path) {
 }
 
 /**
- * @brief Police en ligne d'un nom : la police de la feuille de style (lue une fois) grossie à
- *   l'ouverture, vidée à la fermeture.
+ * @brief Police en ligne d'un nom : la police de la feuille de style (relue tant qu'aucune police
+ *   en ligne n'est posée, car elle change entre bureau et téléphone) grossie à l'ouverture, vidée
+ *   à la fermeture.
  *
  * @param {SVGTextElement} name premier .arc-name
  * @param {boolean} two vrai si le nom tient sur deux lignes
@@ -281,7 +282,8 @@ function joinName(name, path) {
  * @returns {string} valeur de font-size en ligne ('' à la fermeture)
  */
 function nameSize(name, two, mode) {
-  name.dataset.size ??= String(parseFloat(getComputedStyle(name).fontSize));
+  if (!name.style.fontSize)
+    name.dataset.size = String(parseFloat(getComputedStyle(name).fontSize));
   if (!mode.open) return '';
   const scale = (two ? SCALE_TWO : SCALE_ONE) * (mode.side ? SCALE_SIDE : 1);
   return `${(Number(name.dataset.size) * scale).toFixed(1)}px`;

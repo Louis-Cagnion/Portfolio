@@ -210,6 +210,21 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
     drop-shadow(0 0 6px #ffd27a);
 }
 
+/* ───── Bureau : disque plus grand et texte gravé plus gros (lisibilité en plein écran) ───── */
+@media not all and (max-width: 51.25em) {
+  #contact .disc {
+    max-width: 560px;
+  }
+
+  #contact .engrave-text {
+    font-size: 12px;
+  }
+
+  #contact .arc-name {
+    font-size: 19px;
+  }
+}
+
 /* ───── Téléphone : le disque se verrouille, puis s'ouvre sur sa moitié haute ───── */
 @media (max-width: 51.25em) {
   #contact .record-wrap {
