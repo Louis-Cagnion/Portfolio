@@ -66,6 +66,7 @@ export function onActivate(node, action) {
 function setHeight(plan, pixels) {
   plan.style.height = `${plan.clientHeight}px`;
   plan.style.aspectRatio = '';
+  plan.style.maxHeight = ''; // la borne du repos ne vaut plus, la hauteur est déjà figée
   plan.getBoundingClientRect();
   plan.style.height = `${pixels}px`;
 }
@@ -94,13 +95,15 @@ function scrollToPlan(layout) {
  * @param {object} context.state `skills`, `projects`, `built`, `phone`, `selection`
  * @param {object} context.camera caméra du plan (`makeCamera`)
  * @param {(id: string, button: HTMLButtonElement) => void} context.onRelated projet lié
+ * @param {() => number} context.limit hauteur maximale du plan au repos (`Infinity` : aucune)
  *
  * @returns {object} commandes : `enter(index)`, `go(rank)`, `exit(options)`,
  *   `attach(built)` (câble les étoiles d'une vue d'ensemble neuve), `reset()` (repos sans
- *   animation), `relabel()` (bascule de langue), `recentre()` (redimensionnement), `moving()`
- *   (vrai de l'entrée à la fin de la dernière animation)
+ *   animation), `relabel()` (bascule de langue), `recentre()` (redimensionnement),
+ *   `relayout()` (grille changée), `moving()` (vrai de l'entrée à la fin de la dernière
+ *   animation)
  */
-export function createFocus({ root, parts, state, camera, onRelated }) {
+export function createFocus({ root, parts, state, camera, onRelated, limit }) {
   const { plan, layout, panel: host } = parts;
   let deck = null; // constellation déployée : { built, spots, rank, panel, frame, boxes }
   let busy = false; // une séquence tourne : entrée, saut ou retour (recentrage bloqué)
@@ -324,7 +327,10 @@ export function createFocus({ root, parts, state, camera, onRelated }) {
     if (quiet) focusIfShown(built.node, true); // avant `inert`, qui ferait perdre le focus
     host.inert = true;
     const { built: overview } = state;
-    if (phone()) setHeight(plan, (view().width * overview.height) / overview.width);
+    if (phone()) {
+      const natural = (view().width * overview.height) / overview.width;
+      setHeight(plan, Math.min(natural, limit()));
+    }
     const [begin, scale0] = [cameraPose(), scale];
     const rest = bodyScale({ phone: phone(), focused: false });
     const home = () => overviewCamera(overview, view().ratio);
@@ -340,6 +346,8 @@ export function createFocus({ root, parts, state, camera, onRelated }) {
     endFold();
     plan.style.removeProperty('height');
     plan.style.aspectRatio = `${overview.width} / ${overview.height}`;
+    const height = limit();
+    if (Number.isFinite(height)) plan.style.maxHeight = `${height}px`;
     camera.set(home());
     setScale(rest);
     arrange(0, 0);
@@ -460,6 +468,13 @@ export function createFocus({ root, parts, state, camera, onRelated }) {
     arrange(1, 1);
   };
 
+  /** La grille a changé : écarte de nouveau les étoiles déployées, puis recadre. */
+  const relayout = () => {
+    if (!deck) return;
+    deck.spots = spreadOf(deck.built.stars, deck.built.center, { phone: phone() });
+    recentre();
+  };
+
   document.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || event.key !== 'Escape' || !state.selection.group) return;
     if (!root.classList.contains('on')) return;
@@ -475,5 +490,6 @@ export function createFocus({ root, parts, state, camera, onRelated }) {
     if (still) hurryUp();
   });
 
-  return { enter, go, exit, attach, reset, relabel, recentre, moving: () => busy };
+  const moving = () => busy;
+  return { enter, go, exit, attach, reset, relabel, recentre, relayout, moving };
 }

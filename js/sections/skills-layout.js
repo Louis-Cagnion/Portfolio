@@ -8,6 +8,7 @@ Le placement ne lit donc que `group.id` et le nombre d'étoiles.
 
 const DESK_GRID = { cols: 4, cellWidth: 275, cellHeight: 220 };
 const PHONE_GRID = { cols: 2, cellWidth: 170, cellHeight: 200 };
+const FLAT_COLS = 4; // colonnes du téléphone en paysage bas
 const GOLDEN_ANGLE = 2.39996;
 const SEED_MODULO = 628;
 const SEED_DIVISOR = 100;
@@ -205,20 +206,23 @@ export function layoutConstellation(group, { width, height } = {}) {
 }
 
 /**
- * Grille des constellations.
+ * Grille des constellations. Paysage de téléphone (`flat`) : 4 colonnes de cellules de
+ * téléphone ; sans effet au bureau.
  *
  * @example gridOf(5, { phone: true }) -> { cols: 2, cellWidth: 170, cellHeight: 200, ... }
  *
  * @param {number} count Nombre de constellations (entier d'au moins 1).
- * @param {{ phone?: boolean }} options Mode téléphone.
+ * @param {{ phone?: boolean, flat?: boolean }} options Mode téléphone et paysage bas.
  *
  * @returns {{ cols: number, cellWidth: number, cellHeight: number,
  *   width: number, height: number }} Grille et dimensions totales.
  * @throws {Error} Si `count` n'est pas un entier d'au moins 1.
  */
-export function gridOf(count, { phone } = {}) {
+export function gridOf(count, { phone, flat } = {}) {
   if (!Number.isInteger(count) || count < 1) fail('gridOf', 'count', count, 'un entier >= 1');
-  const { cols, cellWidth, cellHeight } = phone ? PHONE_GRID : DESK_GRID;
+  const { cols, cellWidth, cellHeight } = phone
+    ? { ...PHONE_GRID, cols: flat ? FLAT_COLS : PHONE_GRID.cols }
+    : DESK_GRID;
   return {
     cols,
     cellWidth,

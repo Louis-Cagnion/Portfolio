@@ -225,6 +225,11 @@ mouvement réduit est déjà coupé pour toutes les animations par css/layout.cs
   font-size: 0.95rem;
 }
 
+/* Paysage bas (js/sections/skills.js) : le chapeau suit le plan et s'en écarte. */
+.skills-layout + .lede {
+  margin-top: 18px;
+}
+
 /* Légende : une phrase, puis un astre par niveau. */
 .legend {
   display: flex;

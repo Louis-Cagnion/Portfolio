@@ -71,6 +71,13 @@ test('gridOf : bureau 4 x 275 x 220, téléphone 2 x 170 x 200', async () => {
   assert.equal(gridOf(5, { phone: true }).height, 3 * 200);
 });
 
+test('gridOf : téléphone en paysage bas 4 colonnes, sans effet au bureau', async () => {
+  const { gridOf } = await loadModule(['gridOf']);
+  assert.deepEqual(gridOf(8, { phone: true, flat: true }),
+    { cols: 4, cellWidth: 170, cellHeight: 200, width: 680, height: 400 });
+  assert.deepEqual(gridOf(8, { phone: false, flat: true }), gridOf(8, { phone: false }));
+});
+
 test('gridOf : huit constellations réelles ; count invalide', async () => {
   const { gridOf } = await loadModule(['gridOf']);
   const count = groupsOf('fr').length;
