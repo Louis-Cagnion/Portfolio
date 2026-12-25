@@ -1,7 +1,7 @@
-# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 10/16, faites 12/16)
+# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 10/16, faites 13/16)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée, [>] reportée au pré-mortem
-En cours : CT-6.2
+En attente du choix de Louis : variante A ou B de CT-6.2, puis CT-6.3
 Moniteur : sonnet/high, réévalué à la création de l'arbre (aucun point de contrôle encore)
 
 Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commun (320 px et plus, police jusqu'à 200 %) corrigé ici, cas niche reporté dans `todo.md` (pré-mortem). Un rendu qui change doit être montré dans Chrome à Louis avant d'être appliqué. Worktrees `.claude/worktrees/<feuille>` créés depuis `redesign/space` ; ports 5510 à 5519 (agents), 5520 à 5529 (moniteur), 5530 et plus (crash-test).
@@ -29,7 +29,7 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
 
 - CT-6 [nœud] : téléphone en paysage, vue d'ensemble de Compétences : constellations trop grosses, 2 par ligne (demande de Louis du 15/11/2026 : 3 ou 4 par ligne) ; point de contrôle : 844 x 390 et 667 x 375, portrait inchangé
   - [v] CT-6.1 builder (fait par : haiku/high ; maquette `mockup-ct6.html` dans `.claude/worktrees/ct-6-1`, locale) : maquette jouable à 3 et à 4 colonnes en paysage (`PHONE_GRID` et `gridOf` de `js/sections/skills-layout.js`), à montrer à Louis dans Chrome avant le correctif ; dépend de : - ; niveau pressenti : sonnet/medium
-  - [~] CT-6.2 builder : maquette des deux lectures de la contrainte de Louis (A : première rangée visible dès l'arrivée ; B : les 8 sur un écran) ; dépend de : CT-6.1 ; niveau : haiku/high
+  - [x] CT-6.2 builder : maquette des deux lectures de la contrainte de Louis (A : première rangée visible dès l'arrivée ; B : les 8 sur un écran) ; dépend de : CT-6.1 ; niveau : haiku/high
   - [ ] CT-6.3 fixer : appliquer au site la variante choisie, avec 4 colonnes en paysage (test rouge d'abord), grille reconstruite à la rotation (la maquette ne lit le paysage qu'au chargement) ; dépend de : CT-6.2 et choix de Louis ; niveau pressenti : haiku/high
 
 - CT-7 [nœud] : piste du crash-test, second clic sur un soleil pendant l'entrée du zoom de Projets ; point de contrôle : la piste est confirmée (étapes rejouables) ou écartée (mesures)
@@ -37,6 +37,7 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
   - [>] CT-7.2 fixer : aucune fiche ne s'ouvre pendant l'entrée du zoom ; reportée au pré-mortem (interruption d'animation), brief dans `todo.md`
 
 ## Faits pour la suite
+- CT-6.2 : maquette `mockup-ct6.html` de `.claude/worktrees/ct-6-1` (port 5524, non commitée), `?fit=row` (A : chapeau et lien sous le plan, première rangée visible à l'arrivée) et `?fit=all` (B : les 8 sur un écran). Si A : réordonner aussi le DOM (clavier, lecteur d'écran) et vérifier la constellation déployée (le plan garde sa largeur bornée, le chapeau passe sous le panneau). Le plan se borne par `max-width` ; la barre du haut mesure 58 px (`--bar-h`).
 - CT-6, choix de Louis (25/12/2026) : « 4 par lignes est le mieux, je dois toujours voir la constellation et son titre sans etre cacher par la barre de navigation en bas ».
 - CT-4.1 : à 667 x 375 la place visible est d'environ 245 px (de 58 à 303) : le correctif doit réduire la taille du disque ouvert en paysage, pas seulement le centrage. Barre du haut = `header.bar` (bas à 58 px) ; `nav.nav` est masquée sous 880 px. Le cas contient deux contrôles du bouton `.rec-hint` en plus du brief (visible, haut non sous la barre du haut) : le second est redondant avec le disque dans la fenêtre.
 - Preuves et scripts du crash-test (hors dépôt, persistants) : `crashtest/` du dossier de projet Claude Code du Portfolio (sous `~/.claude/projects/`) (`tools/`, `captures/`, `agent-projets/`) ; ses scripts visent le port 5530 : changer `BASE` de `tools/cdp.mjs`. L'ancien scratchpad `/tmp/...` sera effacé.
