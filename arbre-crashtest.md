@@ -1,7 +1,7 @@
-# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 9/15, faites 11/15)
+# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 10/16, faites 12/16)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée, [>] reportée au pré-mortem
-En cours : CT-6.2 et CT-7.1
+En cours : CT-6.2
 Moniteur : sonnet/high, réévalué à la création de l'arbre (aucun point de contrôle encore)
 
 Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commun (320 px et plus, police jusqu'à 200 %) corrigé ici, cas niche reporté dans `todo.md` (pré-mortem). Un rendu qui change doit être montré dans Chrome à Louis avant d'être appliqué. Worktrees `.claude/worktrees/<feuille>` créés depuis `redesign/space` ; ports 5510 à 5519 (agents), 5520 à 5529 (moniteur), 5530 et plus (crash-test).
@@ -33,7 +33,8 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
   - [ ] CT-6.3 fixer : appliquer au site la variante choisie, avec 4 colonnes en paysage (test rouge d'abord), grille reconstruite à la rotation (la maquette ne lit le paysage qu'au chargement) ; dépend de : CT-6.2 et choix de Louis ; niveau pressenti : haiku/high
 
 - CT-7 [nœud] : piste du crash-test, second clic sur un soleil pendant l'entrée du zoom de Projets ; point de contrôle : la piste est confirmée (étapes rejouables) ou écartée (mesures)
-  - [~] CT-7.1 tester : essai en lecture seule dans Chrome sans fenêtre, bureau et téléphone ; dépend de : - ; niveau pressenti : haiku/high
+  - [v] CT-7.1 tester (piste confirmée, fait par : haiku/high) : essai en lecture seule dans Chrome sans fenêtre, bureau et téléphone ; dépend de : - ; niveau pressenti : haiku/high
+  - [>] CT-7.2 fixer : aucune fiche ne s'ouvre pendant l'entrée du zoom ; reportée au pré-mortem (interruption d'animation), brief dans `todo.md`
 
 ## Faits pour la suite
 - CT-6, choix de Louis (25/12/2026) : « 4 par lignes est le mieux, je dois toujours voir la constellation et son titre sans etre cacher par la barre de navigation en bas ».
