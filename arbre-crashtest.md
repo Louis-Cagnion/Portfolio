@@ -1,7 +1,7 @@
-# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 8/13, faites 10/13)
+# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 9/15, faites 11/15)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée, [>] reportée au pré-mortem
-En cours : CT-6.1 et CT-7.1
+En cours : CT-6.2 et CT-7.1
 Moniteur : sonnet/high, réévalué à la création de l'arbre (aucun point de contrôle encore)
 
 Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commun (320 px et plus, police jusqu'à 200 %) corrigé ici, cas niche reporté dans `todo.md` (pré-mortem). Un rendu qui change doit être montré dans Chrome à Louis avant d'être appliqué. Worktrees `.claude/worktrees/<feuille>` créés depuis `redesign/space` ; ports 5510 à 5519 (agents), 5520 à 5529 (moniteur), 5530 et plus (crash-test).
@@ -28,12 +28,15 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
   - [v] CT-5.2 : `placeNames` (`js/sections/skills-names.js`, module pur, retour arrière borné) branché dans `placeLabels` ; fait par : la session (15/11/2026) ; noms bornés à la cellule de leur constellation, hors du titre et de la rangée du dessus, ordinateur seulement ; mesuré au survol réel à 881, 940, 1000, 1100, 1280, 1920 et 2560 px, FR et EN : 0 chevauchement, 0 débord ; `node --test` 470/470, groupe `competences` 730 réussis ; rendu validé par Louis le 15/11/2026, site reporté sur `main` (18c1a31)
 
 - CT-6 [nœud] : téléphone en paysage, vue d'ensemble de Compétences : constellations trop grosses, 2 par ligne (demande de Louis du 15/11/2026 : 3 ou 4 par ligne) ; point de contrôle : 844 x 390 et 667 x 375, portrait inchangé
-  - [~] CT-6.1 builder : maquette jouable à 3 et à 4 colonnes en paysage (`PHONE_GRID` et `gridOf` de `js/sections/skills-layout.js`), à montrer à Louis dans Chrome avant le correctif ; dépend de : - ; niveau pressenti : sonnet/medium
+  - [v] CT-6.1 builder (fait par : haiku/high ; maquette `mockup-ct6.html` dans `.claude/worktrees/ct-6-1`, locale) : maquette jouable à 3 et à 4 colonnes en paysage (`PHONE_GRID` et `gridOf` de `js/sections/skills-layout.js`), à montrer à Louis dans Chrome avant le correctif ; dépend de : - ; niveau pressenti : sonnet/medium
+  - [~] CT-6.2 builder : maquette des deux lectures de la contrainte de Louis (A : première rangée visible dès l'arrivée ; B : les 8 sur un écran) ; dépend de : CT-6.1 ; niveau : haiku/high
+  - [ ] CT-6.3 fixer : appliquer au site la variante choisie, avec 4 colonnes en paysage (test rouge d'abord), grille reconstruite à la rotation (la maquette ne lit le paysage qu'au chargement) ; dépend de : CT-6.2 et choix de Louis ; niveau pressenti : haiku/high
 
 - CT-7 [nœud] : piste du crash-test, second clic sur un soleil pendant l'entrée du zoom de Projets ; point de contrôle : la piste est confirmée (étapes rejouables) ou écartée (mesures)
   - [~] CT-7.1 tester : essai en lecture seule dans Chrome sans fenêtre, bureau et téléphone ; dépend de : - ; niveau pressenti : haiku/high
 
 ## Faits pour la suite
+- CT-6, choix de Louis (25/12/2026) : « 4 par lignes est le mieux, je dois toujours voir la constellation et son titre sans etre cacher par la barre de navigation en bas ».
 - CT-4.1 : à 667 x 375 la place visible est d'environ 245 px (de 58 à 303) : le correctif doit réduire la taille du disque ouvert en paysage, pas seulement le centrage. Barre du haut = `header.bar` (bas à 58 px) ; `nav.nav` est masquée sous 880 px. Le cas contient deux contrôles du bouton `.rec-hint` en plus du brief (visible, haut non sous la barre du haut) : le second est redondant avec le disque dans la fenêtre.
 - Preuves et scripts du crash-test (hors dépôt, persistants) : `crashtest/` du dossier de projet Claude Code du Portfolio (sous `~/.claude/projects/`) (`tools/`, `captures/`, `agent-projets/`) ; ses scripts visent le port 5530 : changer `BASE` de `tools/cdp.mjs`. L'ancien scratchpad `/tmp/...` sera effacé.
 - CT-3.1 : le groupe `paysage` ignore `?widths=` (tailles fixes 844 x 390, 667 x 375, plus 390 x 844), durée environ 23 s ; zone visible = `Math.min(win.innerHeight, tabbar.top)` ; l'agent n'a pas pu passer `height` aux assistants `openSkillsSite` et `openProjectsSite` (fichiers de sonde interdits), il a écrit `openAt` dans chaque fichier.
