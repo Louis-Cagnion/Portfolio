@@ -60,3 +60,8 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - M7 (25/12/2026) : section construite (`js/ui/illustrations.js`, `js/ui/media-preview.js`, `css/illustrations.css`, règle `img.whole`), 13 fiches à médias ; contrôle à 200 % borné à la fiche (M7b).
 - M8 : 1 important (coins droits de l'agrandissement d'une image étroite) et mineurs corrigés en M8b. Restent, avec les captures (M3, M4) : `creativity_box/planets.webp` et `minishell/commands.webp` rognées à la source, `portfolio/home.webp` d'avant « Projets phares », schéma de Transcendence flou au zoom (583 x 611, à reconstruire en plus grand).
 - M8, à traiter avec la revue des « Projets phares » (`arbre-todo.md`, R2) : l'`aria-label` des hublots masque l'`alt` et « Image indisponible ».
+- Illustrations validées par Louis et publiées sur `main` le 25/12/2026 (`ee36990`).
+- [~] Flèches entre les fiches (demande de Louis du 25/12/2026) : depuis la liste, tous les projets ; depuis une planète, son système ; tests (`agent/arrows-tests`) puis construction.
+- [~] Arborescences façon VS Code des bibliothèques (demande de Louis du 25/12/2026) : Ultimate libft C et CPP, libft, ft_printf, get_next_line (`agent/libs-tree`). `LibftJavaScript` n'a pas de fiche.
+- [~] Ligne de contact : tests commités, construction en cours.
+
