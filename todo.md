@@ -1,4 +1,4 @@
-> Prochaine tâche : suite de `arbre-attractivite.md` (inventaire M1, section « Illustrations » choisie en forme B, puis tests P2 du bloc « Projets phares »). Critères et décisions : « Projets phares et illustrations » de `docs/design/plan.md`. Vidéos de Louis attendues dans `~/Bureau/code/Web/portfolio-medias/` (le nom du fichier commence par celui du projet). Ensuite : accès rapide, partage, panneau abaissé pendant un saut d'étoile, pré-mortem. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
+> Prochaine tâche : construire la section « Illustrations » des fiches (feuille M7 de `arbre-attractivite.md`, tests rouges du groupe `illustrations` déjà écrits ; données `media` avec `label` pour toutes les captures de `assets/projects/`), puis recueillir le choix de Louis sur `docs/design/contact/?variant=a|b|c` (vérifier d'abord 320, 390 et 844 x 390). Chatbot : capture à refaire avec une question autonome. Vidéos de Louis : `~/Bureau/code/Web/portfolio-medias/`. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
 
 ## Attractivité
 

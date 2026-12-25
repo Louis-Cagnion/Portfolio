@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 10/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 13/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : P5 (suite complète), puis publication sur `main` et M6 ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : M7 ; session arrêtée le 25/12/2026 à la demande de Louis ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -16,7 +16,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - Rendu du bloc validé par Louis (25/12/2026), « Illustrations à venir » à la place de « Capture à venir »
   - [x] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2 ; fait par : sonnet/medium, anciens tests du repère repris par sonnet/low
   - [x] P4 analyst : revue ; dépend de P3
-  - [~] P5 checker : suite complète et rendu ; dépend de P4
+  - [x] P5 checker : suite complète et rendu ; dépend de P4
 - Illustrations des fiches projet (critères A3 et A4)
   - [x] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
   - [x] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium ; fait par : sonnet/medium
@@ -24,7 +24,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [~] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
   - [ ] M4 captures des projets en terminal ; dépend de M1
   - [x] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
-  - [ ] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
+  - [x] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
   - [ ] M7 builder : section « Illustrations » des fiches ; dépend de M6
   - [ ] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
   - [ ] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8
@@ -53,3 +53,6 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - Captures de Devpedia (25/12/2026, décision de Louis) : gardées telles quelles ; son interface est en refonte, les refaire (accueil, chapitre, graphe) seulement à son signal.
 - M4, choix de Louis (25/12/2026) : rendu C (couleurs du site) pour les captures en terminal ; l'image tient entière dans le hublot, coins épousant son arrondi, jamais de défilement : le détail se lit en l'agrandissant.
 - M5, choix de Louis (25/12/2026) : ses trois captures du README de Cub3D (`assets/projects/cub3d/view-*.webp`), personnages sous droits compris (usage non monétisé, son choix) ; elles remplacent les deux captures précédentes. Schéma de base de Transcendence (`dbdiagram.png` du dépôt) à joindre à sa fiche en M7.
+- P5 (25/12/2026) : suite complète 3021 réussis, 6 échecs niches déjà connus (200 à 240 px, texte à 200 ou 300 %) ; bloc publié sur `main` (`673a56f`).
+- M6 : groupe `illustrations` (28 cas navigateur, 4 sous Node), rouges ; vérifiés par le moniteur après la coupure du testeur (sonnet/low).
+- Accès rapide, Contact : maquettes `docs/design/contact/?variant=a|b|c` (agent coupé avant ses vérifications : largeurs de téléphone non vérifiées) ; choix de Louis attendu.

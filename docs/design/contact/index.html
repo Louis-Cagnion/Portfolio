@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact en clair</title>
+    <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../css/tokens.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            background: var(--void);
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .tag {
+            position: fixed;
+            left: 50%;
+            bottom: 96px;
+            transform: translateX(-50%);
+            width: max-content;
+            max-width: calc(100% - 32px);
+            margin: 0;
+            padding: 8px 14px;
+            border: 1px solid var(--accent-edge);
+            border-radius: var(--radius-pill);
+            background: var(--label-bg);
+            color: var(--text);
+            font: 500 14px/1.4 var(--sans);
+            text-align: center;
+            pointer-events: none;
+            transition: opacity 0.6s;
+        }
+
+        .tag.gone {
+            opacity: 0;
+        }
+    </style>
+    <script type="module">
+        import { install } from './contact.js';
+
+        const LABELS = {
+            a: 'A · Ligne sous le disque',
+            b: 'B · Liste sous le message',
+            c: 'C · Révélée par un bouton',
+        };
+        const WAIT_MS = 15000;
+
+        const params = new URLSearchParams(location.search);
+        const variant = Object.hasOwn(LABELS, params.get('variant'))
+            ? params.get('variant')
+            : 'a';
+        document.title = LABELS[variant];
+        const tag = document.querySelector('.tag');
+        tag.textContent = LABELS[variant];
+        const frame = document.querySelector('iframe');
+
+        const until = async (test, what) => {
+            const start = performance.now();
+            let found = test();
+            while (!found) {
+                if (performance.now() - start > WAIT_MS) throw new Error(what);
+                await new Promise((resolve) => setTimeout(resolve, 50));
+                found = test();
+            }
+            return found;
+        };
+
+        const mount = async () => {
+            const site = frame.contentWindow;
+            const find = (selector) => site.document.querySelector(selector);
+            await until(() => find('#status[data-state="ready"]'), 'site non chargé');
+            site.location.hash = '#contact';
+            await until(() => find('#contact.on .disc'), 'rubrique Contact non affichée');
+            const response = await fetch('../../../data/fr.json');
+            if (!response.ok) throw new Error(`data/fr.json : ${response.status}`);
+            const { contact } = await response.json();
+            await install(site, variant, contact);
+            await site.document.fonts.ready;
+            document.documentElement.dataset.mounted = '';
+            setTimeout(() => tag.classList.add('gone'), 4000);
+        };
+
+        frame.addEventListener('load', () => mount().catch((error) => {
+            tag.textContent = `Maquette non affichée : ${error.message}`;
+            console.error(error);
+        }));
+        frame.src = '../../../index.html';
+    </script>
+</head>
+<body>
+    <iframe title="Portfolio"></iframe>
+    <p class="tag" role="status"></p>
+</body>
+</html>
