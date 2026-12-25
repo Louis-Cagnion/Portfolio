@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 12/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 14/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : M8 (M7 en cours) ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : M9 (M8b en cours) ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -25,8 +25,8 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [ ] M4 captures des projets en terminal ; dépend de M1
   - [x] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
   - [x] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
-  - [~] M7 builder : section « Illustrations » des fiches ; dépend de M6
-  - [ ] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
+  - [x] M7 builder : section « Illustrations » des fiches ; dépend de M6
+  - [x] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
   - [ ] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8
 - Accès rapide (contact en clair, liens des dépôts)
 - Partage (balises d'aperçu du lien)
@@ -57,3 +57,6 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - M6 : groupe `illustrations` (28 cas navigateur, 4 sous Node), rouges ; vérifiés par le moniteur après la coupure du testeur (sonnet/low).
 - Accès rapide, Contact : maquettes `docs/design/contact/?variant=a|b|c` (agent coupé avant ses vérifications : largeurs de téléphone non vérifiées) ; choix de Louis attendu.
 - Accès rapide, Contact : Louis choisit la variante A (25/12/2026), à construire avec ses tests.
+- M7 (25/12/2026) : section construite (`js/ui/illustrations.js`, `js/ui/media-preview.js`, `css/illustrations.css`, règle `img.whole`), 13 fiches à médias ; contrôle à 200 % borné à la fiche (M7b).
+- M8 : 1 important (coins droits de l'agrandissement d'une image étroite) et mineurs corrigés en M8b. Restent, avec les captures (M3, M4) : `creativity_box/planets.webp` et `minishell/commands.webp` rognées à la source, `portfolio/home.webp` d'avant « Projets phares », schéma de Transcendence flou au zoom (583 x 611, à reconstruire en plus grand).
+- M8, à traiter avec la revue des « Projets phares » (`arbre-todo.md`, R2) : l'`aria-label` des hublots masque l'`alt` et « Image indisponible ».
