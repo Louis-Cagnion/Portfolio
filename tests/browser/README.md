@@ -6,7 +6,7 @@ Suite sans dépendance qui charge le site dans des iframes de 320, 390, 430, 768
 
 1. Servir la racine du dépôt : Live Server (port 5500) ou `python -m http.server 5501`.
 2. Ouvrir `http://127.0.0.1:5501/tests/browser/` dans Chrome (ou le port 5500), onglet au premier plan jusqu'à la fin (plusieurs minutes une fois le site en place).
-3. Relance ciblée, paramètres facultatifs : `?widths=320,1280` et `?groups=contrat,setrich,etats,navigation,saut,langue,matrice,accueil,indisponible,contact,fiche,projets,competences,parcours,etroit,plafonnement,paysage`.
+3. Relance ciblée, paramètres facultatifs : `?widths=320,1280` et `?groups=contrat,setrich,etats,navigation,saut,langue,matrice,accueil,indisponible,contact,fiche,projets,competences,parcours,etroit,plafonnement,paysage,vitrine`.
 
 Sans fenêtre : `node tools/run-browser-suite.mjs http://127.0.0.1:5501/tests/browser/ resultat.json 1300` joue la suite dans un Chrome headless et écrit le bilan en JSON (code 1 si un cas échoue). Un serveur par Chrome : deux Chrome sur un même `http.server` laissent un module en suspens.
 
@@ -49,3 +49,5 @@ Le groupe `etroit` (`narrow.js`) joue des largeurs fixes de 200, 240 et 390 px, 
 Le groupe `plafonnement` (`fit-words.js`) joue le module `js/core/fit-words.js` sur des éléments synthétiques de la page du banc, puis chaque rubrique et panneau d'erreur du site aux largeurs de la suite et à 200 et 240 px, à 100, 200 et 300 % de police (`html { font-size }` : mêmes limites que ci-dessus, les débordements de la pilule et de la barre d'onglets sont écartés). Un test qui change un texte ou la police du site attend le plafonnement par `afterFit(site)`.
 
 Le groupe `paysage` joue des fenêtres fixes de 844 x 390 et 667 x 375 px (téléphone en paysage), hors du filtre `widths`, plus un garde-fou en 390 x 844 : `skills-landscape.js` (vue d'ensemble à 4 constellations par ligne, première rangée visible à l'arrivée, largeur occupée dès 700 px, rotation et redimensionnement, aussi en 740 x 340, et bureau bas en 1280 x 420 ; constellation « Langages » déployée : nom de l'étoile et titre du panneau dans la place visible au-dessus de `.tabbar`) et `projects-landscape.js` (système « Tressol-Chabrier » zoomé : soleil et moitié des planètes dans la place visible), et `contact-landscape.js` (disque ouvert sur sa moitié droite : dans la place visible entre la barre du haut et `.tabbar`, `.rec-hint` à sa gauche, noms droits sur deux lignes ; garde-fou en portrait, largeur du disque).
+
+Le groupe `vitrine` (`featured.js` : bloc « Projets phares » ; `featured-lightbox.js` : agrandissement des médias et vidéos ; sonde `featured-probe.js`) joue les critères A1, A2 et A4 de `plan.md` (« Projets phares et illustrations ») aux largeurs de la suite, plus 880, 881 et 2560 px pour le bloc. Les médias d'essai (captures du portfolio, vidéo de `docs/design/gallery/`) sont injectés dans les vraies données par un faux `fetch`, sans fixture.

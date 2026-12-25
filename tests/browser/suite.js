@@ -39,6 +39,8 @@ import { langAttrProblems, noForeignText, runLanguage, runLanguageEdges } from '
 import { runRich } from './rich.js';
 import { runCue } from './cue.js';
 import { runHome } from './home.js';
+import { runFeatured } from './featured.js';
+import { runFeaturedLightbox } from './featured-lightbox.js';
 import { runUnavailable } from './unavailable.js';
 import { runContact } from './contact.js';
 import { runSheet } from './sheet.js';
@@ -79,6 +81,7 @@ const GROUPS = [
   'etroit',
   'plafonnement',
   'paysage',
+  'vitrine',
 ];
 const PILL_WIDTH = 1280; // saut rejoué aussi par la pilule
 
@@ -477,6 +480,13 @@ async function main() {
       await scenario('paysage (compétences)', runSkillsLandscape);
       await scenario('paysage (projets)', runProjectsLandscape);
       await scenario('paysage (contact)', runContactLandscape);
+    }
+    if (groups.includes('vitrine')) {
+      await scenario('vitrine (bloc)', () => runFeatured(widths, mainWidth));
+      await scenario(
+        'vitrine (agrandissement)',
+        () => runFeaturedLightbox(widths, mainWidth),
+      );
     }
   } catch (error) {
     skip({ group: 'Suite', section: null }, ['suite'], `erreur interne : ${errorText(error)}`);
