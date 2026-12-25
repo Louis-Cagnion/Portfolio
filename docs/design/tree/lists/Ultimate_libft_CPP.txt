@@ -1,0 +1,15 @@
+.vscode/
+.vscode/settings.json
+Makefile
+README.md
+includes/
+includes/Files.hpp
+includes/LibftCpp.hpp
+includes/Police.hpp
+includes/colors.hpp
+includes/string.hpp
+main.cpp
+srcs/
+srcs/HasExtensionFile.cpp
+srcs/getGradientColor.cpp
+srcs/stripe.cpp

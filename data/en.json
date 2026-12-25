@@ -974,7 +974,47 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-1.webp",
+                "alt": "File explorer of the C Ultimate libft: the headers, then the unfolded chain_lists, files, free, maths and memory_allocation folders",
+                "label": "Headers, lists, maths and memory"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-2.webp",
+                "alt": "File explorer of the C Ultimate libft: the unfolded printing, proto_functions, related_to_strings and verifications folders",
+                "label": "Printing, strings and checks"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-cpp.webp",
+                "alt": "File explorer of the C++ Ultimate libft: the headers, the sources, the Makefile and the README",
+                "label": "The C++ version"
+              }
+            ]
+          },
+          {
+            "id": "libft_javascript",
+            "title": "Libft JavaScript",
+            "summary": "My JavaScript utility library for the browser, in the spirit of the 42 libft, with a Markdown to HTML converter.",
+            "tags": ["JavaScript", "Markdown"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "A JavaScript library for the browser, in the spirit of the 42 libft but tailored to my own needs. Its ES modules expose three functions: create an HTML tag with its attributes, load a file as text or JSON, and turn a Markdown file into HTML (headings, nested lists, quotes, tables, code blocks, links and images)."
+              }
+            ],
+            "links": [],
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft_javascript/tree.webp",
+                "alt": "File explorer of Libft JavaScript: the unfolded srcs folder, the two entry points libft.js and libft.esm.js and the README",
+                "label": "The library's files"
+              }
+            ]
           },
           {
             "id": "supermarket_compare",
@@ -1191,7 +1231,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree.webp",
+                "alt": "File explorer of libft: one function per source file, the bonus linked lists, libft.h and the Makefile",
+                "label": "The files of libft"
+              }
+            ]
           },
           {
             "id": "ft_printf",
@@ -1205,7 +1252,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_printf/tree.webp",
+                "alt": "File explorer of ft_printf: the unfolded folder with its sources, header and Makefile",
+                "label": "The files of ft_printf"
+              }
+            ]
           },
           {
             "id": "get_next_line",
@@ -1219,7 +1273,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree.webp",
+                "alt": "File explorer of get_next_line: the function, its utilities and its header, each with a bonus version",
+                "label": "The files and their bonus versions"
+              }
+            ]
           },
           {
             "id": "born2beroot",

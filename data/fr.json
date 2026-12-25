@@ -974,7 +974,47 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-1.webp",
+                "alt": "Explorateur de fichiers d'Ultimate libft en C : les en-têtes, puis les dossiers chain_lists, files, free, maths et memory_allocation dépliés",
+                "label": "Headers, listes, maths et mémoire"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-2.webp",
+                "alt": "Explorateur de fichiers d'Ultimate libft en C : les dossiers printing, proto_functions, related_to_strings et verifications dépliés",
+                "label": "Affichage, chaînes et vérifications"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-cpp.webp",
+                "alt": "Explorateur de fichiers d'Ultimate libft en C++ : les en-têtes, les sources, le Makefile et le README",
+                "label": "La version C++"
+              }
+            ]
+          },
+          {
+            "id": "libft_javascript",
+            "title": "Libft JavaScript",
+            "summary": "Ma bibliothèque d'outils JavaScript pour le navigateur, dans l'esprit de la libft de 42, avec un convertisseur Markdown vers HTML.",
+            "tags": ["JavaScript", "Markdown"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "Une bibliothèque JavaScript pour le navigateur, dans l'esprit de la libft de 42 mais taillée pour mes propres besoins. Ses modules ES exposent trois fonctions : créer une balise HTML avec ses attributs, charger un fichier en texte ou en JSON, et transformer un fichier Markdown en HTML (titres, listes imbriquées, citations, tableaux, blocs de code, liens et images)."
+              }
+            ],
+            "links": [],
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft_javascript/tree.webp",
+                "alt": "Explorateur de fichiers de Libft JavaScript : le dossier srcs déplié, les deux points d'entrée libft.js et libft.esm.js et le README",
+                "label": "Les fichiers de la bibliothèque"
+              }
+            ]
           },
           {
             "id": "supermarket_compare",
@@ -1194,7 +1234,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree.webp",
+                "alt": "Explorateur de fichiers de la libft : une fonction par fichier source, les listes chaînées en bonus, libft.h et le Makefile",
+                "label": "Les fichiers de la libft"
+              }
+            ]
           },
           {
             "id": "ft_printf",
@@ -1208,7 +1255,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_printf/tree.webp",
+                "alt": "Explorateur de fichiers de ft_printf : le dossier déplié avec ses sources, son en-tête et le Makefile",
+                "label": "Les fichiers de ft_printf"
+              }
+            ]
           },
           {
             "id": "get_next_line",
@@ -1222,7 +1276,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree.webp",
+                "alt": "Explorateur de fichiers de get_next_line : la fonction, ses utilitaires et son en-tête, chacun avec sa version bonus",
+                "label": "Les fichiers et leurs bonus"
+              }
+            ]
           },
           {
             "id": "born2beroot",

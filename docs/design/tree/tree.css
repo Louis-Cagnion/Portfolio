@@ -1,0 +1,207 @@
+/*
+Fenêtre d'IDE des images d'arborescence (render.py), 1920 x 1200, marge de 40 px.
+Couleurs et polices : css/tokens.css. --zoom grossit les rangées des petites listes.
+*/
+
+html,
+body {
+    margin: 0;
+    background: var(--void);
+}
+
+body {
+    box-sizing: border-box;
+    width: 1920px;
+    height: 1200px;
+    padding: 40px;
+    color: var(--text);
+    font: 400 20px/1 var(--sans);
+}
+
+.window {
+    box-sizing: border-box;
+    display: grid;
+    grid-template: 56px 1fr / 72px 1fr;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+}
+
+header i {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--faint);
+}
+
+header span {
+    margin-left: 14px;
+}
+
+nav {
+    padding-top: 22px;
+    border-right: 1px solid var(--line);
+    background: var(--void);
+    text-align: center;
+}
+
+nav svg {
+    width: 34px;
+    height: 34px;
+    padding: 0 16px;
+    border-left: 3px solid var(--accent);
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.5;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+h1 {
+    margin: 0;
+    padding: 18px 28px 14px;
+    color: var(--dim);
+    font: 500 19px/1 var(--sans);
+    letter-spacing: 0.08em;
+}
+
+.repo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-block: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.columns {
+    display: grid;
+    flex: 1;
+    min-height: 0;
+    padding: 14px 0;
+}
+
+.columns.grid {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+}
+
+.columns.single {
+    justify-content: center;
+    align-content: center;
+}
+
+.column {
+    min-width: 0;
+    padding: 0 8px 0 20px;
+}
+
+.column + .column {
+    border-left: 1px solid var(--line);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    height: calc(32px * var(--zoom));
+    font-size: calc(21px * var(--zoom));
+    white-space: nowrap;
+}
+
+.guide {
+    flex: none;
+    align-self: stretch;
+    width: calc(16px * var(--zoom));
+    margin-left: calc(2px * var(--zoom));
+    border-left: 1px solid var(--link);
+    box-sizing: border-box;
+}
+
+.chevron {
+    flex: none;
+    width: calc(18px * var(--zoom));
+    height: calc(18px * var(--zoom));
+    fill: none;
+    stroke: var(--dim);
+    stroke-width: 1.6;
+}
+
+.icon {
+    flex: none;
+    width: calc(22px * var(--zoom));
+    height: calc(22px * var(--zoom));
+    margin: 0 calc(7px * var(--zoom)) 0 calc(3px * var(--zoom));
+}
+
+.folder {
+    fill: var(--accent);
+}
+
+.icon rect {
+    fill: currentColor;
+}
+
+.icon text {
+    fill: var(--accent-ink);
+    font: 700 11px var(--sans);
+    text-anchor: middle;
+}
+
+.source {
+    color: var(--live);
+}
+
+.header {
+    color: var(--accent-hover);
+}
+
+.header text,
+.source text {
+    letter-spacing: -0.03em;
+}
+
+.script {
+    color: var(--accent);
+}
+
+.make {
+    color: var(--lava);
+}
+
+.doc {
+    color: var(--dim);
+}
+
+.folder-row .name {
+    font-weight: 500;
+}
+
+.sticky {
+    color: var(--dim);
+}
+
+.sticky svg {
+    opacity: 0.55;
+}
+
+/* Interligne large : à 1, le « _ » et les jambages sortent de la boîte du nom. */
+.name {
+    line-height: 1.4;
+}
