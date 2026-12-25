@@ -30,7 +30,7 @@ export const TEXTS = {
   en: {
     title: 'Illustrations',
     show: 'Show: {title}',
-    choose: 'Choose a media',
+    choose: 'Choose media',
     zoom: 'Enlarge: {title}',
   },
 };

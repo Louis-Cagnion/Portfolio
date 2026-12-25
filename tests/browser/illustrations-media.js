@@ -198,10 +198,11 @@ const FALLBACKS = [
 
 // ---------- Débordement ----------
 
-function widthProblems(site) {
+/** Fiche et section : pas de débordement de `#sheet`, rien de la section hors d'elle. */
+function sheetProblems(site) {
   const sheet = site.doc.getElementById('sheet');
   const root = section(site);
-  const problems = overflowProblems(site);
+  const problems = [];
   if (sheet.scrollWidth > sheet.clientWidth)
     problems.push(`#sheet : scrollWidth ${sheet.scrollWidth} > ${sheet.clientWidth}`);
   const limit = sheet.getBoundingClientRect();
@@ -214,15 +215,25 @@ function widthProblems(site) {
   return problems;
 }
 
+/** Texte à 200 % : la page et la fiche tiennent dans la largeur, sans toute la page. */
+function zoomedProblems(site) {
+  const root = site.doc.documentElement;
+  const problems = [];
+  if (root.scrollWidth > root.clientWidth)
+    problems.push(`html : scrollWidth ${root.scrollWidth} > ${root.clientWidth}`);
+  return [...problems, ...sheetProblems(site)];
+}
+
 async function overflowCase(site) {
   await openSheet(site, 'devpedia');
   need(site, '.thumbs');
   const found = thumbs(site).length;
   const problems = found === EIGHT.length ? [] : [`${found} vignettes au lieu de 8`];
-  problems.push(...widthProblems(site));
+  problems.push(...overflowProblems(site), ...sheetProblems(site));
   site.doc.documentElement.style.fontSize = '200%';
   await sleep(300);
-  problems.push(...widthProblems(site).map((each) => `texte à 200 % : ${each}`));
+  // Le banc ne déplace pas les @media en em : la barre d'onglets déborderait à tort.
+  problems.push(...zoomedProblems(site).map((each) => `texte à 200 % : ${each}`));
   return problems;
 }
 

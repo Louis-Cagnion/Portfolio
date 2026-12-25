@@ -133,6 +133,10 @@
     "approach": "Approcher le système {name}",
     "systemOf": "Système {name}",
     "listLabel": "Liste des projets",
+    "illustrations": {
+      "title": "Illustrations", "show": "Montrer : {title}",
+      "choose": "Choisir un média", "zoom": "Agrandir : {title}"
+    },
     "systems": [
       {
         "id": "school", "name": "42", "intro": "Les projets de 42.",
