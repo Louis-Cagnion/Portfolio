@@ -328,7 +328,7 @@ async function keyboardProblems(site) {
 }
 
 /** Applique aux feuilles du site le mouvement réduit, que le banc ne règle pas. */
-function applyReducedRules(doc) {
+export function applyReducedRules(doc) {
   const walk = (rules) => {
     for (const rule of rules) {
       const query = /prefers-reduced-motion:\s*(reduce|no-preference)/
