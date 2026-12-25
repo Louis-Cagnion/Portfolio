@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Capture en terminal</title>
+    <link rel="stylesheet" href="../../../css/tokens.css">
+    <style>
+        html, body { margin: 0; height: 100%; background: #05070f; }
+        body { display: grid; place-items: center; }
+        .shot {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            width: min(100vw, 160vh);
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #101216;
+            color: #d7dae0;
+        }
+        pre {
+            flex: 1;
+            margin: 0;
+            padding: 2.2% 3%;
+            overflow: hidden;
+            font: 400 min(1.55vw, 2.48vh) / 1.32 ui-monospace, "DejaVu Sans Mono", monospace;
+        }
+        .bar { display: none; }
+        .bold { font-weight: 700; }
+        .red { color: #ff6b6b; }
+        .green { color: #7ee787; }
+        .yellow { color: #f2cc60; }
+        .magenta { color: #d2a8ff; }
+        .cyan { color: #76e3ea; }
+        .grey { color: #8b949e; }
+        .prompt { color: #7ee787; }
+
+        [data-variant="b"] { padding: 3%; }
+        [data-variant="b"] .shot {
+            width: min(94vw, 150vh);
+            border: 1px solid #3a3f4b;
+            border-radius: 12px;
+            box-shadow: 0 24px 60px rgb(0 0 0 / 0.6);
+        }
+        [data-variant="b"] .bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: #1c1f26;
+            color: #aab1bd;
+            font: 500 14px/1 var(--sans);
+        }
+        [data-variant="b"] .bar i {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: #4a505c;
+        }
+        [data-variant="b"] .bar span { margin-left: 8px; }
+
+        [data-variant="c"] .shot {
+            border: 1px solid var(--accent-edge);
+            background: var(--void);
+            color: var(--text);
+        }
+        [data-variant="c"] .prompt, [data-variant="c"] .yellow { color: var(--accent); }
+        [data-variant="c"] pre { font-family: var(--mono); }
+    </style>
+    <script>
+        const asked = new URLSearchParams(location.search).get('variant');
+        const names = {
+            a: 'A · Terminal plein cadre', b: 'B · Fenêtre titrée', c: 'C · Aux couleurs du site',
+        };
+        const variant = Object.hasOwn(names, asked) ? asked : 'a';
+        document.documentElement.dataset.variant = variant;
+        document.title = names[variant];
+    </script>
+</head>
+<body>
+    <div class="shot">
+        <div class="bar"><i></i><i></i><i></i><span>Pokémon : multiplicateurs de types</span></div>
+        <pre><span class="prompt">$</span> ./pokemon
+<span class="yellow">================</span><span class="yellow"> Résultat </span><span class="bold green">Feu/Vol</span><span class="bold yellow"> → </span><span class="bold cyan">Plante/Acier </span><span class="bold yellow">================</span>
+<span class="yellow">Type         DGT sans STAB   DGT avec STAB     description
+</span><span class="bold">Feu               x4               x6          (extension du territoire)</span>
+Vol               x1              x1.5         (neutre)
+
+<span class="yellow">===============</span><span class="bold green"> Autres types </span><span class="bold yellow"> contre </span><span class="bold cyan">Plante/Acier </span><span class="bold yellow">===============</span>
+<span class="yellow">Type         DGT sans STAB   DGT avec STAB     description
+</span><span class="bold green">Combat            x2               x3          (territoire simple)</span>
+Glace             x1              x1.5         (neutre)
+Sol               x1              x1.5         (neutre)
+Insecte           x1              x1.5         (neutre)
+Spectre           x1              x1.5         (neutre)
+Ténèbres          x1              x1.5         (neutre)
+Normal            /2              /1.3         (granite marin)
+Eau               /2              /1.3         (granite marin)
+Électrique        /2              /1.3         (granite marin)
+Psy               /2              /1.3         (granite marin)
+Roche             /2              /1.3         (granite marin)
+Dragon            /2              /1.3         (granite marin)
+<span class="bold red">Fée               /4              /2.7         (Griffith avant éclipse)</span>
+<span class="bold red">Acier             /4              /2.7         (Griffith avant éclipse)</span>
+<span class="bold red">Plante            /4              /2.7         (Griffith avant éclipse)</span>
+<span class="bold grey">Poison         nullifié            0           (tombé dans l&#x27;oubli)</span>
+</pre>
+    </div>
+</body>
+</html>
