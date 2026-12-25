@@ -4,7 +4,7 @@ Section « Illustrations » des maquettes (gallery.js) et vidéo de l'agrandisse
 */
 
 .illus {
-  margin-top: 32px;
+  margin: 20px 0 28px;
   font-family: var(--sans);
 }
 

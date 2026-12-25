@@ -1,7 +1,7 @@
 # Arbre : Attractivité (feuilles validées 0/17, faites 6/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : P2 ; forme de la section à choisir par Louis ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : P2 (relance sur accord de Louis) ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -19,7 +19,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - Illustrations des fiches projet (critères A3 et A4)
   - [x] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
   - [x] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium ; fait par : sonnet/medium
-  - Choix de Louis sur la forme de la section
+  - Choix de Louis (25/12/2026) : forme B, placée entre les étiquettes et la description
   - [~] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
   - [ ] M4 captures des projets en terminal ; dépend de M1
   - [ ] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1

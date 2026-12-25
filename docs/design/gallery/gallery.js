@@ -1,6 +1,6 @@
 /*
 Maquettes de la section « Illustrations » d'une fiche : trois formes (grille, grand hublot et
-vignettes, pile) posées après #sBody dans la fiche du vrai site (chargé par index.html).
+vignettes, pile) posées avant #sBody dans la fiche du vrai site (chargé par index.html).
 */
 import { el, svg } from '../../../js/core/dom.js';
 import { addSheet, openLightbox } from './lightbox.js';
@@ -274,7 +274,7 @@ export function install(site, variant, count) {
     el('h4', { id: 'illusTitle' }, TITLE),
     FORMS[variant](site, MEDIA[count]),
   );
-  doc.getElementById('sheet').append(section);
+  doc.getElementById('sBody').before(section); // entre les étiquettes et la description
   const title = doc.getElementById('sTitle');
   new site.MutationObserver(() => {
     section.hidden = title.textContent !== PROJECT;

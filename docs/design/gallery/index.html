@@ -92,10 +92,6 @@
             await site.document.fonts.ready;
             const sheet = find('#sheet');
             await Promise.all(sheet.getAnimations().map((animation) => animation.finished));
-            /* La fiche se pose sur la section à juger, la fin du texte au-dessus. */
-            const gap = find('#sheet .illus').getBoundingClientRect().top
-                - sheet.getBoundingClientRect().top;
-            sheet.scrollTop += gap - 120;
             document.documentElement.dataset.mounted = '';
             setTimeout(() => tag.classList.add('gone'), 4000);
         };

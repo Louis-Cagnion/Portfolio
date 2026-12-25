@@ -1,4 +1,4 @@
-> Prochaine tâche : suite de `arbre-attractivite.md` (inventaire M1, maquettes M2 de la section « Illustrations » à montrer à Louis dans Chrome, puis tests P2 du bloc « Projets phares »). Critères et décisions : « Projets phares et illustrations » de `docs/design/plan.md`. Vidéos de Louis attendues dans `~/Bureau/code/Web/portfolio-medias/` (le nom du fichier commence par celui du projet). Ensuite : accès rapide, partage, panneau abaissé pendant un saut d'étoile, pré-mortem. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
+> Prochaine tâche : suite de `arbre-attractivite.md` (inventaire M1, section « Illustrations » choisie en forme B, puis tests P2 du bloc « Projets phares »). Critères et décisions : « Projets phares et illustrations » de `docs/design/plan.md`. Vidéos de Louis attendues dans `~/Bureau/code/Web/portfolio-medias/` (le nom du fichier commence par celui du projet). Ensuite : accès rapide, partage, panneau abaissé pendant un saut d'étoile, pré-mortem. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
 
 ## Attractivité
 

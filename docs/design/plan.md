@@ -34,7 +34,7 @@ S1 à S4 et S10 n'ont plus de critère propre : `docs/design-checklist.md` (§1 
 
 - A1, bloc « Projets phares » : sous le premier écran, avant « Dossier du pilote » ; trois projets (Devpedia, Wiki Heartopia, Transcendence), avec leur résumé, leurs technologies et l'accès à leur fiche ; au-dessus de 55em un projet vedette à gauche (Devpedia) et deux petits panneaux empilés à droite ; à 55em et moins trois panneaux empilés ; un projet sans média montre « Capture à venir ».
 - A2, agrandissement : un clic sur un média l'ouvre dans une télé au cadre du hublot, page assombrie visible derrière (jamais un plein écran opaque) ; les médias d'un projet se font défiler (boutons, flèches du clavier, balayage) ; sur une image, la molette zoome vers le pointeur et le glissement déplace l'image zoomée ; Échap, « Fermer » ou un clic hors du cadre ferment et rendent le focus.
-- A3, fiches : un projet qui a des médias montre une section « Illustrations » après sa partie explicative, et chacun s'agrandit comme en A2 ; images et vidéos se mélangent dans la même suite ; sans média, aucune section. La forme de la section se choisit sur maquettes.
+- A3, fiches : un projet qui a des médias montre une section « Illustrations » entre ses étiquettes et le début de sa description, en forme B (un grand hublot avec sa légende, des vignettes qui choisissent son média), et chacun s'agrandit comme en A2 ; images et vidéos se mélangent dans la même suite ; sans média, aucune section.
 - A4, vidéos : jamais de lecture ni de son sans action du visiteur ; commandes natives du navigateur ; la lecture s'arrête au changement de média et à la fermeture ; pas de zoom sur une vidéo.
 
 Restrictions et secours (interface web) :
