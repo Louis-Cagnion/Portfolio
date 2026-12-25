@@ -21,6 +21,7 @@ l'accueil (featured.css), aux fiches (illustrations.css) et à la télé de l'ag
 .porthole .glass {
   position: relative;
   overflow: hidden;
+  border: 1px solid var(--accent-edge);
   border-radius: 19px;
   background: var(--void);
 }

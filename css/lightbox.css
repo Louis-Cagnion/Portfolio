@@ -42,6 +42,8 @@ posée sur la page assombrie ; l'écran en haut, la légende et les commandes de
   overflow: hidden;
   margin-inline: auto;
   border-radius: inherit;
+  /* Filet de l'image quand l'écran est plus étroit que la vitre ; sinon la vitre le rogne. */
+  box-shadow: 0 0 0 1px var(--accent-edge);
   touch-action: none;
   user-select: none;
 }
