@@ -602,6 +602,12 @@
     "approach": "Approcher le système {name}",
     "systemOf": "Système {name}",
     "listLabel": "Liste des projets",
+    "illustrations": {
+      "title": "Illustrations",
+      "show": "Montrer : {title}",
+      "choose": "Choisir un média",
+      "zoom": "Agrandir : {title}"
+    },
     "systems": [
       {
         "id": "pro",
@@ -787,7 +793,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/portfolio/home.webp",
+                "alt": "Accueil du portfolio : la mission, le nom, la présentation, deux boutons et un panneau « Télémétrie »",
+                "label": "L'accueil et sa télémétrie"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/portfolio/projects.webp",
+                "alt": "Rubrique « Mes projets » : des systèmes stellaires dont chaque planète est un projet",
+                "label": "Les projets en systèmes stellaires"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/portfolio/skills.webp",
+                "alt": "Rubrique « Mes compétences » : huit constellations, une par domaine, de « Langages » à « Outils »",
+                "label": "Les compétences en constellations"
+              }
+            ]
           },
           {
             "id": "chatbot",
@@ -843,17 +868,20 @@
               {
                 "type": "image",
                 "src": "assets/projects/wiki/wiki.webp",
-                "alt": "Carte interactive du Wiki Heartopia : filtres de météo et d'horaires à gauche, île avec ses lieux et les points de la faune"
+                "alt": "Carte interactive du Wiki Heartopia : filtres de météo et d'horaires à gauche, île avec ses lieux et les points de la faune",
+                "label": "La carte interactive"
               },
               {
                 "type": "image",
                 "src": "assets/projects/wiki/wiki-fauna.webp",
-                "alt": "Onglet « Faune obtenue » : les poissons rangés par niveau, chacun avec une case à cocher"
+                "alt": "Onglet « Faune obtenue » : les poissons rangés par niveau, chacun avec une case à cocher",
+                "label": "La faune obtenue"
               },
               {
                 "type": "image",
                 "src": "assets/projects/wiki/wiki-recipes.webp",
-                "alt": "Onglet « Recettes » : champ de recherche, liste des recettes et onglets de classement par profit et par énergie"
+                "alt": "Onglet « Recettes » : champ de recherche, liste des recettes et onglets de classement par profit et par énergie",
+                "label": "Les recettes"
               }
             ]
           },
@@ -887,17 +915,20 @@
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia.webp",
-                "alt": "Accueil de Devpédia : les douze catégories à gauche, la présentation du site et un tableau « Par où commencer ? »"
+                "alt": "Accueil de Devpédia : les douze catégories à gauche, la présentation du site et un tableau « Par où commencer ? »",
+                "label": "L'accueil du site"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-chapter.webp",
-                "alt": "Chapitre « Qu'est-ce qu'un ordinateur exécute ? » : arborescence des chapitres à gauche, texte et exemple au centre, sommaire de la page à droite"
+                "alt": "Chapitre « Qu'est-ce qu'un ordinateur exécute ? » : arborescence des chapitres à gauche, texte et exemple au centre, sommaire de la page à droite",
+                "label": "Un chapitre et son sommaire"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-graph.webp",
-                "alt": "Graphe des connaissances : la liste des 490 chapitres par catégorie et leurs points reliés, regroupés par couleur"
+                "alt": "Graphe des connaissances : la liste des 490 chapitres par catégorie et leurs points reliés, regroupés par couleur",
+                "label": "Le graphe des connaissances"
               }
             ]
           },
@@ -957,7 +988,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/supermarket_compare/prices.webp",
+                "alt": "Comparateur de prix : un champ pour importer une liste, puis un tableau des prix par magasin avec le temps de trajet",
+                "label": "Les prix comparés magasin par magasin"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/supermarket_compare/list.webp",
+                "alt": "Bas du tableau comparatif : le meilleur prix surligné en vert, le total du panier par magasin et le bouton qui génère la liste de courses",
+                "label": "Le total du panier par magasin"
+              }
+            ]
           },
           {
             "id": "creativity_box",
@@ -971,7 +1015,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/creativity_box/planets.webp",
+                "alt": "Sortie de terminal : le Soleil, Mercure et Vénus avec leur diamètre, leur masse, leur gravité, leurs lunes et leur température",
+                "label": "Le système solaire dans le terminal"
+              }
+            ]
           },
           {
             "id": "games",
@@ -996,7 +1047,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/games/pokemon.webp",
+                "alt": "Terminal du programme pokemon : les dégâts de chaque type d'attaque contre un Pokémon Plante/Acier, sans puis avec STAB, et un commentaire par résultat",
+                "label": "Les dégâts de chaque type calculés"
+              }
+            ]
           }
         ]
       },
@@ -1034,7 +1092,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/scop/teapot.webp",
+                "alt": "Théière en 3D grise, aux facettes ombrées, sur fond bleu nuit",
+                "label": "Une théière rendue en OpenGL"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/scop/42.webp",
+                "alt": "Les chiffres 4 et 2 en 3D, gris, vus de biais sur fond bleu nuit",
+                "label": "Le nombre 42 en volume"
+              }
+            ]
           },
           {
             "id": "ft_linux",
@@ -1195,7 +1266,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/push_swap/run.webp",
+                "alt": "Terminal : push_swap trie sept nombres, ses premières instructions (pb, rb, rra, pa) puis le checker qui répond « OK »",
+                "label": "Un tri vérifié par le checker"
+              }
+            ]
           },
           {
             "id": "pipex",
@@ -1251,7 +1329,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/fract-ol/mandelbrot.webp",
+                "alt": "L'ensemble de Mandelbrot en noir, bordé de ramifications bleues",
+                "label": "L'ensemble de Mandelbrot"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/fract-ol/julia-dendrite.webp",
+                "alt": "Ensemble de Julia : des amas bleus et blancs en rosaces, au cœur jaune, répétés en diagonale sur fond noir",
+                "label": "Un ensemble de Julia en rosaces"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/fract-ol/julia.webp",
+                "alt": "Ensemble de Julia : de fines branches bleues en spirale, semblables à des flocons, sur fond noir",
+                "label": "Un ensemble de Julia en flocons"
+              }
+            ]
           },
           {
             "id": "minishell",
@@ -1285,7 +1382,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/minishell/commands.webp",
+                "alt": "Session dans minishell : echo, export, un heredoc, cd, un pipe vers grep, un message d'erreur puis le code de retour",
+                "label": "Variables, heredoc, pipes et erreurs"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/minishell/banner.webp",
+                "alt": "Grande bannière rouge « Welcome to Minishell » en caractères de terminal, puis l'invite et une première commande",
+                "label": "L'écran d'accueil au lancement"
+              }
+            ]
           },
           {
             "id": "philosophers",
@@ -1329,7 +1439,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/philosophers/run.webp",
+                "alt": "Terminal : journal horodaté de quatre philosophes qui pensent, prennent des fourchettes, mangent et dorment, une couleur par action",
+                "label": "Le journal de quatre philosophes"
+              }
+            ]
           },
           {
             "id": "netpractice",
@@ -1380,7 +1497,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/cub3d/view-1.webp",
+                "alt": "Vue à la première personne dans un labyrinthe : plafond de pierre rouge, pans de mur jaunes, sol à motif et mini-carte en haut à droite",
+                "label": "Murs, sol et plafond texturés"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cub3d/view-2.webp",
+                "alt": "Couloir du labyrinthe avec un personnage de Mario au centre et des personnages en pixel art, mini-carte en haut à droite",
+                "label": "Des sprites dans le labyrinthe"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cub3d/view-3.webp",
+                "alt": "Grande salle du labyrinthe : une rangée de petits personnages identiques au fond, sol à motif répété et mini-carte",
+                "label": "Une rangée de sprites en perspective"
+              }
+            ]
           },
           {
             "id": "cpp_modules",
@@ -1552,7 +1688,14 @@
                 "href": "https://github.com/Louis-Cagnion/Transcendence125/blob/main/README.MD"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/transcendence/database-schema.webp",
+                "alt": "Schéma de base de données : la table User reliée aux tables GameMatch, UserStats et UserAdd, avec leurs colonnes et leurs types",
+                "label": "Le schéma de la base de données"
+              }
+            ]
           }
         ]
       },

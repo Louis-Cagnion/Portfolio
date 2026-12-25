@@ -107,7 +107,7 @@ const html = text();
 const label = text();
 const id = text();
 const link = record({ intro: label, label, href: text(HREF) });
-const image = { type: id, src: id, alt: label, poster: optional(id) };
+const image = { type: id, src: id, alt: label, label: optional(label), poster: optional(id) };
 const media = tagged({ image, video: image });
 const byLevel = record(Object.fromEntries(LEVELS.map((name) => [name, label])));
 
@@ -251,6 +251,7 @@ const LOCALE = record({
     systemOf: label,
     listLabel: label,
     featured: optional(list(id, { empty: true })),
+    illustrations: record({ title: label, show: label, choose: label, zoom: label }),
     systems: list(record({
       id,
       name: label,

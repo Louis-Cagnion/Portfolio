@@ -118,20 +118,26 @@ function findProject(projects, id) {
 }
 
 /**
- * @brief Fiche (contrat de ui/sheet.js) d'un projet : titre, étiquettes et blocs, sans résumé.
+ * @brief Fiche (contrat de ui/sheet.js) d'un projet : sans résumé, médias compris.
  *
  * @param {object} projects données `projects` de la langue
+ * @param {object} viewer textes `ui.viewer` de la langue
  * @param {{ system: object, project: object }} found projet et son système
  *
- * @returns {object} view { category, title, tags, blocks, links }
+ * @returns {object} view { id, category, title, tags, blocks, links, media, illustrations,
+ *   viewer }
  */
-function sheetView(projects, { system, project }) {
+function sheetView(projects, viewer, { system, project }) {
   return {
+    id: project.id,
     category: format(projects.systemOf, { name: system.name }),
     title: plainTitle(project.title),
     tags: project.tags ?? [],
     blocks: project.blocks,
     links: project.links ?? [],
+    media: project.media ?? [],
+    illustrations: projects.illustrations,
+    viewer,
   };
 }
 
@@ -218,6 +224,7 @@ export function mount(root) {
   const parts = buildParts();
   const state = {
     projects: null, // données `projects` de la langue affichée
+    viewer: null, // textes `ui.viewer` de la même langue
     signature: '', // idsOf des données affichées
     built: null, // résultat de buildSystems
     entries: [], // buildEntries : texte de chaque entrée de la liste
@@ -235,7 +242,8 @@ export function mount(root) {
     const found = findProject(state.projects, id);
     if (!found) throw new Error(`projects : projet « ${id} » absent des données`);
     state.openId = id;
-    initSheet(document).open(sheetView(state.projects, found), origin, options);
+    const view = sheetView(state.projects, state.viewer, found);
+    initSheet(document).open(view, origin, options);
   };
 
   /** Replace chaque planète selon l'angle et la vue courants, puis écarte les étiquettes. */
@@ -357,7 +365,7 @@ export function mount(root) {
     const sheet = initSheet(document);
     if (!sheet.isOpen()) return;
     const found = findProject(state.projects, state.openId);
-    if (found) sheet.update(sheetView(state.projects, found));
+    if (found) sheet.update(sheetView(state.projects, state.viewer, found));
     else sheet.close();
   };
 
@@ -390,7 +398,8 @@ export function mount(root) {
   revealById = reveal;
   loop.sync();
 
-  return ({ projects }) => {
+  return ({ projects, ui }) => {
+    state.viewer = ui.viewer;
     const same = state.built && idsOf(projects.systems) === state.signature;
     state.projects = projects;
     parts.heading.textContent = projects.title;

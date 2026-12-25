@@ -41,6 +41,7 @@ posée sur la page assombrie ; l'écran en haut, la légende et les commandes de
   position: relative;
   overflow: hidden;
   margin-inline: auto;
+  border-radius: inherit;
   touch-action: none;
   user-select: none;
 }

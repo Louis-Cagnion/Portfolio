@@ -101,62 +101,6 @@ Hublot : porthole.css ; .hud et .btn : layout.css.
   outline-offset: -5px;
 }
 
-.featured .zoom img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.featured .zoom-mark {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-  min-width: 28px;
-  height: 28px;
-  padding-inline: 6px;
-  font: 500 0.8rem var(--mono);
-  border: 1px solid var(--accent-edge);
-  border-radius: var(--radius-pill);
-  background: var(--label-bg);
-  color: var(--text);
-  pointer-events: none;
-}
-
-.featured .zoom-mark path {
-  fill: none;
-  stroke: currentcolor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@media (hover: hover) {
-  .featured .zoom:hover .zoom-mark {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-}
-
-/* Sans média, ou capture introuvable : le texte au centre de la vitre. */
-.featured .soon,
-.featured .missing {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  margin: 0;
-  padding: 8px;
-  color: var(--dim);
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
 /* ───── Au-dessus de 55em : vedette à gauche, deux petits panneaux empilés à droite ───── */
 @media (min-width: 55.0625em) {
   .featured-list {

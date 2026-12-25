@@ -231,7 +231,7 @@ mouvement réduit est déjà coupé pour toutes les animations par css/layout.cs
 }
 
 /* Légende : une phrase, puis un astre par niveau. */
-.legend {
+#skills .legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -241,7 +241,7 @@ mouvement réduit est déjà coupé pour toutes les animations par css/layout.cs
   margin-top: 18px;
 }
 
-.legend > span:first-child {
+#skills .legend > span:first-child {
   flex-basis: 100%;
   color: var(--dim);
 }

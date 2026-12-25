@@ -6,9 +6,11 @@ focus déjà rendu ; un `open` sans `onClose` l'efface. `options.quiet` de close
 par Échap) rend le focus sans anneau de focus clavier.
 view = { category, title, tags, blocks: [{ type: 'text', html } | { type: 'list', items }],
 links: [{ intro, label, href }] }. Les `html` ne passent que par setRich. Balisage et
-styles : index.html, css/projects.css.
+styles : index.html, css/projects.css. Avec des `media`, la section « Illustrations »
+(ui/illustrations.js) précède le corps ; elle lit aussi `id`, `illustrations` et `viewer`.
 */
 import { setRich } from '../core/dom.js';
+import { createIllustrations } from './illustrations.js';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const REDUCED = '(prefers-reduced-motion: reduce)';
@@ -93,6 +95,7 @@ export function initSheet(doc) {
     tags: doc.getElementById('sTags'),
     body: doc.getElementById('sBody'),
   };
+  const illustrations = createIllustrations(parts.body);
   const state = {
     open: false,
     origin: null,
@@ -175,6 +178,7 @@ export function initSheet(doc) {
     state.onClose = options?.onClose ?? null;
     if (!wasOpen || shapeOf(view) !== state.shape) build(view);
     writeTexts(view);
+    illustrations[wasOpen ? 'update' : 'show'](view);
     if (wasOpen) return;
     state.open = true;
     clearTimeout(state.timer);
@@ -232,6 +236,7 @@ export function initSheet(doc) {
       if (!state.open) return;
       if (shapeOf(view) !== state.shape) build(view);
       writeTexts(view);
+      illustrations.update(view);
     },
     close,
     isOpen: () => state.open,
