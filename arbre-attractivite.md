@@ -1,4 +1,4 @@
-# Arbre : Attractivité (feuilles validées 0/15, faites 4/15)
+# Arbre : Attractivité (feuilles validées 0/17, faites 5/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Prochaine feuille prête : M1 et M2, puis P2
