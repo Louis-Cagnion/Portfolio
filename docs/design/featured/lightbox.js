@@ -1,8 +1,20 @@
 /*
-Agrandissement d'une image dans un <dialog> modal en forme de télé : ajustée à la fenêtre,
-ou à sa taille réelle en la faisant défiler. Feuilles porthole.css et lightbox.css.
+Agrandissement d'images dans un <dialog> modal en forme de télé : suite d'images, zoom et
+déplacement (lightbox-zoom.js). Feuilles porthole.css et lightbox.css.
 */
-import { el } from '../../../js/core/dom.js';
+import { el, svg } from '../../../js/core/dom.js';
+import { bindZoom } from './lightbox-zoom.js';
+
+const DEFAULT_SIZE = { width: 1920, height: 1200 }; // tant qu'aucune image n'est chargée
+const MIN_STAGE_HEIGHT = 96; // en dessous, le dialogue défile au lieu d'écraser l'image
+const ZOOM_STEP = 1.4;
+const PAN_STEP = 60;
+const ICONS = {
+  previous: 'M10 3 5 8l5 5',
+  next: 'M6 3l5 5-5 5',
+  out: 'M3 8h10',
+  in: 'M3 8h10M8 3v10',
+};
 
 /**
  * @brief Feuille voisine de ce module dans le document, ajoutée au premier appel.
@@ -27,129 +39,53 @@ export function addSheet(doc, name) {
 }
 
 /**
- * @brief Dimensionne l'écran et le cadre pour que la télé tienne dans la fenêtre.
+ * @brief Bouton carré à icône.
  *
- * Ajustée, l'image entière ; à taille réelle, l'écran grandit jusqu'à la marge. Le bouton de
- * bascule disparaît quand l'image est déjà entière à sa taille réelle.
+ * @param {keyof typeof ICONS} icon tracé
+ * @param {string} label nom accessible
  *
- * @param {Window} win fenêtre qui porte le dialogue
- * @param {Record<'dialog' | 'tv' | 'stage' | 'bar' | 'img' | 'toggle', HTMLElement>} parts
+ * @returns {HTMLButtonElement} button.btn.icon
  */
-function fit(win, { dialog, tv, stage, bar, img, toggle }) {
-  const { naturalWidth, naturalHeight } = img;
-  if (!dialog.open || !naturalWidth) return;
-  const gap = parseFloat(win.getComputedStyle(dialog).getPropertyValue('--tv-gap'));
-  const { clientWidth, clientHeight } = win.document.documentElement;
-  const real = stage.classList.contains('real');
-  const frameX = tv.offsetWidth - bar.offsetWidth;
-  const room = clientWidth - 2 * gap - frameX;
-  // Largeur minimale : légende et boutons sur une rangée, sinon l'écran couché s'écrase
-  const floor = Math.min(room, 28 * parseFloat(win.getComputedStyle(tv).fontSize));
-  let width = room;
-  // La barre se replie selon la largeur : sa hauteur se remesure après chaque essai
-  for (let pass = 0; pass < 3; pass++) {
-    tv.style.width = `${Math.max(width, floor) + frameX}px`;
-    const height = clientHeight - 2 * gap - (tv.offsetHeight - stage.offsetHeight);
-    const scale = Math.min(1, room / naturalWidth, height / naturalHeight);
-    width = real ? Math.min(room, naturalWidth) : naturalWidth * scale;
-    stage.style.width = `${width}px`;
-    stage.style.height = `${real ? Math.min(height, naturalHeight) : naturalHeight * scale}px`;
-    toggle.hidden = !real && scale === 1;
-  }
-  tv.style.width = `${Math.max(width, floor) + frameX}px`;
-}
-
-/**
- * @brief Branche la bascule « ajustée / taille réelle » sur le bouton et sur l'image.
- *
- * Le point touché reste au centre de l'écran.
- *
- * @param {Window} win fenêtre qui porte le dialogue
- * @param {Record<string, HTMLElement>} parts éléments attendus par `fit`
- *
- * @returns {() => void} débranche l'écoute de la fenêtre
- */
-function bindZoom(win, parts) {
-  const { stage, img, toggle } = parts;
-  const isReal = () => stage.classList.contains('real');
-  const refit = () => fit(win, parts);
-  const setReal = (real, x = 0.5, y = 0.5) => {
-    stage.classList.toggle('real', real);
-    toggle.setAttribute('aria-pressed', String(real));
-    // Défilable au clavier seulement à taille réelle
-    if (real) stage.setAttribute('tabindex', '0');
-    else {
-      // Retirer tabindex de l'élément focalisé sortirait le focus du dialogue
-      if (stage.ownerDocument.activeElement === stage) stage.closest('dialog').focus();
-      stage.removeAttribute('tabindex');
-    }
-    refit();
-    if (!real) return;
-    stage.scrollLeft = x * img.offsetWidth - stage.clientWidth / 2;
-    stage.scrollTop = y * img.offsetHeight - stage.clientHeight / 2;
-  };
-  toggle.addEventListener('click', () => setReal(!isReal()));
-  img.addEventListener('click', (event) => {
-    if (toggle.hidden) return;
-    const box = img.getBoundingClientRect();
-    setReal(
-      !isReal(),
-      (event.clientX - box.left) / box.width,
-      (event.clientY - box.top) / box.height,
-    );
-  });
-  img.addEventListener('load', refit);
-  win.addEventListener('resize', refit);
-  return () => win.removeEventListener('resize', refit);
-}
-
-/**
- * @brief Garde Tab dans le dialogue : du dernier élément au premier, et l'inverse.
- *
- * @param {HTMLDialogElement} dialog dialogue ouvert
- * @param {KeyboardEvent} event appui sur Tab, avec ou sans Maj
- */
-function cycleFocus(dialog, event) {
-  const items = [...dialog.querySelectorAll('button:not([hidden]), [tabindex="0"]')];
-  const at = items.indexOf(dialog.ownerDocument.activeElement);
-  let next = at + (event.shiftKey ? -1 : 1);
-  if (at === -1) next = event.shiftKey ? -1 : 0;
-  event.preventDefault();
-  event.stopPropagation();
-  items.at(next % items.length).focus();
-}
-
-/**
- * @brief Ouvre une image en grand par-dessus la page ; à la fermeture, le focus revient à
- * l'élément qui l'avait.
- *
- * openLightbox(window, 'shot.webp', 'Capture d'écran : Wiki', 'Wiki') -> <dialog>
- *
- * @param {Window} win fenêtre qui affiche le dialogue
- * @param {string} src adresse de l'image
- * @param {string} alt texte alternatif de l'image
- * @param {string} caption légende, qui nomme aussi le dialogue
- *
- * @returns {HTMLDialogElement} dialogue ouvert (ou celui qui l'était déjà)
- */
-export function openLightbox(win, src, alt, caption) {
-  const doc = win.document;
-  const current = doc.querySelector('dialog.lightbox');
-  if (current) return current;
-  const opener = doc.activeElement;
-  const img = el('img', { src, alt });
-  const stage = el('div', { class: 'lightbox-stage', role: 'group', 'aria-label': alt }, img);
-  const toggle = el(
-    'button',
-    { type: 'button', class: 'btn', 'aria-pressed': 'false', hidden: true },
-    'Taille réelle',
+function iconButton(icon, label) {
+  const mark = svg(
+    'svg',
+    { viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true' },
+    svg('path', { d: ICONS[icon] }),
   );
+  return el('button', { type: 'button', class: 'btn icon', 'aria-label': label }, mark);
+}
+
+/**
+ * @brief Construit le dialogue : écran, légende, commandes.
+ *
+ * @param {string} caption légende, qui nomme aussi le dialogue
+ * @param {boolean} several vrai pour ajouter les flèches et le compteur
+ *
+ * @returns {Record<string, HTMLElement>} éléments du dialogue
+ */
+function build(caption, several) {
+  const img = el('img', { draggable: 'false' });
+  const missing = el('p', { role: 'alert', hidden: true }, 'Image indisponible');
+  const stage = el('div', { class: 'lightbox-stage' }, img, missing);
+  const zoomOut = iconButton('out', 'Dézoomer');
+  const zoomIn = iconButton('in', 'Zoomer');
   const close = el('button', { type: 'button', class: 'btn' }, 'Fermer');
+  const nav = several ? {
+    previous: iconButton('previous', 'Image précédente'),
+    count: el('p', { class: 'lightbox-count', 'aria-live': 'polite' }),
+    next: iconButton('next', 'Image suivante'),
+  } : null;
   const bar = el(
     'div',
     { class: 'lightbox-bar' },
-    el('p', { id: 'lightbox-caption' }, caption),
-    el('div', { class: 'lightbox-actions' }, toggle, close),
+    el('p', { class: 'lightbox-caption', id: 'lightbox-caption' }, caption),
+    el(
+      'div',
+      { class: 'lightbox-actions' },
+      nav && el('div', { class: 'lightbox-group' }, nav.previous, nav.count, nav.next),
+      el('div', { class: 'lightbox-group' }, zoomOut, zoomIn),
+      close,
+    ),
   );
   const tv = el(
     'div',
@@ -163,15 +99,160 @@ export function openLightbox(win, src, alt, caption) {
     { class: 'lightbox', 'aria-labelledby': 'lightbox-caption', tabindex: '-1' },
     tv,
   );
-  const parts = { dialog, tv, stage, bar, img, toggle };
-  const release = bindZoom(win, parts);
-  const dismiss = () => dialog.close();
-  img.addEventListener('error', () => {
-    toggle.remove();
-    stage.removeAttribute('style');
-    tv.removeAttribute('style');
-    stage.replaceChildren(el('p', { role: 'alert' }, 'Image indisponible'));
+  return { dialog, tv, stage, bar, img, missing, zoomOut, zoomIn, close, ...nav };
+}
+
+/**
+ * @brief Dimensionne l'écran et le cadre pour que la télé tienne dans la fenêtre.
+ *
+ * L'écran prend les proportions de `size`, sans dépasser sa taille en pixels : il ne change
+ * ni au zoom ni d'une image à l'autre.
+ *
+ * @param {Window} win fenêtre qui porte le dialogue
+ * @param {Record<string, HTMLElement>} parts éléments rendus par `build`
+ * @param {{ width: number, height: number }} size taille de l'image de référence
+ */
+function fit(win, { dialog, tv, stage, bar }, size) {
+  const gap = parseFloat(win.getComputedStyle(dialog).getPropertyValue('--tv-gap'));
+  const { clientWidth, clientHeight } = win.document.documentElement;
+  const frameX = tv.offsetWidth - bar.offsetWidth;
+  const room = clientWidth - 2 * gap - frameX;
+  // Largeur minimale : légende et commandes lisibles, sinon l'écran couché s'écrase
+  const floor = Math.min(room, 28 * parseFloat(win.getComputedStyle(tv).fontSize));
+  let width = room;
+  // La barre se replie selon la largeur : sa hauteur se remesure après chaque essai
+  for (let pass = 0; pass < 3; pass++) {
+    tv.style.width = `${Math.max(width, floor) + frameX}px`;
+    const free = clientHeight - 2 * gap - (tv.offsetHeight - stage.offsetHeight);
+    const height = Math.max(free, MIN_STAGE_HEIGHT);
+    const scale = Math.min(1, room / size.width, height / size.height);
+    width = size.width * scale;
+    stage.style.width = `${width}px`;
+    stage.style.height = `${size.height * scale}px`;
+  }
+  tv.style.width = `${Math.max(width, floor) + frameX}px`;
+  // Dialogue qui déborde : un doigt sur l'image doit encore le faire défiler
+  stage.classList.toggle('scrolls', dialog.scrollHeight > dialog.clientHeight);
+}
+
+/**
+ * @brief Branche la suite d'images, le zoom et le redimensionnement sur le dialogue.
+ *
+ * @param {Window} win fenêtre qui porte le dialogue
+ * @param {Record<string, HTMLElement>} parts éléments rendus par `build`
+ * @param {{ src: string, alt: string }[]} images suite à montrer, en boucle
+ *
+ * @returns {{ view: object, show: Function, step: Function, relayout: Function }} commandes
+ */
+function bindImages(win, parts, images) {
+  const { dialog, stage, img, missing, zoomOut, zoomIn, count } = parts;
+  let index = 0;
+  let size = null; // taille de la première image chargée, gardée pour toute la suite
+
+  const update = ({ atMin, atMax }) => {
+    zoomOut.setAttribute('aria-disabled', String(atMin));
+    zoomIn.setAttribute('aria-disabled', String(atMax));
+  };
+  const show = (to) => {
+    index = (to + images.length) % images.length;
+    const { src, alt } = images[index];
+    img.hidden = false;
+    missing.hidden = true;
+    img.alt = alt;
+    img.src = src;
+    view.reset();
+    if (count) count.textContent = `${index + 1} sur ${images.length}`;
+  };
+  const view = bindZoom({ stage, img, update, swipe: (step) => count && show(index + step) });
+  const relayout = () => {
+    if (!dialog.open) return;
+    if (!size && img.naturalWidth)
+      size = { width: img.naturalWidth, height: img.naturalHeight };
+    fit(win, parts, size ?? DEFAULT_SIZE);
+    view.layout();
+  };
+
+  img.addEventListener('load', () => {
+    relayout();
+    if (!count) return;
+    // Seules les deux voisines sont chargées d'avance
+    for (const step of [1, -1])
+      new win.Image().src = images[(index + step + images.length) % images.length].src;
   });
+  img.addEventListener('error', () => {
+    img.hidden = true;
+    missing.hidden = false;
+    stage.classList.remove('zoomed');
+    update({ atMin: true, atMax: true });
+    relayout();
+  });
+  zoomOut.addEventListener('click', () => view.zoomAt(1 / ZOOM_STEP));
+  zoomIn.addEventListener('click', () => view.zoomAt(ZOOM_STEP));
+  parts.previous?.addEventListener('click', () => show(index - 1));
+  parts.next?.addEventListener('click', () => show(index + 1));
+  return { view, show, relayout, step: (by) => count && show(index + by) };
+}
+
+/**
+ * @brief Clavier : + et - zooment, 0 ajuste, les flèches déplacent l'image zoomée, sinon
+ * gauche et droite changent d'image.
+ *
+ * @param {KeyboardEvent} event appui dans le dialogue
+ * @param {ReturnType<typeof bindImages>} controls commandes de la suite
+ */
+function onKey(event, { view, step }) {
+  // Ctrl et + : zoom de page du navigateur, à lui laisser
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const arrows = {
+    ArrowLeft: [PAN_STEP, 0],
+    ArrowRight: [-PAN_STEP, 0],
+    ArrowUp: [0, PAN_STEP],
+    ArrowDown: [0, -PAN_STEP],
+  };
+  const actions = {
+    '+': () => view.zoomAt(ZOOM_STEP),
+    '=': () => view.zoomAt(ZOOM_STEP),
+    '-': () => view.zoomAt(1 / ZOOM_STEP),
+    0: () => view.reset(),
+  };
+  if (Object.hasOwn(arrows, event.key)) {
+    if (view.isZoomed()) view.pan(...arrows[event.key]);
+    else if (event.key === 'ArrowLeft') step(-1);
+    else if (event.key === 'ArrowRight') step(1);
+    // Haut et bas sur image ajustée : le défilement du dialogue, s'il déborde
+    else if (event.currentTarget.scrollHeight > event.currentTarget.clientHeight) return;
+  } else if (Object.hasOwn(actions, event.key)) actions[event.key]();
+  else return;
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+/**
+ * @brief Garde Tab dans le dialogue : du dernier élément au premier, et l'inverse.
+ *
+ * @param {HTMLDialogElement} dialog dialogue ouvert
+ * @param {KeyboardEvent} event appui sur Tab, avec ou sans Maj
+ */
+function cycleFocus(dialog, event) {
+  const items = [...dialog.querySelectorAll('button')];
+  const at = items.indexOf(dialog.ownerDocument.activeElement);
+  let next = at + (event.shiftKey ? -1 : 1);
+  if (at === -1) next = event.shiftKey ? -1 : 0;
+  event.preventDefault();
+  event.stopPropagation();
+  items.at(next % items.length).focus();
+}
+
+/**
+ * @brief Branche les fermetures : bouton, Échap, clic hors du cadre, changement d'ancre.
+ *
+ * @param {Window} win fenêtre qui porte le dialogue
+ * @param {Record<string, HTMLElement>} parts éléments rendus par `build`
+ * @param {ReturnType<typeof bindImages>} controls commandes de la suite
+ */
+function bindDialog(win, { dialog, close }, controls) {
+  const opener = win.document.activeElement;
+  const dismiss = () => dialog.close();
   close.addEventListener('click', dismiss);
   /* Fond = le dialogue lui-même, hors du cadre ; pressé et relâché dessus, pour qu'un
      glisser parti de la télé ne ferme rien. */
@@ -186,20 +267,49 @@ export function openLightbox(win, src, alt, caption) {
     // Échap reste au dialogue : le panneau de fiche du site l'annulerait (js/ui/sheet.js).
     if (event.key === 'Escape') event.stopPropagation();
     else if (event.key === 'Tab') cycleFocus(dialog, event);
+    else onKey(event, controls);
   });
+  win.addEventListener('resize', controls.relayout);
   win.addEventListener('hashchange', dismiss);
   dialog.addEventListener('close', () => {
     win.removeEventListener('hashchange', dismiss);
-    release();
+    win.removeEventListener('resize', controls.relayout);
     dialog.remove();
     opener?.focus({ preventScroll: true });
   });
-  doc.body.append(dialog);
+}
+
+/**
+ * @brief Ouvre des images en grand par-dessus la page ; à la fermeture, le focus revient à
+ * l'élément qui l'avait.
+ *
+ * openLightbox(window, [{ src: 'shot.webp', alt: 'La carte' }], 0, 'Wiki') -> <dialog>
+ *
+ * @param {Window} win fenêtre qui affiche le dialogue
+ * @param {{ src: string, alt: string }[]} images adresse et texte alternatif de chacune
+ * @param {number} start rang de la première image montrée, à partir de 0
+ * @param {string} caption légende, qui nomme aussi le dialogue
+ *
+ * @returns {HTMLDialogElement} dialogue ouvert (ou celui qui l'était déjà)
+ *
+ * @throws {RangeError} si `start` ne désigne aucune image (liste vide comprise)
+ */
+export function openLightbox(win, images, start, caption) {
+  if (!images[start])
+    throw new RangeError(`Agrandissement « ${caption} » : aucune image au rang ${start}`);
+  const doc = win.document;
+  const current = doc.querySelector('dialog.lightbox');
+  if (current) return current;
+  const parts = build(caption, images.length > 1);
+  const controls = bindImages(win, parts, images);
+  bindDialog(win, parts, controls);
+  doc.body.append(parts.dialog);
   const sheets = ['porthole.css', 'lightbox.css'].map((name) => addSheet(doc, name));
   Promise.all(sheets).then(() => {
-    dialog.showModal();
-    fit(win, parts);
-    close.focus();
+    parts.dialog.showModal();
+    controls.show(start);
+    controls.relayout();
+    parts.close.focus();
   });
-  return dialog;
+  return parts.dialog;
 }

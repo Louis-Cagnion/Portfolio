@@ -36,44 +36,42 @@ sur la page assombrie ; l'écran en haut, la légende et les commandes dessous.
   box-sizing: border-box;
 }
 
+/* L'écran garde sa taille : l'image grandit et se déplace dedans (lightbox-zoom.js). */
 .lightbox-stage {
-  display: flex;
+  position: relative;
+  overflow: hidden;
   margin-inline: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.lightbox-stage.scrolls:not(.zoomed) {
+  touch-action: pan-y;
 }
 
 .lightbox-stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
-  flex: none;
-  width: 100%;
-  height: 100%;
-  cursor: zoom-in;
+  max-width: none;
 }
 
-.lightbox:has(.btn[hidden]) img {
-  cursor: auto;
+.lightbox-stage img[hidden] {
+  display: none;
+}
+
+.lightbox-stage.zoomed {
+  cursor: grab;
+}
+
+.lightbox-stage.zoomed:active {
+  cursor: grabbing;
 }
 
 .lightbox-stage p {
   margin: 0;
   padding: 32px 16px;
-}
-
-/* Taille réelle : l'écran défile, les marges auto centrent sans rien rendre inatteignable. */
-.lightbox-stage.real {
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-color: var(--faint) var(--void);
-}
-
-.lightbox-stage.real:focus-visible {
-  outline-offset: -5px;
-}
-
-.lightbox-stage.real img {
-  width: auto;
-  height: auto;
-  margin: auto;
-  cursor: zoom-out;
 }
 
 .lightbox-bar {
@@ -84,20 +82,34 @@ sur la page assombrie ; l'écran en haut, la légende et les commandes dessous.
   padding: 10px 6px 2px;
 }
 
-.lightbox-bar p {
+.lightbox-caption {
   flex: 1 1 10em;
   min-width: 0;
   margin: 0;
   overflow-wrap: break-word;
 }
 
-/* Les deux boutons passent ensemble sous la légende quand la place manque. */
+/* Les groupes passent sous la légende, puis l'un sous l'autre, quand la place manque. */
 .lightbox-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 8px 16px;
   margin-left: auto;
+}
+
+.lightbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lightbox-count {
+  min-width: 4.5em;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .lightbox-bar .btn {
@@ -106,9 +118,26 @@ sur la page assombrie ; l'écran en haut, la légende et les commandes dessous.
   padding-block: 8px;
 }
 
-.lightbox-bar .btn[aria-pressed="true"] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+.lightbox-bar .btn.icon {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.btn.icon path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Borne du zoom : le bouton reste focalisable, sinon le focus quitterait le dialogue. */
+.lightbox-bar .btn[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--faint);
+  cursor: default;
+  transform: none;
 }
 
 /* Téléphone, debout ou couché : cadre fin des petites vignettes. */

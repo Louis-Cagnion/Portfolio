@@ -110,10 +110,15 @@ C (un projet vedette). Feuille injectée dans le site, après les siennes (jeton
   right: 8px;
   bottom: 8px;
   z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  box-sizing: border-box;
+  min-width: 28px;
   height: 28px;
+  padding-inline: 6px;
+  font: 500 0.8rem var(--mono);
   border: 1px solid var(--accent-edge);
   border-radius: var(--radius-pill);
   background: var(--label-bg);

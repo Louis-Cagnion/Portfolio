@@ -6,39 +6,88 @@ import { el, svg } from '../../../js/core/dom.js';
 import { addSheet, openLightbox } from './lightbox.js';
 
 const FEATURED = [
-  { id: 'devpedia', shot: 'devpedia.webp' },
-  { id: 'wiki', shot: 'wiki.webp' },
-  { id: 'transcendence', shot: null }, // non déployé : pas de capture
+  {
+    id: 'devpedia',
+    shots: [
+      {
+        file: 'devpedia.webp',
+        alt: 'Accueil de Devpédia : les douze catégories à gauche, la présentation du site '
+          + 'et un tableau « Par où commencer ? »',
+      },
+      {
+        file: 'devpedia-chapter.webp',
+        alt: 'Chapitre « Qu\'est-ce qu\'un ordinateur exécute ? » : arborescence des '
+          + 'chapitres à gauche, texte et exemple au centre, sommaire de la page à droite',
+      },
+      {
+        file: 'devpedia-graph.webp',
+        alt: 'Graphe des connaissances : la liste des 490 chapitres par catégorie et leurs '
+          + 'points reliés, regroupés par couleur',
+      },
+    ],
+  },
+  {
+    id: 'wiki',
+    shots: [
+      {
+        file: 'wiki.webp',
+        alt: 'Carte interactive du Wiki Heartopia : filtres de météo et d\'horaires à '
+          + 'gauche, île avec ses lieux et les points de la faune',
+      },
+      {
+        file: 'wiki-fauna.webp',
+        alt: 'Onglet « Faune obtenue » : les poissons rangés par niveau, chacun avec une '
+          + 'case à cocher',
+      },
+      {
+        file: 'wiki-recipes.webp',
+        alt: 'Onglet « Recettes » : champ de recherche, liste des recettes et onglets de '
+          + 'classement par profit et par énergie',
+      },
+    ],
+  },
+  { id: 'transcendence', shots: [] }, // non déployé : pas de capture
 ];
 const TITLE = 'Projets phares';
 const CUE_ZONE = '0px 0px -15% 0px'; // même seuil que js/sections/home.js
 
 /**
- * @brief Capture dans un bouton qui l'ouvre en grand, avec son repère.
+ * @brief Première capture dans un bouton qui ouvre la suite en grand, avec son repère.
  *
  * @param {Window} site fenêtre du site chargé
  * @param {string} title titre du projet
- * @param {string} shot nom du fichier de capture voisin
+ * @param {{ file: string, alt: string }[]} shots captures voisines, au moins une
  *
  * @returns {HTMLButtonElement} button.zoom > img + span.zoom-mark
  */
-function zoomable(site, title, shot) {
-  const src = new URL(shot, import.meta.url).href;
-  const alt = `Capture d'écran : ${title}`;
+function zoomable(site, title, shots) {
+  const images = shots.map(({ file, alt }) => ({
+    src: new URL(file, import.meta.url).href,
+    alt,
+  }));
+  const several = images.length > 1;
   const mark = svg(
     'svg',
     { viewBox: '0 0 16 16', width: 14, height: 14 },
     svg('path', { d: 'M9.5 2H14v4.5M14 2 9.5 6.5M6.5 14H2V9.5M2 14l4.5-4.5' }),
   );
+  const label = several
+    ? `Agrandir les captures : ${title} (${images.length} images)`
+    : `Agrandir la capture : ${title}`;
   const button = el(
     'button',
-    { type: 'button', class: 'zoom', 'aria-label': `Agrandir la capture : ${title}` },
-    el('img', { src, alt, width: 1920, height: 1200 }),
-    el('span', { class: 'zoom-mark', 'aria-hidden': 'true' }, mark),
+    { type: 'button', class: 'zoom', 'aria-label': label },
+    el('img', { ...images[0], width: 1920, height: 1200 }),
+    el(
+      'span',
+      { class: 'zoom-mark', 'aria-hidden': 'true' },
+      several ? String(images.length) : null,
+      mark,
+    ),
   );
   button.addEventListener('click', () => {
     button.focus(); // Safari ne donne pas le focus au clic : il doit revenir ici
-    openLightbox(site, src, alt, title);
+    openLightbox(site, images, 0, title);
   });
   return button;
 }
@@ -48,13 +97,13 @@ function zoomable(site, title, shot) {
  *
  * @param {Window} site fenêtre du site chargé
  * @param {string} title titre du projet
- * @param {string | null} shot nom du fichier de capture voisin, null sans capture
+ * @param {{ file: string, alt: string }[]} shots captures voisines, vide sans capture
  *
  * @returns {HTMLDivElement} div.porthole > div.glass > button.zoom ou p.soon
  */
-function porthole(site, title, shot) {
-  const view = shot
-    ? zoomable(site, title, shot)
+function porthole(site, title, shots) {
+  const view = shots.length
+    ? zoomable(site, title, shots)
     : el('p', { class: 'soon' }, 'Capture à venir');
   return el('div', { class: 'porthole' }, el('div', { class: 'glass' }, view));
 }
@@ -64,14 +113,14 @@ function porthole(site, title, shot) {
  *
  * @param {Window} site fenêtre du site chargé
  * @param {{ id: string, title: string, summary: string, tags: string[] }} project projet
- * @param {string | null} shot nom du fichier de capture, null sans capture
+ * @param {{ file: string, alt: string }[]} shots captures, vide sans capture
  * @param {boolean} grouped vrai pour réunir hublot et titre
  *
  * @returns {HTMLElement} article.project.hud
  */
-function card(site, project, shot, grouped) {
+function card(site, project, shots, grouped) {
   const titleId = `featured-${project.id}`;
-  const frame = porthole(site, project.title, shot);
+  const frame = porthole(site, project.title, shots);
   const title = el('h3', { id: titleId }, project.title);
   return el(
     'article',
@@ -120,10 +169,10 @@ function retargetCue(site, block) {
  */
 export function install(site, variant, content) {
   const projects = content.projects.systems.flatMap((system) => system.projects);
-  const cards = FEATURED.map(({ id, shot }, index) => {
+  const cards = FEATURED.map(({ id, shots }, index) => {
     const project = projects.find((each) => each.id === id);
     if (!project) throw new Error(`Projet « ${id} » absent de data/fr.json`);
-    return card(site, project, shot, variant === 'c' && index > 0);
+    return card(site, project, shots, variant === 'c' && index > 0);
   });
   const block = el(
     'section',
