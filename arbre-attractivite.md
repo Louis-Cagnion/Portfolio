@@ -1,4 +1,4 @@
-# Arbre : Attractivité (feuilles validées 0/7 pour les projets phares)
+# Arbre : Attractivité (feuilles validées 0/8 pour les projets phares)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Prochaine feuille prête : aucune, choix de Louis attendu avant P2
@@ -11,6 +11,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - Choix de Louis (25/12/2026) : forme A sur téléphone, clic sur l'image pour l'agrandir ; forme sur PC et projets retenus à confirmer, puis critère dans `docs/design/plan.md`
   - [x] P1b builder : capture agrandie au clic (`lightbox.js`) ; fait par : sonnet/medium
   - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
+  - [~] P1d builder : zoom à la molette et suite d'images (demande de Louis, télé validée) ; niveau : sonnet/medium
   - [ ] P2 tester : tests rouges ; dépend du critère
   - [ ] P3 builder : réalisation (champ `featured`, bloc) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
