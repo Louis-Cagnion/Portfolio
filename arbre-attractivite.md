@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 5/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 6/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : M2 (en cours) puis P2 ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : P2 ; forme de la section à choisir par Louis ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -18,7 +18,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [ ] P5 checker : suite complète et rendu ; dépend de P4
 - Illustrations des fiches projet (critères A3 et A4)
   - [x] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
-  - [~] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium
+  - [x] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium ; fait par : sonnet/medium
   - Choix de Louis sur la forme de la section
   - [~] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
   - [ ] M4 captures des projets en terminal ; dépend de M1
@@ -44,3 +44,5 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - P1d : à porter avec le bloc : textes « Dézoomer », « Zoomer », « Image précédente », « Image suivante », « 1 sur 3 », « (3 images) » et les textes alternatifs, en français et en anglais, dans `data/*.json` (liste d'images par projet).
 - M1, projets à montrer (25/12/2026, projets du Groupe exclus) : web : portfolio, chatbot (page en ligne ; une conversation demande Ollama), wiki, devpedia, comparateur de courses, Transcendence, Webserv, Inception (les trois derniers avec serveur ou Docker) ; terminal : libft, ultimate libft, ft_printf, get_next_line, push_swap, pipex, minitalk, minishell, philosophers, modules C++, rushs, Codewars ; graphiques C : fract-ol, Cub3D (vérifier l'origine des textures) ; dossier introuvable sur la machine Linux : Scop, Creativity box, outils pour les jeux ; rien à filmer hors d'une machine virtuelle : Born2beroot, ft_linux, Little Penguin 1 ; Netpractice : interface de 42, pas la sienne.
 - M3 : captures dans `assets/projects/<id>/` (1920 x 1200) pour le portfolio et le comparateur (lieux fictifs : les lieux réels ne se publient jamais) ; chatbot : page vide sans son serveur, une vidéo de Louis est le seul moyen ; restent Transcendence, Webserv, Inception (serveur ou Docker).
+- M2 : `js/ui/sheet.js` réécrit `#sBody` par `replaceChildren` : la section est un élément frère ou rendue par la fiche, et suit le projet affiché ; la vidéo agrandie est un frère de l'écran de zoom, qui capture pointeur et molette ; le Tab du dialogue saute les boutons internes de la vidéo (à régler en M7) ; `python3 -m http.server` ne permet pas d'avancer dans une vidéo, GitHub Pages si (code 206 vérifié).
+- M5 : des textures de Cub3D reprennent des personnages sous droits (Mario, Sans, Isaac, Wall-E) : capturer avec murs, sol et ciel seuls ; la MiniLibX n'est pas sur la machine Linux.
