@@ -1,4 +1,4 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 6/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 7/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Prochaine feuille prête : P2 (relance sur accord de Louis) ; plan validé par Louis le 25/12/2026
@@ -22,7 +22,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - Choix de Louis (25/12/2026) : forme B, placée entre les étiquettes et la description
   - [~] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
   - [ ] M4 captures des projets en terminal ; dépend de M1
-  - [ ] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
+  - [x] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
   - [ ] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
   - [ ] M7 builder : section « Illustrations » des fiches ; dépend de M6
   - [ ] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
@@ -47,3 +47,4 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - M2 : `js/ui/sheet.js` réécrit `#sBody` par `replaceChildren` : la section est un élément frère ou rendue par la fiche, et suit le projet affiché ; la vidéo agrandie est un frère de l'écran de zoom, qui capture pointeur et molette ; le Tab du dialogue saute les boutons internes de la vidéo (à régler en M7) ; `python3 -m http.server` ne permet pas d'avancer dans une vidéo, GitHub Pages si (code 206 vérifié).
 - M5 : des textures de Cub3D reprennent des personnages sous droits (Mario, Sans, Isaac, Wall-E) : capturer avec murs, sol et ciel seuls ; la MiniLibX n'est pas sur la machine Linux.
 - Contrat fixé avant P2 : données `projects.featured` (ids, vedette d'abord), `media` d'un projet (`{type: 'image'|'video', src, alt, poster?}`, sous `assets/projects/<id>/`), `home.featured` (`title`, `open`, `soon`, `zoom`), `ui.viewer` (`close`, `zoomIn`, `zoomOut`, `previous`, `next`, `position`, `imageMissing`, `videoMissing`) ; page : `section#featured` avant `#dossier`, `article.project[data-id]`, `button.open` qui passe par `openProject` ; module `js/ui/lightbox.js`, `openLightbox(win, media, start, caption, texts)` ; textes anglais à faire relire par Louis.
+- M5 : `assets/projects/fract-ol/` et `assets/projects/cub3d/` (1920 x 1200). Recette : copie exportée dans le scratchpad, MiniLibX de 42Paris, `-Werror` retiré (ses types sont plus stricts) et deux prototypes en double supprimés de `mlx_int.h` ; Cub3D : version bonus, libft du dépôt `Ultimate_libft_C`, deux cartes écrites pour la capture ; `xvfb-run` puis `ffmpeg -f x11grab -draw_mouse 0`.
