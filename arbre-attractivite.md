@@ -1,22 +1,32 @@
-# Arbre : Attractivité (feuilles validées 0/8 pour les projets phares, faites 4/8)
+# Arbre : Attractivité (feuilles validées 0/15, faites 4/15)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : aucune, choix de Louis attendu avant P2
+Prochaine feuille prête : M1 et M2, puis P2
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
 
 - Projets phares sur l'accueil
   - [x] P1 builder : 3 maquettes du bloc (`docs/design/featured/?variant=a|b|c`) ; fait par : sonnet/medium
-  - Choix de Louis (25/12/2026) : forme C sur ordinateur, A sur téléphone, clic sur l'image pour l'agrandir, suite d'images validée ; rôle de la molette et projets retenus à confirmer, puis critère dans `docs/design/plan.md`
+  - Choix de Louis (25/12/2026) : forme C sur ordinateur, A sur téléphone, clic sur l'image pour l'agrandir, suite d'images validée ; molette qui zoome et trois projets des maquettes validés ; critères A1 à A4 de `docs/design/plan.md`
   - [x] P1b builder : capture agrandie au clic (`lightbox.js`) ; fait par : sonnet/medium
   - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
   - [x] P1d builder : zoom à la molette et suite d'images (demande de Louis, télé validée) ; fait par : sonnet/medium
-  - [ ] P2 tester : tests rouges ; dépend du critère
-  - [ ] P3 builder : réalisation (champ `featured`, bloc) ; dépend de P2
+  - [ ] P2 tester : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium
+  - [ ] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
   - [ ] P5 checker : suite complète et rendu ; dépend de P4
-- Médias des fiches projet
+- Illustrations des fiches projet (critères A3 et A4)
+  - [~] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
+  - [~] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium
+  - Choix de Louis sur la forme de la section
+  - [ ] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
+  - [ ] M4 captures des projets en terminal ; dépend de M1
+  - [ ] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
+  - [ ] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
+  - [ ] M7 builder : section « Illustrations » des fiches ; dépend de M6
+  - [ ] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
+  - [ ] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8
 - Accès rapide (contact en clair, liens des dépôts)
 - Partage (balises d'aperçu du lien)
 - Liens directs vers une fiche et une constellation

@@ -30,8 +30,28 @@ Chaque rubrique (S5 à S9) se termine par sa chasse aux cas limites et une véri
 
 S1 à S4 et S10 n'ont plus de critère propre : `docs/design-checklist.md` (§1 à §9), `tests/data.test.mjs`, `tests/texts.test.mjs`, `README.md` et les groupes `etats`, `langue`, `navigation` et `saut` de la suite navigateur (`tests/browser/`) les couvrent.
 
+### Projets phares et illustrations (25/12/2026)
+
+- A1, bloc « Projets phares » : sous le premier écran, avant « Dossier du pilote » ; trois projets (Devpedia, Wiki Heartopia, Transcendence), avec leur résumé, leurs technologies et l'accès à leur fiche ; au-dessus de 55em un projet vedette à gauche (Devpedia) et deux petits panneaux empilés à droite ; à 55em et moins trois panneaux empilés ; un projet sans média montre « Capture à venir ».
+- A2, agrandissement : un clic sur un média l'ouvre dans une télé au cadre du hublot, page assombrie visible derrière (jamais un plein écran opaque) ; les médias d'un projet se font défiler (boutons, flèches du clavier, balayage) ; sur une image, la molette zoome vers le pointeur et le glissement déplace l'image zoomée ; Échap, « Fermer » ou un clic hors du cadre ferment et rendent le focus.
+- A3, fiches : un projet qui a des médias montre une section « Illustrations » après sa partie explicative, et chacun s'agrandit comme en A2 ; images et vidéos se mélangent dans la même suite ; sans média, aucune section. La forme de la section se choisit sur maquettes.
+- A4, vidéos : jamais de lecture ni de son sans action du visiteur ; commandes natives du navigateur ; la lecture s'arrête au changement de média et à la fermeture ; pas de zoom sur une vidéo.
+
+Restrictions et secours (interface web) :
+
+| Famille | État attendu | Constat |
+|---|---|---|
+| Ne doit pas apparaître | Aucune barre de défilement horizontale | 320, 390, 768, 1280 et 2560 px puis texte à 200 % : `scrollWidth` au plus égal à `clientWidth` |
+| Ne doit pas apparaître | Aucune erreur dans la console | Ouvrir chaque fiche à médias et l'agrandissement : zéro erreur, zéro réponse 4xx |
+| Ne doit pas apparaître | Aucune donnée personnelle, aucun login ni nom de camarade, aucun projet du Groupe dans un média publié | Relire chaque image, et chaque vidéo image par image (une par seconde), avant son commit |
+| Ne doit pas apparaître | Aucun média de plus de 5 Mo | Tester la taille de chaque fichier sous `assets/` |
+| Cas particuliers | Projet sans média, avec un seul, avec huit | Fiche sans section ; agrandissement sans flèches ; huit vignettes sans débordement à 320 px |
+| Cas particuliers | Clavier seul et mouvement réduit | Ouvrir, changer de média et fermer au clavier ; préférence activée : aucun mouvement |
+| Secours | Média introuvable ou illisible | Renommer le fichier : « Image indisponible » ou « Vidéo indisponible », le reste de la fiche utilisable |
+
 ## Décisions de Louis
 
+- Projets phares et illustrations (25/12/2026) : projet vedette sur ordinateur et trois panneaux sur téléphone ; agrandissement avec zoom à la molette et suite de médias ; les trois projets ci-dessus ; une section d'illustrations dans les fiches, qui montre les projets autant que possible, avec images et vidéos mélangées.
 - Langue par défaut : français, choix du visiteur mémorisé.
 - Le lien Devpedia des compétences et les introductions des catégories de projets sont conservés.
 - Les contenus (textes proposés le 08/10/2026 d'après ses dépôts, dates, ouverture de « Je me présente », photo) ont été reportés dans `data/*.json` après validation de Louis.
