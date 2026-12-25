@@ -602,6 +602,12 @@
     "approach": "Approach the {name} system",
     "systemOf": "{name} system",
     "listLabel": "Project list",
+    "illustrations": {
+      "title": "Illustrations",
+      "show": "Show: {title}",
+      "choose": "Choose media",
+      "zoom": "Enlarge: {title}"
+    },
     "systems": [
       {
         "id": "pro",
@@ -787,7 +793,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/portfolio/home.webp",
+                "alt": "Portfolio home page: the mission, the name, the introduction, two buttons and a \"Telemetry\" panel",
+                "label": "The home page and its telemetry"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/portfolio/projects.webp",
+                "alt": "Projects section: star systems in which each planet is a project",
+                "label": "Projects shown as star systems"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/portfolio/skills.webp",
+                "alt": "Skills section: eight constellations, one per field, from languages to tools",
+                "label": "Skills shown as constellations"
+              }
+            ]
           },
           {
             "id": "chatbot",
@@ -843,17 +868,20 @@
               {
                 "type": "image",
                 "src": "assets/projects/wiki/wiki.webp",
-                "alt": "Interactive map of the Heartopia Wiki: weather and time filters on the left, island with its places and wildlife dots"
+                "alt": "Interactive map of the Heartopia Wiki: weather and time filters on the left, island with its places and wildlife dots",
+                "label": "The interactive map"
               },
               {
                 "type": "image",
                 "src": "assets/projects/wiki/wiki-fauna.webp",
-                "alt": "Collected wildlife tab: fish sorted by level, each with a checkbox"
+                "alt": "Collected wildlife tab: fish sorted by level, each with a checkbox",
+                "label": "Collected wildlife"
               },
               {
                 "type": "image",
                 "src": "assets/projects/wiki/wiki-recipes.webp",
-                "alt": "Recipes tab: search field, list of recipes and ranking tabs by profit and by energy"
+                "alt": "Recipes tab: search field, list of recipes and ranking tabs by profit and by energy",
+                "label": "The recipes"
               }
             ]
           },
@@ -887,17 +915,20 @@
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia.webp",
-                "alt": "Devpedia home page: the twelve categories on the left, the introduction of the site and a \"Where to start?\" table"
+                "alt": "Devpedia home page: the twelve categories on the left, the introduction of the site and a \"Where to start?\" table",
+                "label": "The home page"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-chapter.webp",
-                "alt": "Chapter \"What does a computer execute?\": chapter tree on the left, text and example in the middle, page outline on the right"
+                "alt": "Chapter \"What does a computer execute?\": chapter tree on the left, text and example in the middle, page outline on the right",
+                "label": "A chapter and its outline"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-graph.webp",
-                "alt": "Knowledge graph: the list of the 490 chapters by category and their linked dots, grouped by colour"
+                "alt": "Knowledge graph: the list of the 490 chapters by category and their linked dots, grouped by colour",
+                "label": "The knowledge graph"
               }
             ]
           },
@@ -957,7 +988,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/supermarket_compare/prices.webp",
+                "alt": "Price comparison tool: a field to import a list, then a table of prices per store with the travel time",
+                "label": "Prices compared store by store"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/supermarket_compare/list.webp",
+                "alt": "Bottom of the comparison table: the best price highlighted in green, the basket total per store and the button that generates the shopping list",
+                "label": "Basket total for each store"
+              }
+            ]
           },
           {
             "id": "creativity_box",
@@ -971,7 +1015,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/creativity_box/planets.webp",
+                "alt": "Terminal output: the Sun, Mercury and Venus with their diameter, mass, gravity, moons and temperature",
+                "label": "The solar system in the terminal"
+              }
+            ]
           },
           {
             "id": "games",
@@ -996,7 +1047,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/games/pokemon.webp",
+                "alt": "Terminal output of the pokemon program: the damage of each attack type against a Grass/Steel Pokémon, without and then with STAB, with a comment on each result",
+                "label": "Damage computed for every type"
+              }
+            ]
           }
         ]
       },
@@ -1031,7 +1089,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/scop/teapot.webp",
+                "alt": "Grey 3D teapot with shaded facets on a dark blue background",
+                "label": "A teapot rendered with OpenGL"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/scop/42.webp",
+                "alt": "The digits 4 and 2 in grey 3D, seen at an angle on a dark blue background",
+                "label": "The number 42 as a solid shape"
+              }
+            ]
           },
           {
             "id": "ft_linux",
@@ -1192,7 +1263,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/push_swap/run.webp",
+                "alt": "Terminal: push_swap sorts seven numbers, its first instructions (pb, rb, rra, pa), then the checker answers \"OK\"",
+                "label": "A sort verified by the checker"
+              }
+            ]
           },
           {
             "id": "pipex",
@@ -1248,7 +1326,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/fract-ol/mandelbrot.webp",
+                "alt": "The Mandelbrot set in black, edged with blue branches",
+                "label": "The Mandelbrot set"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/fract-ol/julia-dendrite.webp",
+                "alt": "Julia set: blue and white rosette clusters with yellow centres, repeated diagonally on black",
+                "label": "A Julia set made of rosettes"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/fract-ol/julia.webp",
+                "alt": "Julia set: thin spiralling blue branches, like snowflakes, on black",
+                "label": "A Julia set shaped like snowflakes"
+              }
+            ]
           },
           {
             "id": "minishell",
@@ -1282,7 +1379,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/minishell/commands.webp",
+                "alt": "Session in minishell: echo, export, a heredoc, cd, a pipe into grep, an error message and then the exit status",
+                "label": "Variables, heredoc, pipes and errors"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/minishell/banner.webp",
+                "alt": "Large red \"Welcome to Minishell\" banner drawn with terminal characters, then the prompt and a first command",
+                "label": "The welcome screen at start-up"
+              }
+            ]
           },
           {
             "id": "philosophers",
@@ -1326,7 +1436,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/philosophers/run.webp",
+                "alt": "Terminal: timestamped log of four philosophers thinking, taking forks, eating and sleeping, one colour per action",
+                "label": "The log of four philosophers"
+              }
+            ]
           },
           {
             "id": "netpractice",
@@ -1377,7 +1494,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/cub3d/view-1.webp",
+                "alt": "First-person view inside a maze: red stone ceiling, yellow wall panels, patterned floor and a minimap at the top right",
+                "label": "Textured walls, floor and ceiling"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cub3d/view-2.webp",
+                "alt": "Maze corridor with a Mario character in the middle and pixel art characters, minimap at the top right",
+                "label": "Sprites inside the maze"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cub3d/view-3.webp",
+                "alt": "Large room of the maze: a row of small identical characters at the far end, repeating patterned floor and minimap",
+                "label": "A row of sprites in perspective"
+              }
+            ]
           },
           {
             "id": "cpp_modules",
@@ -1543,7 +1679,14 @@
                 "href": "https://github.com/Louis-Cagnion/Transcendence125/blob/main/README.MD"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/transcendence/database-schema.webp",
+                "alt": "Database diagram: the User table linked to the GameMatch, UserStats and UserAdd tables, with their columns and types",
+                "label": "The database schema"
+              }
+            ]
           }
         ]
       },

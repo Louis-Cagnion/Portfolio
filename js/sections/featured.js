@@ -3,14 +3,14 @@ Accueil, bloc « Projets phares » : un panneau par projet de `projects.featured
 un hublot, titre, résumé, technologies, accès à la fiche). Le média s'agrandit (ui/lightbox.js)
 et « Voir la fiche » suit le parcours d'un projet lié. Styles : css/featured.css.
 */
-import { el, setRich, svg } from '../core/dom.js';
+import { el, setRich } from '../core/dom.js';
 import { format } from '../core/i18n.js';
 import { openLightbox } from '../ui/lightbox.js';
+import { mediaImage, zoomMark } from '../ui/media-preview.js';
 import { plainTitle } from './projects-art.js';
 import { openRelated } from './skills-related.js';
 
 const SHOT_SIZE = { width: 1920, height: 1200 }; // proportions réservées avant le chargement
-const ZOOM_MARK = 'M9.5 2H14v4.5M14 2 9.5 6.5M6.5 14H2V9.5M2 14l4.5-4.5';
 
 /**
  * @brief Projets phares des données, dans l'ordre de `featured`.
@@ -37,37 +37,16 @@ function featuredOf(projects) {
  * @param {object} texts textes { featured: home.featured, viewer: ui.viewer }
  *
  * @returns {HTMLButtonElement} button.zoom > img + span.zoom-mark ; l'image introuvable est
- *   remplacée par son message
+ *   remplacée par son message (ui/media-preview.js)
  */
 function zoomable(media, title, { featured, viewer }) {
   const [first] = media;
-  const film = first.type === 'video';
-  const img = el('img', {
-    ...SHOT_SIZE,
-    alt: first.alt,
-    loading: 'lazy',
-    src: film ? first.poster : first.src,
-  });
-  const mark = svg(
-    'svg',
-    { viewBox: '0 0 16 16', width: 14, height: 14 },
-    svg('path', { d: ZOOM_MARK }),
-  );
   const button = el(
     'button',
     { type: 'button', class: 'zoom', 'aria-label': format(featured.zoom, { title }) },
-    img,
-    el(
-      'span',
-      { class: 'zoom-mark', 'aria-hidden': 'true' },
-      media.length > 1 ? String(media.length) : null,
-      mark,
-    ),
+    mediaImage(first, viewer, { ...SHOT_SIZE, alt: first.alt, loading: 'lazy' }),
+    zoomMark(media.length),
   );
-  img.addEventListener('error', () => {
-    const message = film ? viewer.videoMissing : viewer.imageMissing;
-    img.replaceWith(el('span', { class: 'missing' }, message));
-  });
   button.addEventListener('click', () => {
     button.focus(); // Safari ne donne pas le focus au clic : il doit revenir ici
     openLightbox(window, media, 0, title, viewer);
