@@ -41,6 +41,8 @@ import { runCue } from './cue.js';
 import { runHome } from './home.js';
 import { runFeatured } from './featured.js';
 import { runFeaturedLightbox } from './featured-lightbox.js';
+import { runIllustrations } from './illustrations.js';
+import { runIllustrationsMedia } from './illustrations-media.js';
 import { runUnavailable } from './unavailable.js';
 import { runContact } from './contact.js';
 import { runSheet } from './sheet.js';
@@ -82,6 +84,7 @@ const GROUPS = [
   'plafonnement',
   'paysage',
   'vitrine',
+  'illustrations',
 ];
 const PILL_WIDTH = 1280; // saut rejoué aussi par la pilule
 
@@ -486,6 +489,13 @@ async function main() {
       await scenario(
         'vitrine (agrandissement)',
         () => runFeaturedLightbox(widths, mainWidth),
+      );
+    }
+    if (groups.includes('illustrations')) {
+      await scenario('illustrations (section)', () => runIllustrations(mainWidth));
+      await scenario(
+        'illustrations (médias)',
+        () => runIllustrationsMedia(widths, mainWidth),
       );
     }
   } catch (error) {
