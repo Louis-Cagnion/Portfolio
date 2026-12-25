@@ -2,7 +2,8 @@
 Compétences, projets liés (S8.C7, parcours R2b choisi par Louis le 17/10/2026) : une puce
 « Projets liés » saute vers #projects, puis, quand html[data-warp] a disparu, la caméra de
 Projets va d'un seul mouvement jusqu'à la planète du projet et la fiche s'ouvre (projects.js,
-openProject). Sous mouvement réduit le saut est immédiat, donc la fiche aussi.
+openProject). Sous mouvement réduit le saut est immédiat, donc la fiche aussi. « Voir la
+fiche » des projets phares (featured.js) suit le même parcours.
 */
 import { openProject } from './projects.js';
 

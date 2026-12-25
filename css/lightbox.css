@@ -1,0 +1,195 @@
+/*
+Agrandissement des médias (js/ui/lightbox.js) : une télé au cadre du hublot (porthole.css),
+posée sur la page assombrie ; l'écran en haut, la légende et les commandes dessous.
+*/
+
+/* --tv-gap : marge minimale autour de la télé, relue par js/ui/lightbox.js. */
+.lightbox {
+  --tv-gap: 32px;
+  box-sizing: border-box;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 2 * var(--tv-gap));
+  max-height: calc(100% - 2 * var(--tv-gap));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+/* La page dessous ne défile pas : ::backdrop doit être un conteneur de défilement. */
+.lightbox:modal {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in oklab, var(--void) 78%, transparent);
+}
+
+.lightbox-tv {
+  box-sizing: border-box;
+}
+
+/* L'écran garde sa taille : l'image grandit et se déplace dedans (js/ui/lightbox-zoom.js). */
+.lightbox-stage {
+  position: relative;
+  overflow: hidden;
+  margin-inline: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+.lightbox-stage.scrolls:not(.zoomed),
+.lightbox-stage:has(video:not([hidden])) {
+  touch-action: pan-y;
+}
+
+.lightbox-stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
+}
+
+.lightbox-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightbox-stage [hidden] {
+  display: none;
+}
+
+.lightbox-stage.zoomed {
+  cursor: grab;
+}
+
+.lightbox-stage.zoomed:active {
+  cursor: grabbing;
+}
+
+.lightbox-stage p {
+  margin: 0;
+  padding: 32px 16px;
+}
+
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 6px 2px;
+}
+
+.lightbox-caption {
+  flex: 1 1 10em;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* Les groupes passent sous la légende, puis l'un sous l'autre, quand la place manque. */
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 16px;
+  margin-left: auto;
+}
+
+.lightbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Masqués sans libérer leur place : l'écran garde sa taille d'un média à l'autre. */
+.lightbox-group.off {
+  visibility: hidden;
+}
+
+.lightbox-count {
+  min-width: 4.5em;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.lightbox-bar .btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding-block: 8px;
+}
+
+.lightbox-bar .btn.icon {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.btn.icon path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Borne du zoom : le bouton reste focalisable, sinon le focus quitterait le dialogue. */
+.lightbox-bar .btn[aria-disabled="true"] {
+  border-color: var(--line);
+  color: var(--faint);
+  cursor: default;
+  transform: none;
+}
+
+/* Téléphone, debout ou couché : cadre fin des petites vignettes. */
+@media (max-width: 500px), (max-height: 500px) {
+  .lightbox {
+    --tv-gap: 12px;
+    border-radius: 20px;
+  }
+
+  .lightbox .porthole {
+    padding: 7px;
+    border-radius: 20px;
+  }
+
+  .lightbox .porthole .glass {
+    border-radius: 12px;
+  }
+
+  .lightbox-bar {
+    padding: 6px 2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open],
+  .lightbox[open]::backdrop {
+    animation: lightbox-in var(--dur-fast) var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox .btn {
+    transition: none;
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}

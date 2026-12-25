@@ -39,7 +39,6 @@ const value = (test) => (candidate, path, faults) => {
 const flag = value((v) => typeof v === 'boolean');
 const ratio = value((v) => Number.isFinite(v) && v >= 0 && v <= 1);
 const level = value((v) => LEVELS.includes(v));
-const anyRecord = value(isRecord);
 
 /**
  * @brief Tableau dont chaque élément suit `item`.
@@ -108,6 +107,8 @@ const html = text();
 const label = text();
 const id = text();
 const link = record({ intro: label, label, href: text(HREF) });
+const image = { type: id, src: id, alt: label, poster: optional(id) };
+const media = tagged({ image, video: image });
 const byLevel = record(Object.fromEntries(LEVELS.map((name) => [name, label])));
 
 /**
@@ -173,6 +174,16 @@ const LOCALE = record({
       langHint: label,
     }),
     unavailable: record({ title: label, message: label, home: label }),
+    viewer: record({
+      close: label,
+      zoomIn: label,
+      zoomOut: label,
+      previous: label,
+      next: label,
+      position: label,
+      imageMissing: label,
+      videoMissing: label,
+    }),
   }),
   home: record({
     mission: label,
@@ -183,6 +194,7 @@ const LOCALE = record({
       title: label,
       rows: list(record({ label, value: label, live: optional(flag) })),
     }),
+    featured: record({ title: label, open: label, soon: label, zoom: label }),
     dossier: record({
       kicker: label,
       title: label,
@@ -238,6 +250,7 @@ const LOCALE = record({
     approach: label,
     systemOf: label,
     listLabel: label,
+    featured: optional(list(id, { empty: true })),
     systems: list(record({
       id,
       name: label,
@@ -252,7 +265,7 @@ const LOCALE = record({
           list: { type: id, items: list(html) },
         })),
         links: optional(list(link, { empty: true })),
-        media: optional(list(anyRecord, { empty: true })),
+        media: optional(list(media, { empty: true })),
       })),
     })),
   }),
