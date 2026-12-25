@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Illustration en terminal</title>
+    <link rel="stylesheet" href="../../../css/tokens.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            background: var(--void);
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+    <script type="module">
+        const PROJECT = 'Des outils pour mes jeux';
+        const WAIT_MS = 15000;
+        const NAMES = {
+            a: 'A · Terminal plein cadre',
+            b: 'B · Fenêtre titrée',
+            c: 'C · Aux couleurs du site',
+        };
+        const asked = new URLSearchParams(location.search).get('variant');
+        const variant = Object.hasOwn(NAMES, asked) ? asked : 'a';
+        document.title = NAMES[variant];
+        const frame = document.querySelector('iframe');
+
+        /* Attend qu'une condition du site chargé soit vraie, avec une limite de temps. */
+        const until = async (test, failure) => {
+            const start = performance.now();
+            for (let found = test(); ; found = test()) {
+                if (found) return found;
+                if (performance.now() - start > WAIT_MS) throw new Error(failure);
+                await new Promise((resolve) => setTimeout(resolve, 50));
+            }
+        };
+
+        /* Section « Illustrations » en forme B, avec le rendu de terminal pour média. */
+        const section = (doc) => {
+            const node = (tag, attributes, ...children) => {
+                const element = doc.createElement(tag);
+                for (const [name, value] of Object.entries(attributes))
+                    element.setAttribute(name, value);
+                element.append(...children);
+                return element;
+            };
+            const screen = node('iframe', {
+                src: new URL(`./?variant=${variant}&v=2`, location.href).href,
+                title: NAMES[variant],
+                tabindex: '-1',
+                style: 'display:block;width:100%;aspect-ratio:16/10;border:0;'
+                    + 'pointer-events:none',
+            });
+            return node(
+                'section',
+                { style: 'margin:20px 0 28px' },
+                node('h4', { style: 'margin:0 0 14px;font:400 1rem var(--display)' },
+                    'Illustrations'),
+                node('div', { class: 'porthole' }, node('div', { class: 'glass' }, screen)),
+                node('p', { style: 'margin:10px 0 0;color:var(--dim)' },
+                    'Calculateur de multiplicateurs de types Pokémon'),
+            );
+        };
+
+        const mount = async () => {
+            const site = frame.contentWindow;
+            const find = (selector) => site.document.querySelector(selector);
+            await until(() => find('#status[data-state="ready"]'), 'site non chargé');
+            site.location.hash = '#projects';
+            const entry = await until(
+                () => [...site.document.querySelectorAll('#projects .plist button')]
+                    .find((button) => button.textContent.includes(PROJECT)),
+                `${PROJECT} absent de la liste des projets`,
+            );
+            entry.click();
+            await until(() => find('#sheet.open'), 'fiche non ouverte');
+            find('#sBody').before(section(site.document));
+        };
+
+        frame.addEventListener('load', () => mount().catch((error) => {
+            document.title = `Maquette non affichée : ${error.message}`;
+            console.error(error);
+        }));
+        frame.src = '../../../index.html';
+    </script>
+</head>
+<body>
+    <iframe title="Portfolio"></iframe>
+</body>
+</html>
