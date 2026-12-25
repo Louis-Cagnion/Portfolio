@@ -17,7 +17,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [ ] P4 analyst : revue ; dépend de P3
   - [ ] P5 checker : suite complète et rendu ; dépend de P4
 - Illustrations des fiches projet (critères A3 et A4)
-  - [~] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
+  - [x] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
   - [~] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium
   - Choix de Louis sur la forme de la section
   - [ ] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
@@ -42,3 +42,4 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - P1c : cadre commun aux vignettes et à l'agrandissement dans `porthole.css`, à porter avec `lightbox.js`.
 - P1d : `openLightbox(win, images, start, caption)` et `lightbox-zoom.js` ; zoom maximal = max(x2, image à `PIXEL_RATIO` 0,5 px CSS par pixel), soit x2 sur ordinateur et environ x2,7 sur téléphone, à confirmer par Louis (1 rendrait la taille réelle sur téléphone).
 - P1d : à porter avec le bloc : textes « Dézoomer », « Zoomer », « Image précédente », « Image suivante », « 1 sur 3 », « (3 images) » et les textes alternatifs, en français et en anglais, dans `data/*.json` (liste d'images par projet).
+- M1, projets à montrer (25/12/2026, projets du Groupe exclus) : web : portfolio, chatbot (page en ligne ; une conversation demande Ollama), wiki, devpedia, comparateur de courses, Transcendence, Webserv, Inception (les trois derniers avec serveur ou Docker) ; terminal : libft, ultimate libft, ft_printf, get_next_line, push_swap, pipex, minitalk, minishell, philosophers, modules C++, rushs, Codewars ; graphiques C : fract-ol, Cub3D (vérifier l'origine des textures) ; dossier introuvable sur la machine Linux : Scop, Creativity box, outils pour les jeux ; rien à filmer hors d'une machine virtuelle : Born2beroot, ft_linux, Little Penguin 1 ; Netpractice : interface de 42, pas la sienne.
