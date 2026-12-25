@@ -1,0 +1,133 @@
+/*
+Agrandissement d'une image (lightbox.js) : dialogue plein écran, barre de légende et de
+commandes, puis l'image. Chargée après les feuilles du site (jetons, .btn).
+*/
+
+.lightbox {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+/* La page dessous ne défile pas : ::backdrop doit être un conteneur de défilement. */
+.lightbox:modal {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox:focus-visible {
+  outline-offset: -2px;
+}
+
+.lightbox::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--void);
+}
+
+.lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px var(--gutter);
+}
+
+.lightbox-bar p {
+  flex: 1 1 10em;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* Les deux boutons passent ensemble sous la légende quand la place manque. */
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lightbox-bar .btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding-block: 8px;
+}
+
+.lightbox-bar .btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.lightbox-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  padding: 0 var(--gutter) var(--gutter);
+}
+
+.lightbox-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  cursor: zoom-in;
+}
+
+.lightbox:has(.btn[hidden]) img {
+  cursor: auto;
+}
+
+/* Taille réelle : la scène défile, les marges auto centrent sans rien rendre inatteignable. */
+.lightbox-stage.real {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  scrollbar-color: var(--faint) var(--void);
+}
+
+.lightbox-stage.real:focus-visible {
+  outline-offset: -2px;
+}
+
+.lightbox-stage.real img {
+  flex: none;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  cursor: zoom-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open],
+  .lightbox[open]::backdrop {
+    animation: lightbox-in var(--dur-fast) var(--ease-out);
+  }
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}

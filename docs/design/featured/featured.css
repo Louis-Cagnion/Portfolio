@@ -115,6 +115,53 @@ C (un projet vedette). Feuille injectée dans le site, après les siennes (jeton
   object-position: top center;
 }
 
+/* Bouton d'agrandissement : capture entière, anneau de focus à l'intérieur de la vitre. */
+.porthole .zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+
+.porthole .zoom:focus-visible {
+  outline-offset: -5px;
+}
+
+.porthole .zoom-mark {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-pill);
+  background: var(--label-bg);
+  color: var(--text);
+  pointer-events: none;
+}
+
+.zoom-mark path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .porthole .zoom:hover .zoom-mark {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
 .porthole .soon {
   display: grid;
   place-items: center;

@@ -2,7 +2,8 @@
 Maquettes du bloc « Projets phares » : construit le bloc dans le vrai site (chargé en iframe
 par index.html), entre le repère et le dossier du pilote. Textes des projets : data/fr.json.
 */
-import { el } from '../../../js/core/dom.js';
+import { el, svg } from '../../../js/core/dom.js';
+import { openLightbox } from './lightbox.js';
 
 const FEATURED = [
   { id: 'devpedia', shot: 'devpedia.webp' },
@@ -13,21 +14,47 @@ const TITLE = 'Projets phares';
 const CUE_ZONE = '0px 0px -15% 0px'; // même seuil que js/sections/home.js
 
 /**
+ * @brief Capture dans un bouton qui l'ouvre en grand, avec son repère.
+ *
+ * @param {Window} site fenêtre du site chargé
+ * @param {string} title titre du projet
+ * @param {string} shot nom du fichier de capture voisin
+ *
+ * @returns {HTMLButtonElement} button.zoom > img + span.zoom-mark
+ */
+function zoomable(site, title, shot) {
+  const src = new URL(shot, import.meta.url).href;
+  const alt = `Capture d'écran : ${title}`;
+  const mark = svg(
+    'svg',
+    { viewBox: '0 0 16 16', width: 14, height: 14 },
+    svg('path', { d: 'M9.5 2H14v4.5M14 2 9.5 6.5M6.5 14H2V9.5M2 14l4.5-4.5' }),
+  );
+  const button = el(
+    'button',
+    { type: 'button', class: 'zoom', 'aria-label': `Agrandir la capture : ${title}` },
+    el('img', { src, alt, width: 1920, height: 1200 }),
+    el('span', { class: 'zoom-mark', 'aria-hidden': 'true' }, mark),
+  );
+  button.addEventListener('click', () => {
+    button.focus(); // Safari ne donne pas le focus au clic : il doit revenir ici
+    openLightbox(site, src, alt, title);
+  });
+  return button;
+}
+
+/**
  * @brief Hublot d'un projet : sa capture, ou le cadre de remplacement.
  *
+ * @param {Window} site fenêtre du site chargé
  * @param {string} title titre du projet
  * @param {string | null} shot nom du fichier de capture voisin, null sans capture
  *
- * @returns {HTMLDivElement} div.porthole > div.glass > img ou p.soon
+ * @returns {HTMLDivElement} div.porthole > div.glass > button.zoom ou p.soon
  */
-function porthole(title, shot) {
+function porthole(site, title, shot) {
   const view = shot
-    ? el('img', {
-      src: new URL(shot, import.meta.url).href,
-      alt: `Capture d'écran : ${title}`,
-      width: 960,
-      height: 600,
-    })
+    ? zoomable(site, title, shot)
     : el('p', { class: 'soon' }, 'Capture à venir');
   return el('div', { class: 'porthole' }, el('div', { class: 'glass' }, view));
 }
@@ -35,15 +62,16 @@ function porthole(title, shot) {
 /**
  * @brief Panneau d'un projet ; en variante C, hublot et titre partagent div.heading.
  *
+ * @param {Window} site fenêtre du site chargé
  * @param {{ id: string, title: string, summary: string, tags: string[] }} project projet
  * @param {string | null} shot nom du fichier de capture, null sans capture
  * @param {boolean} grouped vrai pour réunir hublot et titre
  *
  * @returns {HTMLElement} article.project.hud
  */
-function card(project, shot, grouped) {
+function card(site, project, shot, grouped) {
   const titleId = `featured-${project.id}`;
-  const frame = porthole(project.title, shot);
+  const frame = porthole(site, project.title, shot);
   const title = el('h3', { id: titleId }, project.title);
   return el(
     'article',
@@ -95,7 +123,7 @@ export function install(site, variant, content) {
   const cards = FEATURED.map(({ id, shot }, index) => {
     const project = projects.find((each) => each.id === id);
     if (!project) throw new Error(`Projet « ${id} » absent de data/fr.json`);
-    return card(project, shot, variant === 'c' && index > 0);
+    return card(site, project, shot, variant === 'c' && index > 0);
   });
   const block = el(
     'section',
