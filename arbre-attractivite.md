@@ -56,3 +56,4 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - P5 (25/12/2026) : suite complète 3021 réussis, 6 échecs niches déjà connus (200 à 240 px, texte à 200 ou 300 %) ; bloc publié sur `main` (`673a56f`).
 - M6 : groupe `illustrations` (28 cas navigateur, 4 sous Node), rouges ; vérifiés par le moniteur après la coupure du testeur (sonnet/low).
 - Accès rapide, Contact : maquettes `docs/design/contact/?variant=a|b|c` (agent coupé avant ses vérifications : largeurs de téléphone non vérifiées) ; choix de Louis attendu.
+- Accès rapide, Contact : Louis choisit la variante A (25/12/2026), à construire avec ses tests.
