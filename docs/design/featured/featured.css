@@ -1,0 +1,318 @@
+/*
+Maquettes du bloc « Projets phares » : variantes A (trois panneaux), B (rangées alternées) et
+C (un projet vedette). Feuille injectée dans le site, après les siennes (jetons, .hud, .btn).
+*/
+
+.featured h2 {
+  overflow-wrap: break-word;
+}
+
+.featured-list {
+  display: grid;
+  gap: 24px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+}
+
+.project h3 {
+  margin: 4px 0 0;
+  font: 400 min(1.1rem, 6.2vw) / 1.35 var(--display);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.project .summary {
+  margin: 0;
+  color: var(--dim);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.project .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project .tags li {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  font: 400 0.8rem var(--mono);
+}
+
+.project .open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Repère de la maquette : cible de 44 px au doigt. */
+@media (pointer: coarse) {
+  #cue {
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+/* ───── Hublot : cerclage à quatre rivets autour de la capture, seul geste signature ───── */
+.porthole {
+  --rivet:
+    radial-gradient(circle, var(--accent) 0 2px, var(--void) 2.5px 3.5px, transparent 4px);
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--accent-edge);
+  border-radius: 30px;
+  background:
+    var(--rivet) 50% 1px / 9px 9px no-repeat,
+    var(--rivet) 50% calc(100% - 1px) / 9px 9px no-repeat,
+    var(--rivet) 1px 50% / 9px 9px no-repeat,
+    var(--rivet) calc(100% - 1px) 50% / 9px 9px no-repeat,
+    var(--panel);
+}
+
+.porthole .glass {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 19px;
+  background: var(--void);
+}
+
+/* Ombre intérieure de la vitre, au-dessus de la capture. */
+.porthole .glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  box-shadow: inset 0 6px 18px var(--scrim);
+  pointer-events: none;
+}
+
+.porthole img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.porthole .soon {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 8px;
+  color: var(--dim);
+  text-align: center;
+}
+
+/* ───── A : trois panneaux de même taille, lignes alignées d'un panneau à l'autre ───── */
+@media (min-width: 55.0625em) {
+  [data-variant="a"] .featured-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  [data-variant="a"] .project {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  [data-variant="a"] .open {
+    justify-self: start;
+  }
+}
+
+/* ───── B : une rangée par projet, capture alternée à gauche puis à droite ───── */
+@media (min-width: 55.0625em) {
+  [data-variant="b"] .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(4, auto) 1fr;
+    column-gap: 32px;
+    padding: 20px;
+  }
+
+  [data-variant="b"] .porthole {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
+  }
+
+  [data-variant="b"] .project > :not(.porthole) {
+    grid-column: 2;
+  }
+
+  [data-variant="b"] .project h3 {
+    grid-row: 2;
+  }
+
+  [data-variant="b"] .summary {
+    grid-row: 3;
+  }
+
+  [data-variant="b"] .tags {
+    grid-row: 4;
+  }
+
+  [data-variant="b"] .open {
+    grid-row: 5;
+  }
+
+  [data-variant="b"] .project:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+
+  [data-variant="b"] .project:nth-child(even) .porthole {
+    grid-column: 2;
+  }
+
+  [data-variant="b"] .project:nth-child(even) > :not(.porthole) {
+    grid-column: 1;
+  }
+
+  [data-variant="b"] .open {
+    justify-self: start;
+    margin-top: 4px;
+  }
+}
+
+/* ───── C : vedette à gauche, deux petits panneaux empilés à droite ───── */
+@media (min-width: 55.0625em) {
+  [data-variant="c"] .featured-list {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  [data-variant="c"] .project:first-child {
+    grid-row: 1 / span 2;
+    padding: 22px;
+  }
+
+  [data-variant="c"] .project:first-child h3 {
+    font-size: min(1.45rem, 2.4vw);
+  }
+
+  [data-variant="c"] .project:first-child .summary {
+    font-size: 1.12rem;
+  }
+}
+
+/* Petit panneau de C : vignette et titre côte à côte dès que le panneau est assez large. */
+[data-variant="c"] .project:not(:first-child) {
+  container-type: inline-size;
+}
+
+[data-variant="c"] .project:not(:first-child) .heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@container (min-width: 22em) {
+  [data-variant="c"] .project:not(:first-child) .heading {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  [data-variant="c"] .project:not(:first-child) .porthole {
+    flex: 0 0 42%;
+    align-self: center;
+    padding: 7px;
+    border-radius: 20px;
+  }
+
+  [data-variant="c"] .project:not(:first-child) .glass {
+    border-radius: 12px;
+  }
+
+  [data-variant="c"] .project:not(:first-child) h3 {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.95rem;
+  }
+
+  [data-variant="c"] .project:not(:first-child) .porthole .soon {
+    font-size: 0.8rem;
+  }
+}
+
+/* ───── Paysage de téléphone : capture à gauche, un projet entier au-dessus de la barre ── */
+@media (orientation: landscape) and (max-height: 500px) {
+  .featured h2 {
+    margin: 16px 0 4px;
+  }
+
+  .featured[data-variant] .featured-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured[data-variant] .project {
+    display: grid;
+    grid-row: auto;
+    grid-template-columns: 27% minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 4px 16px;
+    padding: 8px 12px;
+    container-type: normal;
+  }
+
+  .featured[data-variant] .project .heading {
+    display: contents;
+  }
+
+  .featured[data-variant] .project .porthole {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: center;
+    padding: 7px;
+    border-radius: 20px;
+  }
+
+  .featured[data-variant] .glass {
+    border-radius: 12px;
+  }
+
+  .featured[data-variant] .project > :not(.porthole),
+  .featured[data-variant] .project h3 {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .featured[data-variant] .project h3 {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .featured[data-variant] .project .summary {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .featured[data-variant] .project .open {
+    justify-self: start;
+    margin: 0;
+    padding-block: 8px;
+  }
+}

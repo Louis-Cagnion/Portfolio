@@ -7,8 +7,8 @@ Moniteur : claude-sonnet-5-6 / high
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
 
 - Projets phares sur l'accueil
-  - [~] P1 builder : 3 maquettes du bloc sur le vrai site (`docs/design/featured/`) ; niveau : sonnet/medium
-  - Choix de Louis : forme du bloc et projets retenus, puis critère dans `docs/design/plan.md`
+  - [x] P1 builder : 3 maquettes du bloc (`docs/design/featured/?variant=a|b|c`) ; fait par : sonnet/medium
+  - Choix de Louis (en attente) : forme du bloc et projets retenus, puis critère dans `docs/design/plan.md`
   - [ ] P2 tester : tests rouges ; dépend du critère
   - [ ] P3 builder : réalisation (champ `featured`, bloc) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
@@ -20,3 +20,8 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - Clarté de l'accueil
 
 ## Faits pour la suite
+- P1 : le repère de `js/sections/home.js` a son écouteur et son observateur vers le dossier, à retargeter à l'intégration.
+- P1 : en paysage téléphone (`max-height: 500px`), capture à gauche, sinon aucun projet ne tient sous le titre.
+- P1 : sur téléphone, les trois formes rendent presque pareil ; les boutons mènent à `#projects`, l'ouverture directe de la fiche reste à concevoir.
+- P1 : textes hors `data/` à valider, avec leur anglais : « Projets phares », « Voir la fiche », « Capture à venir », « Capture d'écran : {titre} ».
+- P1 : refaire la capture de Devpedia avant intégration (faute « Acceuil » dans sa barre).
