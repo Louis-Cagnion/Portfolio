@@ -328,7 +328,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     host.inert = true;
     const { built: overview } = state;
     if (phone()) {
-      const natural = (view().width * overview.height) / overview.width;
+      const natural = (view().width * overview.height) / overview.baseWidth;
       setHeight(plan, Math.min(natural, limit()));
     }
     const [begin, scale0] = [cameraPose(), scale];
@@ -345,7 +345,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     if (token !== epoch) return;
     endFold();
     plan.style.removeProperty('height');
-    plan.style.aspectRatio = `${overview.width} / ${overview.height}`;
+    plan.style.aspectRatio = `${overview.baseWidth} / ${overview.height}`;
     const height = limit();
     if (Number.isFinite(height)) plan.style.maxHeight = `${height}px`;
     camera.set(home());
