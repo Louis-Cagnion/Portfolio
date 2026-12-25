@@ -12,7 +12,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] P1b builder : capture agrandie au clic (`lightbox.js`) ; fait par : sonnet/medium
   - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
   - [x] P1d builder : zoom à la molette et suite d'images (demande de Louis, télé validée) ; fait par : sonnet/medium
-  - [ ] P2 tester : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium
+  - [~] P2 tester : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium
   - [ ] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
   - [ ] P5 checker : suite complète et rendu ; dépend de P4
@@ -46,3 +46,4 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - M3 : captures dans `assets/projects/<id>/` (1920 x 1200) pour le portfolio et le comparateur (lieux fictifs : les lieux réels ne se publient jamais) ; chatbot : page vide sans son serveur, une vidéo de Louis est le seul moyen ; restent Transcendence, Webserv, Inception (serveur ou Docker).
 - M2 : `js/ui/sheet.js` réécrit `#sBody` par `replaceChildren` : la section est un élément frère ou rendue par la fiche, et suit le projet affiché ; la vidéo agrandie est un frère de l'écran de zoom, qui capture pointeur et molette ; le Tab du dialogue saute les boutons internes de la vidéo (à régler en M7) ; `python3 -m http.server` ne permet pas d'avancer dans une vidéo, GitHub Pages si (code 206 vérifié).
 - M5 : des textures de Cub3D reprennent des personnages sous droits (Mario, Sans, Isaac, Wall-E) : capturer avec murs, sol et ciel seuls ; la MiniLibX n'est pas sur la machine Linux.
+- Contrat fixé avant P2 : données `projects.featured` (ids, vedette d'abord), `media` d'un projet (`{type: 'image'|'video', src, alt, poster?}`, sous `assets/projects/<id>/`), `home.featured` (`title`, `open`, `soon`, `zoom`), `ui.viewer` (`close`, `zoomIn`, `zoomOut`, `previous`, `next`, `position`, `imageMissing`, `videoMissing`) ; page : `section#featured` avant `#dossier`, `article.project[data-id]`, `button.open` qui passe par `openProject` ; module `js/ui/lightbox.js`, `openLightbox(win, media, start, caption, texts)` ; textes anglais à faire relire par Louis.
