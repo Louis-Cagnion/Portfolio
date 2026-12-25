@@ -8,7 +8,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 
 - Projets phares sur l'accueil
   - [x] P1 builder : 3 maquettes du bloc (`docs/design/featured/?variant=a|b|c`) ; fait par : sonnet/medium
-  - Choix de Louis (25/12/2026) : forme A sur téléphone, clic sur l'image pour l'agrandir ; forme sur PC et projets retenus à confirmer, puis critère dans `docs/design/plan.md`
+  - Choix de Louis (25/12/2026) : forme C sur ordinateur, A sur téléphone, clic sur l'image pour l'agrandir, suite d'images validée ; rôle de la molette et projets retenus à confirmer, puis critère dans `docs/design/plan.md`
   - [x] P1b builder : capture agrandie au clic (`lightbox.js`) ; fait par : sonnet/medium
   - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
   - [x] P1d builder : zoom à la molette et suite d'images (demande de Louis, télé validée) ; fait par : sonnet/medium
