@@ -1,7 +1,7 @@
 # Arbre : Attractivité (feuilles validées 0/17, faites 5/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : M1 et M2, puis P2
+Prochaine feuille prête : M2 (en cours) puis P2 ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -20,7 +20,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
   - [~] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium
   - Choix de Louis sur la forme de la section
-  - [ ] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
+  - [~] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
   - [ ] M4 captures des projets en terminal ; dépend de M1
   - [ ] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
   - [ ] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
@@ -43,3 +43,4 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - P1d : `openLightbox(win, images, start, caption)` et `lightbox-zoom.js` ; zoom maximal = max(x2, image à `PIXEL_RATIO` 0,5 px CSS par pixel), soit x2 sur ordinateur et environ x2,7 sur téléphone, à confirmer par Louis (1 rendrait la taille réelle sur téléphone).
 - P1d : à porter avec le bloc : textes « Dézoomer », « Zoomer », « Image précédente », « Image suivante », « 1 sur 3 », « (3 images) » et les textes alternatifs, en français et en anglais, dans `data/*.json` (liste d'images par projet).
 - M1, projets à montrer (25/12/2026, projets du Groupe exclus) : web : portfolio, chatbot (page en ligne ; une conversation demande Ollama), wiki, devpedia, comparateur de courses, Transcendence, Webserv, Inception (les trois derniers avec serveur ou Docker) ; terminal : libft, ultimate libft, ft_printf, get_next_line, push_swap, pipex, minitalk, minishell, philosophers, modules C++, rushs, Codewars ; graphiques C : fract-ol, Cub3D (vérifier l'origine des textures) ; dossier introuvable sur la machine Linux : Scop, Creativity box, outils pour les jeux ; rien à filmer hors d'une machine virtuelle : Born2beroot, ft_linux, Little Penguin 1 ; Netpractice : interface de 42, pas la sienne.
+- M3 : captures dans `assets/projects/<id>/` (1920 x 1200) pour le portfolio et le comparateur (lieux fictifs : les lieux réels ne se publient jamais) ; chatbot : page vide sans son serveur, une vidéo de Louis est le seul moyen ; restent Transcendence, Webserv, Inception (serveur ou Docker).
