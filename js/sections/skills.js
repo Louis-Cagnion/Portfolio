@@ -6,7 +6,8 @@ Ce fichier monte la structure, cadre la caméra, câble les constellations et tr
 Les projets liés (puces du panneau) sont dans skills-related.js ; la phrase Devpedia, avant le
 plan et sur toute la largeur, est montée ici.
 Téléphone en paysage bas : 4 constellations par ligne, plan borné pour que la première rangée
-tienne à l'écran, chapeau et liens placés après le plan (choix de Louis du 25/12/2026).
+tienne à l'écran, chapeau et liens placés après le plan (choix de Louis du 25/12/2026) ; dès
+700 px de large, les colonnes s'écartent sur toute la largeur.
 Le déploiement d'une constellation, la plongée sur un astre et le panneau de compétence sont
 dans skills-focus.js (caméra, séquences) et skills-panel.js (panneau).
 Structure et mécanique de la maquette (HTML et construction).
@@ -25,6 +26,8 @@ import { buildOverview, placeLabels, reflow, retext } from './skills-scene.js';
 /* Mise en page téléphone et paysage bas : un bureau bas et large ne change pas. */
 const FLAT = `${BREAKPOINTS.narrow} and (orientation: landscape) and (max-height: 32em)`;
 const FIT_GAP = 8; // px entre la première rangée et la barre d'onglets
+/* À partir de 700 px de large, les 4 colonnes du paysage bas occupent toute la largeur. */
+const WIDE = '(min-width: 43.75em)';
 
 /**
  * @brief Empreinte de la structure des données : identifiants des groupes et des étoiles.
@@ -133,6 +136,7 @@ function buildParts() {
 export function mount(root) {
   const narrow = matchMedia(BREAKPOINTS.narrow);
   const flat = matchMedia(FLAT);
+  const wide = matchMedia(WIDE);
   const parts = buildParts();
   const camera = makeCamera(parts.plan);
   const state = {
@@ -155,7 +159,7 @@ export function mount(root) {
     const { cell } = built.groups[0];
     const bounds = screenBounds();
     const row = fitHeight({
-      wanted: (parts.plan.clientWidth * cell.height) / built.width,
+      wanted: (parts.plan.clientWidth * cell.height) / built.baseWidth,
       windowHeight: bounds.windowHeight,
       tabbarTop: bounds.tabbarTop,
       planTop: bounds.barHeight + pageTop(parts.layout) - pageTop(root),
@@ -172,12 +176,36 @@ export function mount(root) {
     limit,
   });
 
+  /**
+   * Écarte les colonnes du paysage bas large pour que le dessin, borné en hauteur, occupe la
+   * largeur du plan ; sinon les rend jointives. Plan masqué : rien à mesurer.
+   */
+  const space = () => {
+    const { built } = state;
+    const { clientWidth } = parts.plan;
+    if (!clientWidth) return;
+    const { cell } = built.groups[0];
+    const cols = built.baseWidth / cell.width;
+    let pitch = cell.width;
+    if (flat.matches && wide.matches) {
+      const natural = (clientWidth * built.height) / built.baseWidth;
+      const drawn = Math.min(natural, limit()) / built.height; // px par unité
+      pitch = Math.max(pitch, clientWidth / drawn / cols);
+    }
+    if (Math.abs(pitch - built.width / cols) < 0.01) return;
+    const grid = gridOf(built.groups.length, { phone: state.phone, flat: flat.matches });
+    reflow(built, grid, parseFloat(parts.plan.style.getPropertyValue('--u')) || 1, pitch);
+    focus.relayout();
+  };
+
   /** Cadre la vue d'ensemble sur la largeur affichée et replace les noms (jamais masquée). */
   const fit = () => {
     const { built, width, selection } = state;
-    if (!built || !width || selection.group || focus.moving()) return;
+    if (!built || !width) return;
+    space(); // aussi plan déployé : le retour trouve les colonnes à jour
+    if (selection.group || focus.moving()) return;
     const height = limit();
-    parts.plan.style.aspectRatio = `${built.width} / ${built.height}`;
+    parts.plan.style.aspectRatio = `${built.baseWidth} / ${built.height}`;
     parts.plan.style.maxHeight = Number.isFinite(height) ? `${height}px` : '';
     camera.set(overviewCamera(built, camera.ratio()));
     placeLabels(built, camera.w / width, !state.phone);

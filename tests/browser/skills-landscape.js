@@ -2,10 +2,11 @@
 880 px) : la constellation déployée tient dans la place visible, entre la barre du haut et la
 barre d'onglets (moins le chevauchement du panneau), avec l'étoile, son nom et le haut du
 panneau à l'écran. Cas 3 : garde-fou en portrait (390 x 844), hauteur du plan déployé = largeur
-x 1,15. Vue d'ensemble : 4 constellations par ligne, première rangée au-dessus de .tabbar à
-l'arrivée, chapeau et lien Devpedia après le plan, rotation sans rechargement, bureau bas
-inchangé. Mouvement réel ; mesures en coordonnées de la fenêtre, après tout défilement
-automatique et sans en provoquer. Gestes et sondes : skills-focus-probe.js, skills-probe.js. */
+x 1,15. Vue d'ensemble : 4 constellations par ligne sur toute la largeur dès 700 px, première
+rangée au-dessus de .tabbar à l'arrivée, chapeau et lien Devpedia après le plan, rotation et
+redimensionnement sans rechargement, bureau bas inchangé. Mouvement réel ; mesures en
+coordonnées de la fenêtre, après tout défilement automatique et sans en provoquer. Gestes et
+sondes : skills-focus-probe.js, skills-probe.js. */
 import { goTo, makeStorage, openSite, settle, waitStatus } from './harness.js';
 import { test } from './runner.js';
 import { curStar, deploy, isDeployed, leave, uncaught } from './skills-focus-probe.js';
@@ -19,6 +20,9 @@ const SIZES = [
 ];
 const PORTRAIT = { width: 390, height: 844 };
 const LOW_DESK = { width: 1280, height: 420 };
+const SMALL_WIDE = { width: 740, height: 340 };
+const SPREAD_MIN = 700; // px (43.75em) : largeur à partir de laquelle les colonnes s'écartent
+const SPREAD_TOLERANCE = 2; // px
 const PHONE_RATIO = 1.15; // hauteur du plan déployé en largeurs (checklist §5, 880 px)
 const DIVE_MS = 1000 + 950; // déploiement puis plongée (README.md, groupe competences)
 const EXIT_MS = 1200; // retour à la vue d'ensemble
@@ -141,10 +145,32 @@ function orderProblems(site, columns, flat) {
   return problems;
 }
 
+/**
+ * Colonnes réparties sur la largeur du plan dès `SPREAD_MIN`, jointives et centrées en
+ * dessous ; la taille des cellules vient de la seule hauteur du plan.
+ */
+function spreadProblems(site) {
+  const plan = parts(site).svg.getBoundingClientRect();
+  const cells = groupEls(site).slice(0, 4)
+    .map((group) => group.querySelector('rect.cell').getBoundingClientRect());
+  const { width, height } = cells[0];
+  const problems = [];
+  if (Math.abs(height - plan.height / 2) > SPREAD_TOLERANCE)
+    problems.push(`rangée de ${px(height)} px pour un plan de ${px(plan.height)} px`);
+  const pitch = site.win.innerWidth >= SPREAD_MIN ? plan.width / 4 : width;
+  cells.forEach((cell, k) => {
+    const found = cell.x + cell.width / 2;
+    const wanted = plan.x + plan.width / 2 + (k - 1.5) * pitch;
+    if (Math.abs(found - wanted) > SPREAD_TOLERANCE)
+      problems.push(`colonne ${k + 1} centrée à ${px(found)} au lieu de ${px(wanted)}`);
+  });
+  return problems;
+}
+
 /** Problèmes de la vue d'ensemble à l'arrivée, sans défiler (paysage de téléphone). */
 function arrivalProblems(site) {
   const { win, doc } = site;
-  const problems = orderProblems(site, 4, true);
+  const problems = [...orderProblems(site, 4, true), ...spreadProblems(site)];
   const bar = doc.querySelector('nav.tabbar').getBoundingClientRect();
   const top = parseFloat(win.getComputedStyle(doc.documentElement)
     .getPropertyValue('--bar-h'));
@@ -254,6 +280,42 @@ async function runRotation() {
   });
 }
 
+/** Cas 6 : redimensionnements au repos et plan déployé, écart des colonnes mis à jour. */
+async function runResize() {
+  const [flat, narrow] = SIZES;
+  const ctx = { group: GROUP, section: 'skills', width: flat.width, lang: 'fr' };
+  await test(ctx, 'redimensionnement au repos : écart des colonnes mis à jour', async () => {
+    const site = await openAt(flat);
+    try {
+      await rest(site);
+      const problems = [];
+      for (const size of [SMALL_WIDE, narrow, flat]) {
+        await rotate(site, size);
+        problems.push(...spreadProblems(site));
+      }
+      return [...problems, ...uncaught(site)];
+    } finally {
+      site.close();
+    }
+  });
+  await test(ctx, 'redimensionnement plan déployé : écart suivi au retour', async () => {
+    const site = await openAt(flat);
+    try {
+      await touchLanguages(site);
+      await rotate(site, SMALL_WIDE);
+      const problems = isDeployed(site) ? [] : ['déploiement perdu'];
+      await leave(site, (await skillsData()).fr);
+      await sleep(EXIT_MS + MARGIN_MS);
+      await rest(site);
+      site.win.scrollTo(0, 0);
+      await sleep(MARGIN_MS);
+      return [...problems, ...arrivalProblems(site), ...uncaught(site)];
+    } finally {
+      site.close();
+    }
+  });
+}
+
 /** Cas 5 : une fenêtre de bureau basse et large ne change rien. */
 async function runLowDesktop() {
   const ctx = { group: GROUP, section: 'skills', width: LOW_DESK.width, lang: 'fr' };
@@ -275,7 +337,8 @@ async function runLowDesktop() {
 export async function runSkillsLandscape() {
   for (const size of SIZES) await runLandscape(size);
   await runPortrait();
-  for (const size of SIZES) await runOverview(size);
+  for (const size of [...SIZES, SMALL_WIDE]) await runOverview(size);
   await runRotation();
+  await runResize();
   await runLowDesktop();
 }
