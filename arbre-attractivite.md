@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 13/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 12/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : M7 ; session arrêtée le 25/12/2026 à la demande de Louis ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : M8 (M7 en cours) ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -25,7 +25,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [ ] M4 captures des projets en terminal ; dépend de M1
   - [x] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
   - [x] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
-  - [ ] M7 builder : section « Illustrations » des fiches ; dépend de M6
+  - [~] M7 builder : section « Illustrations » des fiches ; dépend de M6
   - [ ] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
   - [ ] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8
 - Accès rapide (contact en clair, liens des dépôts)
