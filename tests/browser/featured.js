@@ -190,7 +190,7 @@ async function runOpen(width) {
 }
 
 const STATE_CASES = [
-  'sans média : « Capture à venir », pas de button.zoom ; avec médias : button.zoom',
+  'sans média : « Illustrations à venir », pas de button.zoom ; avec médias : button.zoom',
   'featured absent : pas de bloc (présent avec featured)',
 ];
 

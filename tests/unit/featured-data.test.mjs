@@ -6,24 +6,25 @@ Lancer : node --test (depuis la racine du dépôt).
 */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { readLocale, ROOT } from '../helpers.mjs';
 
 const LANGS = ['fr', 'en'];
 const FEATURED = ['devpedia', 'wiki', 'transcendence'];
+const WITH_MEDIA = ['devpedia', 'wiki']; // projets phares qui montrent déjà un média
 const MAX_BYTES = 5 * 1024 * 1024;
 const HOME_TEXTS = {
   fr: {
     title: 'Projets phares',
     open: 'Voir la fiche',
-    soon: 'Capture à venir',
+    soon: 'Illustrations à venir',
     zoom: 'Agrandir : {title}',
   },
   en: {
     title: 'Featured projects',
     open: 'View project',
-    soon: 'Screenshot coming soon',
+    soon: 'Illustrations coming soon',
     zoom: 'Enlarge: {title}',
   },
 };
@@ -80,6 +81,25 @@ function mediaProblems(media, id) {
   return problems;
 }
 
+/**
+ * Numéros des lignes où un même objet du texte JSON répète la clé "media" : JSON.parse ne
+ * garde que la dernière, sans rien signaler.
+ */
+function duplicateMediaLines(text) {
+  const open = []; // un booléen par objet ouvert : "media" déjà vue
+  const lines = [];
+  for (const match of text.matchAll(/"((?:[^"\\]|\\.)*)"(\s*:)?|[{}]/g)) {
+    const [token, key, colon] = match;
+    if (token === '{') open.push(false);
+    else if (token === '}') open.pop();
+    else if (colon && key === 'media') {
+      if (open.at(-1)) lines.push(text.slice(0, match.index).split('\n').length);
+      open[open.length - 1] = true;
+    }
+  }
+  return lines;
+}
+
 /** Fichiers d'un dossier, sous-dossiers compris. */
 const filesUnder = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
   const path = join(dir, entry.name);
@@ -111,6 +131,18 @@ describe('projets phares : données', () => {
           .map((problem) => `${project.id}.media[${i}] : ${problem}`));
       });
       assert.deepEqual(problems, [], `data/${lang}.json :\n${problems.join('\n')}`);
+    });
+
+    test(`${lang} : devpedia et wiki ont au moins un média`, () => {
+      const projects = projectsOf(lang);
+      const bare = WITH_MEDIA
+        .filter((id) => !projects.find((p) => p.id === id)?.media?.length);
+      assert.deepEqual(bare, [], `data/${lang}.json : sans média : ${bare.join(', ')}`);
+    });
+
+    test(`${lang} : aucune clé media en double dans un projet (texte brut)`, () => {
+      const lines = duplicateMediaLines(readFileSync(join(ROOT, `data/${lang}.json`), 'utf8'));
+      assert.deepEqual(lines, [], `data/${lang}.json : media en double, ligne(s) ${lines}`);
     });
   }
 

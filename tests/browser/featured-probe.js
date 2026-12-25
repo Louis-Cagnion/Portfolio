@@ -24,13 +24,13 @@ export const HOME_TEXTS = {
   fr: {
     title: 'Projets phares',
     open: 'Voir la fiche',
-    soon: 'Capture à venir',
+    soon: 'Illustrations à venir',
     zoom: 'Agrandir : {title}',
   },
   en: {
     title: 'Featured projects',
     open: 'View project',
-    soon: 'Screenshot coming soon',
+    soon: 'Illustrations coming soon',
     zoom: 'Enlarge: {title}',
   },
 };

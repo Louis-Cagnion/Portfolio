@@ -1,11 +1,12 @@
 /* Repère de l'accueil qui s'efface (S5). Contrat fixé par le moniteur (plan.md, Critères S5
 « repère qui s'efface » ; checklist §6, mouvement réduit ; §6, animation: none ;
 checklist §7, Entrée) :
-- a.cue#cue[href="#dossier"] : opacité 1, visible, sans .gone en haut de l'accueil ; la flèche
+- a.cue#cue[href="#featured"] (projets phares présents ; sans eux, home.js) : opacité 1,
+  visible, sans .gone en haut de l'accueil ; la flèche
   tourne en boucle (animation cue 2s infinite) ;
-- clic ou Entrée : #dossier à l'écran (défilement fluide, immédiat sous mouvement réduit),
-  accueil toujours affiché, aucun html[data-warp] ;
-- .gone (opacity 0, visibility hidden) posée quand #dossier entre dans la zone
+- clic ou Entrée : #featured à l'écran (défilement fluide, immédiat sous mouvement réduit),
+  focus sur son h2, accueil toujours affiché, aucun html[data-warp] ;
+- .gone (opacity 0, visibility hidden) posée quand #featured entre dans la zone
   de rootMargin '0px 0px -15% 0px', retirée en remontant ;
 - mouvement réduit : aucune animation du repère ne tourne (checklist §6, animation: none).
 Limites du banc : Entrée est jouée par un keydown synthétique, puis par le clic que le
@@ -25,20 +26,21 @@ import {
 } from './home.js';
 import { expectEqual, skip, test } from './runner.js';
 
-const SHARES = { below: 1.05, inside: 0.4 }; // haut du dossier / hauteur
+const TARGET = '#featured'; // bloc visé par le repère quand les projets phares existent
+const SHARES = { below: 1.05, inside: 0.4 }; // haut de la cible / hauteur
 const SETTLE_MS = 600; // marge laissée à l'observateur et à la transition de 0.4 s
-const SCROLL_MS = 4000; // défilement fluide jusqu'au dossier
+const SCROLL_MS = 4000; // défilement fluide jusqu'à la cible
 const IMMEDIATE_MS = 250; // défilement « immédiat » sous mouvement réduit
 const FADE_MS = 2000; // fondu du repère
 const OBSERVER_MARGIN = 0.15; // rootMargin '0px 0px -15% 0px'
 
 // ---------- Repère ----------
 
-/** Le haut du dossier est dans la zone que l'observateur du repère surveille. */
-function dossierShown(site) {
-  const dossier = find(site, '#dossier');
-  if (!dossier || !isVisible(dossier)) return false;
-  const top = dossier.getBoundingClientRect().top;
+/** Le haut de la cible est dans la zone que l'observateur du repère surveille. */
+function targetShown(site) {
+  const target = find(site, TARGET);
+  if (!target || !isVisible(target)) return false;
+  const top = target.getBoundingClientRect().top;
   return top >= -TOLERANCE && top < site.win.innerHeight * (1 - OBSERVER_MARGIN);
 }
 
@@ -46,16 +48,16 @@ const cueState = (site) => {
   const cue = cueOf(site);
   if (!cue) return 'a#cue absent';
   const style = site.win.getComputedStyle(cue);
-  const top = find(site, '#dossier')?.getBoundingClientRect().top;
+  const top = find(site, TARGET)?.getBoundingClientRect().top;
   return `a#cue${cue.classList.contains('gone') ? '.gone' : ''} opacité ${style.opacity}, ` +
-    `visibility ${style.visibility}, haut du dossier ${top?.toFixed(0)} px, ` +
+    `visibility ${style.visibility}, haut de la cible ${top?.toFixed(0)} px, ` +
     `scrollY ${site.win.scrollY.toFixed(0)}`;
 };
 
-/** Défile à la position instantanée où le haut du dossier est à `share` de la hauteur. */
-async function placeDossier(site, share) {
-  const dossier = find(site, '#dossier');
-  const top = dossier.getBoundingClientRect().top + site.win.scrollY;
+/** Défile à la position instantanée où le haut de la cible est à `share` de la hauteur. */
+async function placeTarget(site, share) {
+  const target = find(site, TARGET);
+  const top = target.getBoundingClientRect().top + site.win.scrollY;
   site.win.scrollTo({ top: top - site.win.innerHeight * share, behavior: 'instant' });
   await sleep(SETTLE_MS);
 }
@@ -86,7 +88,7 @@ async function goneProblems(site) {
     await waitFor(
       () => cue.classList.contains('gone'),
       FADE_MS,
-      'a#cue.gone après l\'arrivée du dossier',
+      'a#cue.gone après l\'arrivée de la cible',
       () => cueState(site),
     );
     await waitFor(
@@ -104,7 +106,7 @@ async function goneProblems(site) {
   return [];
 }
 
-/** Activation du repère : #dossier à l'écran, repère effacé, aucun saut, accueil affiché. */
+/** Activation du repère : cible à l'écran, focus sur son h2, effacé, aucun saut, accueil. */
 async function activationProblems(site, trigger, { immediate }) {
   if (!cueOf(site)) return ['a#cue absent : activation impossible'];
   await scrollTop(site);
@@ -113,23 +115,26 @@ async function activationProblems(site, trigger, { immediate }) {
   const problems = [];
   if (immediate) {
     await sleep(IMMEDIATE_MS);
-    if (!dossierShown(site))
+    if (!targetShown(site))
       problems.push(
-        `${IMMEDIATE_MS} ms après l'activation sous mouvement réduit, #dossier n'est pas ` +
+        `${IMMEDIATE_MS} ms après l'activation sous mouvement réduit, ${TARGET} n'est pas ` +
           `à l'écran (${cueState(site)})`,
       );
   } else {
     try {
       await waitFor(
-        () => dossierShown(site),
+        () => targetShown(site),
         SCROLL_MS,
-        '#dossier à l\'écran après l\'activation du repère',
+        `${TARGET} à l'écran après l'activation du repère`,
         () => cueState(site),
       );
     } catch (error) {
       problems.push(error.message);
     }
   }
+  const title = find(site, `${TARGET} h2`);
+  if (!title || site.doc.activeElement !== title)
+    problems.push(`focus sur ${describe(site.doc.activeElement)} au lieu de ${TARGET} h2`);
   const warps = site.warps.slice(mark);
   if (warps.length) problems.push(`html[data-warp] posé (${warps.join(', ')}) par le repère`);
   const views = activeViews(site).map((view) => `#${view.id}`);
@@ -188,9 +193,9 @@ const CUE_CASES = {
   rest: 'repère : opacité 1, visible, sans .gone en haut de l\'accueil',
   focus: 'repère : lien natif focalisable au clavier',
   loop: 'repère : la flèche tourne en boucle (animation cue 2s infinite)',
-  margin: 'repère : .gone absente dossier hors écran, posée dossier à l\'écran',
-  click: 'repère : clic amène #dossier à l\'écran, sans saut, puis .gone',
-  enter: 'repère : Entrée amène #dossier à l\'écran, sans saut, puis .gone',
+  margin: 'repère : .gone absente cible hors écran, posée cible à l\'écran',
+  click: 'repère : clic amène #featured à l\'écran, sans saut, puis .gone',
+  enter: 'repère : Entrée amène #featured à l\'écran, sans saut, puis .gone',
   back: 'repère : retiré de .gone en remontant, opacité 1',
   reduceClick: 'mouvement réduit : clic sur le repère, défilement immédiat, sans saut',
   reduceEnter: 'mouvement réduit : Entrée sur le repère, défilement immédiat, sans saut',
@@ -256,12 +261,12 @@ async function runAnimatedCue(site, ctx) {
   });
   await test(ctx, CUE_CASES.margin, async () => {
     const cue = cueOf(site);
-    if (!cue || !find(site, '#dossier')) return ['a#cue ou #dossier absent'];
+    if (!cue || !find(site, TARGET)) return [`a#cue ou ${TARGET} absent`];
     const problems = [];
-    await placeDossier(site, SHARES.below);
+    await placeTarget(site, SHARES.below);
     if (cue.classList.contains('gone'))
-      problems.push(`a#cue.gone alors que #dossier est sous l'écran (${cueState(site)})`);
-    await placeDossier(site, SHARES.inside);
+      problems.push(`a#cue.gone alors que ${TARGET} est sous l'écran (${cueState(site)})`);
+    await placeTarget(site, SHARES.inside);
     return [...problems, ...await goneProblems(site)];
   });
   await test(ctx, CUE_CASES.click, () => activationProblems(
@@ -276,8 +281,8 @@ async function runAnimatedCue(site, ctx) {
   ));
   await test(ctx, CUE_CASES.back, async () => {
     const cue = cueOf(site);
-    if (!cue || !find(site, '#dossier')) return ['a#cue ou #dossier absent'];
-    await placeDossier(site, SHARES.inside);
+    if (!cue || !find(site, TARGET)) return [`a#cue ou ${TARGET} absent`];
+    await placeTarget(site, SHARES.inside);
     if (!cue.classList.contains('gone'))
       return [`non joué : repère non effacé (${cueState(site)})`];
     await scrollTop(site);

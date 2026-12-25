@@ -3,12 +3,13 @@
 - structure : #home > .hero
   [div (p.mission, h1, p.pitch, div.ctas > button.btn.primary[data-go=projects] et
   button.btn[data-go=contact]), aside.hud.telemetry (h3, dl.rows > div > dt + dd)], puis
-  a.cue#cue[href="#dossier"] avec un span[aria-hidden=true], puis section.dossier#dossier
+  a.cue#cue[href="#featured"] avec un span[aria-hidden=true], section#featured, puis
+  section.dossier#dossier
   (p.kicker, h2, dl.hud.dossier-body > div > dt + dd) ; css/home.css chargé ;
 - textes (data/fr.json:31-62, data/en.json) : home.mission, name, pitch, ctas, telemetry.title,
   telemetry.rows[] ({label, value, live}), dossier.kicker, title, entries[] ({label, html}) ;
-  une seule dd.live, celle de la ligne live: true ; le repère affiche home.dossier.kicker
-  (aucune clé propre, la maquette donne le texte du kicker).
+  une seule dd.live, celle de la ligne live: true ; le repère affiche home.featured.title
+  et vise #featured ; sans projects.featured, home.dossier.kicker et #dossier (plan.md, A1).
 Limites du banc : le repère et Entrée se jugent dans cue.js ; mise en page : constantes
 WIDE_MIN à ARROW ; mouvement réduit : le bouchon matchMedia n'atteint pas le CSS, la règle
 est lue dans le CSSOM. */
@@ -91,12 +92,12 @@ export async function openHome(width, { lang = 'fr', reduce = false, fetch } = {
   return site;
 }
 
-/** Faux fetch qui sert les vrais fichiers de données, `home` modifié par `edit(home)`. */
+/** Faux fetch qui sert les vrais fichiers de données, modifiés par `edit(home, data)`. */
 function editedFetch(edit) {
   return makeFetch(async ({ lang, site }) => {
     if (!lang) return response(site, 'introuvable', 404);
     const data = JSON.parse(await readText(`data/${lang}.json`));
-    edit(data.home, lang);
+    edit(data.home, data);
     return response(site, JSON.stringify(data));
   });
 }
@@ -161,8 +162,8 @@ function structureProblems(site) {
     ...childrenProblems('aside.telemetry', telemetry, ['h3', 'dl.rows']),
     ...pairsProblems('dl.rows', rows),
     ...childrenProblems('a#cue', cue, ['span[aria-hidden="true"]']),
-    ...(cue && cue.getAttribute('href') !== '#dossier'
-      ? [`a#cue[href] vaut ${JSON.stringify(cue.getAttribute('href'))} au lieu de "#dossier"`]
+    ...(cue && cue.getAttribute('href') !== '#featured'
+      ? [`a#cue[href] vaut ${JSON.stringify(cue.getAttribute('href'))} au lieu de "#featured"`]
       : []),
     ...(cue?.firstElementChild && cue.firstElementChild.textContent !== ARROW
       ? [`#cue span : ${JSON.stringify(cue.firstElementChild.textContent)} pour ${ARROW}`]
@@ -197,6 +198,12 @@ function piecesProblems(site) {
 
 // ---------- Textes ----------
 
+/** Texte propre du repère, sans sa flèche. */
+const cueText = (cue) => normalize([...cue.childNodes]
+  .filter((node) => node.nodeType === Node.TEXT_NODE)
+  .map((node) => node.data)
+  .join(''));
+
 /** Textes de #home pour la langue `lang`, tirés de home.* des données de cette langue. */
 async function textProblems(site, lang) {
   const { home } = (await languageTexts()).data[lang];
@@ -224,9 +231,8 @@ async function textProblems(site, lang) {
   const cue = cueOf(site);
   if (!cue) problems.push('a#cue absent');
   else {
-    const own = [...cue.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE);
-    const label = normalize(own.map((node) => node.data).join(''));
-    expectEqual(problems, 'texte de a#cue (home.dossier.kicker)', label, home.dossier.kicker);
+    const label = 'texte de a#cue (home.featured.title)';
+    expectEqual(problems, label, cueText(cue), home.featured.title);
   }
   same('home.dossier.kicker', '#dossier .kicker', home.dossier.kicker);
   same('home.dossier.title', '#dossier h2', home.dossier.title);
@@ -455,12 +461,24 @@ const EDITED_CASES = [
   'données modifiées : la dd.live suit la ligne live: true (première ligne)',
   'données modifiées : aucune ligne live, aucune .live',
   'mot de 70 lettres dans le dossier à 320 px : aucun débordement',
+  'données sans projects.featured : le repère nomme le dossier et le vise',
 ];
 
-/** Cas limites des données : drapeau `live` déplacé ou absent, mot long sans espace. */
+/** Sans projet phare : repère vers #dossier, libellé du kicker du dossier. */
+async function dossierCueProblems(site) {
+  const { home } = (await languageTexts()).data.fr; // la page est en français
+  const cue = cueOf(site);
+  if (!cue) return ['a#cue absent'];
+  const problems = [];
+  expectEqual(problems, 'a#cue[href]', cue.getAttribute('href'), '#dossier');
+  expectEqual(problems, 'texte de a#cue', cueText(cue), normalize(home.dossier.kicker));
+  return problems;
+}
+
+/** Cas limites des données : `live` déplacé ou absent, mot long, aucun projet phare. */
 async function runEdited() {
   const ctx = { group: GROUP, width: 320, lang: 'fr', section: 'home' };
-  const [moved, none, longWord] = EDITED_CASES;
+  const [moved, none, longWord, unfeatured] = EDITED_CASES;
   const setLive = (home, index) => {
     home.telemetry.rows.forEach((row, at) => {
       row.live = at === index;
@@ -472,14 +490,16 @@ async function runEdited() {
       home.dossier.entries[0].html = `${LONG_WORD} ${home.dossier.entries[0].html}`;
     }],
     [none, (home) => setLive(home, -1)],
+    [unfeatured, (home, data) => delete data.projects.featured, dossierCueProblems],
   ];
-  for (const [name, edit] of edits) {
+  const liveCheck = (site, home) => liveProblems(site, home.telemetry.rows);
+  for (const [name, edit, check = liveCheck] of edits) {
     let home = null;
     let site;
     try {
-      site = await openHome(320, { fetch: editedFetch((data) => {
-        edit(data);
-        home = data;
+      site = await openHome(320, { fetch: editedFetch((edited, data) => {
+        edit(edited, data);
+        home = edited;
       }) });
     } catch (error) {
       const lost = name === moved ? [moved, longWord] : [name];
@@ -487,7 +507,7 @@ async function runEdited() {
       continue;
     }
     try {
-      await test(ctx, name, () => liveProblems(site, home.telemetry.rows));
+      await test(ctx, name, () => check(site, home));
       if (name === moved) await test(ctx, longWord, () => overflowOfHome(site));
     } finally {
       site.close();

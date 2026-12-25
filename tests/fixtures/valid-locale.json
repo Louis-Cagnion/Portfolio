@@ -18,6 +18,12 @@
     },
     "unavailable": {
       "title": "Indisponible", "message": "Pas encore de contenu", "home": "Accueil"
+    },
+    "viewer": {
+      "close": "Fermer", "zoomIn": "Zoomer", "zoomOut": "Dézoomer",
+      "previous": "Média précédent", "next": "Média suivant",
+      "position": "{current} sur {total}", "imageMissing": "Image indisponible",
+      "videoMissing": "Vidéo indisponible"
     }
   },
   "home": {
@@ -32,6 +38,10 @@
         { "label": "Tronc commun", "value": "Terminé en 18 mois", "live": false },
         { "label": "Position actuelle", "value": "Groupe Tressol-Chabrier", "live": true }
       ]
+    },
+    "featured": {
+      "title": "Projets phares", "open": "Voir la fiche", "soon": "Illustrations à venir",
+      "zoom": "Agrandir : {title}"
     },
     "dossier": {
       "kicker": "Dossier du pilote",

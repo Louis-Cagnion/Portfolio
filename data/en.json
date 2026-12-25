@@ -33,6 +33,16 @@
       "title": "Content unavailable",
       "message": "This sector hasn't been charted yet, the pilot hasn't found hyperspace mode yet. Come back later.",
       "home": "Back to home"
+    },
+    "viewer": {
+      "close": "Close",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "previous": "Previous media",
+      "next": "Next media",
+      "position": "{current} of {total}",
+      "imageMissing": "Image unavailable",
+      "videoMissing": "Video unavailable"
     }
   },
   "home": {
@@ -53,6 +63,12 @@
         { "label": "Next stage", "value": "RNCP level 7 in AI, 1-year work-study", "live": false },
         { "label": "Destination", "value": "AI research", "live": false }
       ]
+    },
+    "featured": {
+      "title": "Featured projects",
+      "open": "View project",
+      "soon": "Illustrations coming soon",
+      "zoom": "Enlarge: {title}"
     },
     "dossier": {
       "kicker": "Pilot file",
@@ -579,6 +595,7 @@
   },
   "projects": {
     "title": "My projects",
+    "featured": ["devpedia", "wiki", "transcendence"],
     "lede": "Five star systems, one per world: each orbiting planet is a project. Select a system to fly closer, then a planet to open its project.",
     "back": "All systems",
     "count": "{n} projects",
@@ -822,7 +839,23 @@
                 "href": "https://louis-cagnion.github.io/Heartopia_map_tracking/"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/wiki/wiki.webp",
+                "alt": "Interactive map of the Heartopia Wiki: weather and time filters on the left, island with its places and wildlife dots"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/wiki/wiki-fauna.webp",
+                "alt": "Collected wildlife tab: fish sorted by level, each with a checkbox"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/wiki/wiki-recipes.webp",
+                "alt": "Recipes tab: search field, list of recipes and ranking tabs by profit and by energy"
+              }
+            ]
           },
           {
             "id": "devpedia",
@@ -850,7 +883,23 @@
                 "href": "https://louis-cagnion.github.io/Devpedia/"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/devpedia/devpedia.webp",
+                "alt": "Devpedia home page: the twelve categories on the left, the introduction of the site and a \"Where to start?\" table"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/devpedia/devpedia-chapter.webp",
+                "alt": "Chapter \"What does a computer execute?\": chapter tree on the left, text and example in the middle, page outline on the right"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/devpedia/devpedia-graph.webp",
+                "alt": "Knowledge graph: the list of the 490 chapters by category and their linked dots, grouped by colour"
+              }
+            ]
           },
           {
             "id": "codewars",

@@ -1,0 +1,272 @@
+/*
+Bloc « Projets phares » de l'accueil (js/sections/featured.js) : au-dessus de 55em une vedette
+à gauche et deux petits panneaux à droite, en dessous trois panneaux empilés de même forme.
+Hublot : porthole.css ; .hud et .btn : layout.css.
+*/
+
+.featured h2 {
+  overflow-wrap: break-word;
+}
+
+.featured-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.featured .project,
+.featured .heading {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.featured .project {
+  padding: 16px;
+}
+
+.featured h3 {
+  margin: 4px 0 0;
+  font: 400 min(1.1rem, 6.2vw) / 1.35 var(--display);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.featured .summary {
+  margin: 0;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.featured .tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featured .tags li {
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  font: 400 0.8rem var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.featured .open {
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: auto;
+}
+
+/* Repère de l'accueil : cible de 44 px au doigt. */
+@media (pointer: coarse) {
+  #cue {
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+/* ───── Hublot : la capture dans le cadre de porthole.css ───── */
+.featured .porthole {
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.featured .glass {
+  aspect-ratio: 16 / 10;
+}
+
+/* Bouton d'agrandissement : capture entière, anneau de focus à l'intérieur de la vitre. */
+.featured .zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: zoom-in;
+}
+
+.featured .zoom:focus-visible {
+  outline-offset: -5px;
+}
+
+.featured .zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.featured .zoom-mark {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-width: 28px;
+  height: 28px;
+  padding-inline: 6px;
+  font: 500 0.8rem var(--mono);
+  border: 1px solid var(--accent-edge);
+  border-radius: var(--radius-pill);
+  background: var(--label-bg);
+  color: var(--text);
+  pointer-events: none;
+}
+
+.featured .zoom-mark path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .featured .zoom:hover .zoom-mark {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+/* Sans média, ou capture introuvable : le texte au centre de la vitre. */
+.featured .soon,
+.featured .missing {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: 8px;
+  color: var(--dim);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ───── Au-dessus de 55em : vedette à gauche, deux petits panneaux empilés à droite ───── */
+@media (min-width: 55.0625em) {
+  .featured-list {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .featured .project:first-child {
+    grid-row: 1 / span 2;
+    padding: 22px;
+  }
+
+  .featured .project:first-child h3 {
+    font-size: min(1.45rem, 2.4vw);
+  }
+
+  .featured .project:first-child .summary {
+    font-size: 1.12rem;
+  }
+
+  .featured .project:not(:first-child) {
+    container-type: inline-size;
+  }
+
+  /* Petit panneau : vignette et titre côte à côte dès qu'il est assez large. */
+  @container (min-width: 22em) {
+    .featured .heading {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .featured .heading .porthole {
+      flex: 0 0 42%;
+      align-self: center;
+      padding: 7px;
+      border-radius: 20px;
+    }
+
+    .featured .heading .glass {
+      border-radius: 12px;
+    }
+
+    .featured .heading h3 {
+      flex: 1 1 0;
+      min-width: 0;
+      font-size: 0.95rem;
+    }
+
+    .featured .heading .soon {
+      font-size: 0.8rem;
+    }
+  }
+}
+
+/* ───── Paysage de téléphone : capture à gauche, un projet entier au-dessus de la barre ── */
+@media (orientation: landscape) and (max-height: 500px) {
+  .featured h2 {
+    margin: 16px 0 4px;
+  }
+
+  .featured-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured .project,
+  .featured .project:first-child {
+    display: grid;
+    grid-row: auto;
+    grid-template-columns: 27% minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 4px 16px;
+    padding: 8px 12px;
+    container-type: normal;
+  }
+
+  .featured .heading {
+    display: contents;
+  }
+
+  .featured .project .porthole {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-self: center;
+    padding: 7px;
+    border-radius: 20px;
+  }
+
+  .featured .project .glass {
+    border-radius: 12px;
+  }
+
+  .featured .project > :not(.porthole, .heading),
+  .featured .project h3 {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
+  .featured .project h3 {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .featured .project .summary {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .featured .project .open {
+    justify-self: start;
+    margin: 0;
+    padding-block: 8px;
+  }
+}

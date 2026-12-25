@@ -1,13 +1,14 @@
 /*
-Accueil : mission, nom, accroche, appels à l'action, télémétrie, repère « Dossier du pilote »
-qui s'efface à l'arrivée du dossier, puis dossier du pilote. Structure de la maquette ;
-mise en page dans css/home.css.
+Accueil : mission, nom, accroche, appels à l'action, télémétrie, repère, projets phares
+(featured.js), puis dossier du pilote. Le repère vise le bloc qui suit (projets phares, à
+défaut le dossier) et s'efface à son arrivée. Mise en page dans css/home.css.
 */
 import { el, setRich } from '../core/dom.js';
 import { scrollBehavior } from '../core/motion.js';
 import { opensElsewhere } from '../core/router.js';
+import { createFeatured } from './featured.js';
 
-const CUE_ZONE = '0px 0px -15% 0px'; // le repère s'efface quand le dossier passe ce seuil
+const CUE_ZONE = '0px 0px -15% 0px'; // le repère s'efface quand sa cible passe ce seuil
 const ARROW = '↓';
 
 /**
@@ -36,29 +37,30 @@ function dossierRow(entry, index) {
 }
 
 /**
- * @brief Fait défiler la page jusqu'au dossier, en douceur sauf sous mouvement réduit.
+ * @brief Fait défiler la page jusqu'à la cible du repère, en douceur sauf sous mouvement
+ *   réduit.
  *
- * Le repère s'efface à l'arrivée du dossier : le focus passe au titre du dossier, sans
- * défilement, pour que l'utilisateur au clavier garde sa place. Un clic qui ouvre le lien à
- * part (touche de modification, bouton autre que le principal), ou pendant un saut, est
- * laissé au navigateur : le routeur termine le saut puis amène l'ancre.
+ * Le repère s'efface à l'arrivée de la cible : le focus passe à son titre, sans défilement,
+ * pour que l'utilisateur au clavier garde sa place. Un clic qui ouvre le lien à part
+ * (touche de modification, bouton autre que le principal), ou pendant un saut, est laissé au
+ * navigateur : le routeur termine le saut puis amène l'ancre.
  *
- * @param {HTMLElement} dossier section du dossier du pilote
- * @param {HTMLElement} title titre h2 du dossier (tabindex="-1"), reçoit le focus
+ * @param {{ section: HTMLElement, title: HTMLElement }} target bloc visé et son h2
+ *   (tabindex="-1")
  * @param {MouseEvent} event activation du repère (le lien natif est remplacé, sans changer le
  *   hash, sauf si opensElsewhere ou un saut en cours le réserve au navigateur)
  */
-function scrollToDossier(dossier, title, event) {
+function scrollToTarget({ section, title }, event) {
   if (opensElsewhere(event) || document.documentElement.hasAttribute('data-warp')) return;
   event.preventDefault();
-  dossier.scrollIntoView({ behavior: scrollBehavior() });
+  section.scrollIntoView({ behavior: scrollBehavior() });
   title.focus({ preventScroll: true });
 }
 
 /**
  * @brief Monte l'accueil : structure construite une fois, insérée d'un bloc.
  *
- * Le repère porte .gone quand le dossier est entré dans la zone CUE_ZONE de l'écran.
+ * Le repère porte .gone quand sa cible est entrée dans la zone CUE_ZONE de l'écran.
  *
  * @param {HTMLElement} root section.view#home
  *
@@ -92,14 +94,32 @@ export function mount(root) {
   const title = el('h2', { tabindex: '-1' });
   const entries = el('dl', { class: 'hud dossier-body' });
   const dossier = el('section', { class: 'dossier', id: 'dossier' }, kicker, title, entries);
-  cue.addEventListener('click', (event) => scrollToDossier(dossier, title, event));
+  const featured = createFeatured();
+  const pilot = { section: dossier, title };
+  let target = pilot;
+  cue.addEventListener('click', (event) => scrollToTarget(target, event));
   const watcher = new IntersectionObserver(
     ([entry]) => cue.classList.toggle('gone', entry.isIntersecting),
     { rootMargin: CUE_ZONE },
   );
   watcher.observe(dossier);
-  root.append(hero, cue, dossier);
-  return ({ home }) => {
+  root.append(hero, cue, featured.section, dossier);
+
+  /* Cible du repère et son libellé : le bloc des projets phares s'il a un projet. */
+  const aimCue = (home) => {
+    const shown = !featured.section.hidden;
+    const next = shown ? featured : pilot;
+    cue.setAttribute('href', `#${next.section.id}`);
+    cueLabel.data = shown ? home.featured.title : home.dossier.kicker;
+    if (next === target) return;
+    watcher.unobserve(target.section);
+    watcher.observe(next.section);
+    target = next;
+  };
+  return (content) => {
+    const { home } = content;
+    featured.update(content);
+    aimCue(home);
     mission.textContent = home.mission;
     name.textContent = home.name;
     pitch.textContent = home.pitch;
@@ -107,7 +127,6 @@ export function mount(root) {
     toContact.textContent = home.ctas.contact;
     telemetryTitle.textContent = home.telemetry.title;
     rows.replaceChildren(...home.telemetry.rows.map(telemetryRow));
-    cueLabel.data = home.dossier.kicker;
     kicker.textContent = home.dossier.kicker;
     title.textContent = home.dossier.title;
     entries.replaceChildren(...home.dossier.entries.map(dossierRow));

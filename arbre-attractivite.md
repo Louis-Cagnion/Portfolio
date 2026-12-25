@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 8/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 10/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : P3 (en cours) ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : P5 (suite complète), puis publication sur `main` et M6 ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -13,9 +13,10 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
   - [x] P1d builder : zoom à la molette et suite d'images (demande de Louis, télé validée) ; fait par : sonnet/medium
   - [x] P2 tester : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium ; fait par : sonnet/medium (relance)
-  - [~] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2
-  - [ ] P4 analyst : revue ; dépend de P3
-  - [ ] P5 checker : suite complète et rendu ; dépend de P4
+  - Rendu du bloc validé par Louis (25/12/2026), « Illustrations à venir » à la place de « Capture à venir »
+  - [x] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2 ; fait par : sonnet/medium, anciens tests du repère repris par sonnet/low
+  - [x] P4 analyst : revue ; dépend de P3
+  - [~] P5 checker : suite complète et rendu ; dépend de P4
 - Illustrations des fiches projet (critères A3 et A4)
   - [x] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
   - [x] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium ; fait par : sonnet/medium
