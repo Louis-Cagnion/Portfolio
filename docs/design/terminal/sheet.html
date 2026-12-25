@@ -21,6 +21,8 @@
         }
     </style>
     <script type="module">
+        import { openLightbox } from '../../../js/ui/lightbox.js';
+
         const PROJECT = 'Des outils pour mes jeux';
         const WAIT_MS = 15000;
         const NAMES = {
@@ -44,7 +46,7 @@
         };
 
         /* Section « Illustrations » en forme B, avec le rendu de terminal pour média. */
-        const section = (doc) => {
+        const section = (doc, texts) => {
             const node = (tag, attributes, ...children) => {
                 const element = doc.createElement(tag);
                 for (const [name, value] of Object.entries(attributes))
@@ -52,12 +54,28 @@
                 element.append(...children);
                 return element;
             };
-            const screen = node('iframe', {
-                src: new URL(`./?variant=${variant}&v=2`, location.href).href,
-                title: NAMES[variant],
-                tabindex: '-1',
-                style: 'display:block;width:100%;aspect-ratio:16/10;border:0;'
-                    + 'pointer-events:none',
+            /* Image entière dans le hublot, sans défilement ; le détail se lit en grand. */
+            const media = {
+                type: 'image',
+                src: new URL(`./shot-${variant}.webp`, location.href).href,
+                alt: 'Sortie du calculateur de multiplicateurs de types Pokémon',
+            };
+            const image = node('img', {
+                src: media.src,
+                alt: '',
+                width: '1920',
+                height: '1200',
+                style: 'display:block;width:100%;height:auto',
+            });
+            const screen = node('button', {
+                type: 'button',
+                'aria-label': `Agrandir : ${media.alt}`,
+                style: 'display:block;width:100%;padding:0;border:0;background:none;'
+                    + 'cursor:zoom-in',
+            }, image);
+            screen.addEventListener('click', () => {
+                screen.focus();
+                openLightbox(frame.contentWindow, [media], 0, PROJECT, texts);
             });
             return node(
                 'section',
@@ -82,7 +100,9 @@
             );
             entry.click();
             await until(() => find('#sheet.open'), 'fiche non ouverte');
-            find('#sBody').before(section(site.document));
+            const reply = await fetch('../../../data/fr.json');
+            const { viewer } = (await reply.json()).ui;
+            find('#sBody').before(section(site.document, viewer));
         };
 
         frame.addEventListener('load', () => mount().catch((error) => {

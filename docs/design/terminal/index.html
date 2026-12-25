@@ -6,7 +6,7 @@
     <title>Capture en terminal</title>
     <link rel="stylesheet" href="../../../css/tokens.css">
     <style>
-        html, body { margin: 0; height: 100%; background: #05070f; }
+        html, body { box-sizing: border-box; margin: 0; height: 100%; overflow: hidden; background: #05070f; }
         body { display: grid; place-items: center; }
         .shot {
             box-sizing: border-box;
@@ -14,6 +14,7 @@
             flex-direction: column;
             width: min(100vw, 160vh);
             aspect-ratio: 16 / 10;
+            container-type: size;
             overflow: hidden;
             background: #101216;
             color: #d7dae0;
@@ -21,9 +22,9 @@
         pre {
             flex: 1;
             margin: 0;
-            padding: 2.2% 3%;
+            padding: 3% 4.5%;
             overflow: hidden;
-            font: 400 min(1.55vw, 2.48vh) / 1.32 ui-monospace, "DejaVu Sans Mono", monospace;
+            font: 400 calc(100cqh / 42) / 1.32 ui-monospace, "DejaVu Sans Mono", monospace;
         }
         .bar { display: none; }
         .bold { font-weight: 700; }
@@ -60,7 +61,6 @@
         [data-variant="b"] .bar span { margin-left: 8px; }
 
         [data-variant="c"] .shot {
-            border: 1px solid var(--accent-edge);
             background: var(--void);
             color: var(--text);
         }
