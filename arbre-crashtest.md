@@ -1,7 +1,7 @@
-# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 10/16, faites 13/16)
+# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 11/16, faites 13/16)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée, [>] reportée au pré-mortem
-En attente du choix de Louis : variante A ou B de CT-6.2, puis CT-6.3
+En cours : CT-6.3
 Moniteur : sonnet/high, réévalué à la création de l'arbre (aucun point de contrôle encore)
 
 Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commun (320 px et plus, police jusqu'à 200 %) corrigé ici, cas niche reporté dans `todo.md` (pré-mortem). Un rendu qui change doit être montré dans Chrome à Louis avant d'être appliqué. Worktrees `.claude/worktrees/<feuille>` créés depuis `redesign/space` ; ports 5510 à 5519 (agents), 5520 à 5529 (moniteur), 5530 et plus (crash-test).
@@ -29,8 +29,8 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
 
 - CT-6 [nœud] : téléphone en paysage, vue d'ensemble de Compétences : constellations trop grosses, 2 par ligne (demande de Louis du 15/11/2026 : 3 ou 4 par ligne) ; point de contrôle : 844 x 390 et 667 x 375, portrait inchangé
   - [v] CT-6.1 builder (fait par : haiku/high ; maquette `mockup-ct6.html` dans `.claude/worktrees/ct-6-1`, locale) : maquette jouable à 3 et à 4 colonnes en paysage (`PHONE_GRID` et `gridOf` de `js/sections/skills-layout.js`), à montrer à Louis dans Chrome avant le correctif ; dépend de : - ; niveau pressenti : sonnet/medium
-  - [x] CT-6.2 builder : maquette des deux lectures de la contrainte de Louis (A : première rangée visible dès l'arrivée ; B : les 8 sur un écran) ; dépend de : CT-6.1 ; niveau : haiku/high
-  - [ ] CT-6.3 fixer : appliquer au site la variante choisie, avec 4 colonnes en paysage (test rouge d'abord), grille reconstruite à la rotation (la maquette ne lit le paysage qu'au chargement) ; dépend de : CT-6.2 et choix de Louis ; niveau pressenti : haiku/high
+  - [v] CT-6.2 builder (choix de Louis le 25/12/2026 : A, première rangée visible à l'arrivée) : maquette des deux lectures de la contrainte de Louis (A : première rangée visible dès l'arrivée ; B : les 8 sur un écran) ; dépend de : CT-6.1 ; niveau : haiku/high
+  - [~] CT-6.3 fixer (sonnet/medium) : appliquer au site la variante choisie, avec 4 colonnes en paysage (test rouge d'abord), grille reconstruite à la rotation (la maquette ne lit le paysage qu'au chargement) ; dépend de : CT-6.2 et choix de Louis ; niveau pressenti : haiku/high
 
 - CT-7 [nœud] : piste du crash-test, second clic sur un soleil pendant l'entrée du zoom de Projets ; point de contrôle : la piste est confirmée (étapes rejouables) ou écartée (mesures)
   - [v] CT-7.1 tester (piste confirmée, fait par : haiku/high) : essai en lecture seule dans Chrome sans fenêtre, bureau et téléphone ; dépend de : - ; niveau pressenti : haiku/high
