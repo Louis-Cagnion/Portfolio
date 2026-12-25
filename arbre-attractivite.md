@@ -1,7 +1,7 @@
 # Arbre : Attractivité (feuilles validées 0/17, faites 14/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : M9 (M8b en cours) ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : flèches (construction), puis M9 ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -61,7 +61,9 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - M8 : 1 important (coins droits de l'agrandissement d'une image étroite) et mineurs corrigés en M8b. Restent, avec les captures (M3, M4) : `creativity_box/planets.webp` et `minishell/commands.webp` rognées à la source, `portfolio/home.webp` d'avant « Projets phares », schéma de Transcendence flou au zoom (583 x 611, à reconstruire en plus grand).
 - M8, à traiter avec la revue des « Projets phares » (`arbre-todo.md`, R2) : l'`aria-label` des hublots masque l'`alt` et « Image indisponible ».
 - Illustrations validées par Louis et publiées sur `main` le 25/12/2026 (`ee36990`).
-- [~] Flèches entre les fiches (demande de Louis du 25/12/2026) : depuis la liste, tous les projets ; depuis une planète, son système ; tests (`agent/arrows-tests`) puis construction.
-- [~] Arborescences façon VS Code des bibliothèques (demande de Louis du 25/12/2026) : Ultimate libft C et CPP, libft, ft_printf, get_next_line (`agent/libs-tree`). `LibftJavaScript` n'a pas de fiche.
-- [~] Ligne de contact : tests commités, construction en cours.
-
+- [~] Flèches entre les fiches (demande de Louis du 25/12/2026) : tests rouges fusionnés (groupe `fleches`, 27 cas, et 2 sous Node) ; construction à lancer.
+  - Demande : « soit en entier si on clique sur la liste, soit dans le systeme si on en ouvre un depuis une planete ».
+  - Contrat : `#sheet` > `div.sheet-nav` à gauche de `#close` (`div.arrows`, boutons « ← » et « → », puis `p.sheet-count`) ; noms `projects.previous` / `projects.next` (« Projet précédent » / « Projet suivant », « Previous project » / « Next project ») ; compteur `ui.viewer.position` ; suite « liste » (bouton de la liste : tous les projets) ou « système » (planète, « Voir la fiche », puce liée) ; flèche inactive aux extrémités, sans boucle ; touches ← et → ; fermeture : focus sur l'entrée de liste ou la planète du projet montré ; pas de flèches pour un seul projet ; `#close` flotte à droite : le bloc ne doit pas le repousser dessous.
+- [~] Arborescences façon VS Code (demande de Louis du 25/12/2026) : faites sur la branche locale `agent/libs-tree` (7 images, fiche « Libft JavaScript » dans « Projets perso », Node 535 et groupe `projets` 773 réussis) ; à montrer à Louis avant fusion et publication, le dépôt de LibftJavaScript étant privé. `srcs/parseHTML.js` y figure alors qu'il est inachevé ; son README annonce des aides CSS et base de données absentes du code.
+- [x] Ligne de contact : construite (`contact-ligne` 33, `paysage` 38) ; à montrer à Louis. `contact` : 62 sur 67, cinq cas exigent encore message avant disque. À 844 x 390 le disque fait 200 px et sa gravure est très petite.
+- Suite complète non rejouée après la ligne de contact et les fusions.

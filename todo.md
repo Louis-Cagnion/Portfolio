@@ -1,4 +1,4 @@
-> Consigne de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui). En cours : section « Illustrations » (feuille M7 de `arbre-attractivite.md`), puis revue, suite complète et rendu montré dans Chrome avant de publier ; ensuite ligne de contact, liens des dépôts et de LinkedIn, captures restantes, partage, liens directs, clarté de l'accueil, puis la « Refonte spatiale ». Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
+> Prochaine tâche : montrer à Louis dans Chrome les arborescences des bibliothèques et la fiche « Libft JavaScript » (branche locale `agent/libs-tree`, machine Linux, non poussée) et la ligne de contact ; mettre à jour les 5 cas du groupe `contact` (ancien ordre message puis disque) ; construire les flèches entre fiches (tests rouges fusionnés). Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
 
 ## Attractivité
 
