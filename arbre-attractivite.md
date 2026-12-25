@@ -12,7 +12,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] P1b builder : capture agrandie au clic (`lightbox.js`) ; fait par : sonnet/medium
   - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
   - [x] P1d builder : zoom à la molette et suite d'images (demande de Louis, télé validée) ; fait par : sonnet/medium
-  - [~] P2 tester : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium
+  - [ ] P2 tester (arrêté le 25/12/2026 après un gel de la machine : relance sur accord de Louis) : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium
   - [ ] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
   - [ ] P5 checker : suite complète et rendu ; dépend de P4
