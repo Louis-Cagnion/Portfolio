@@ -22,6 +22,7 @@ import {
 } from './skills-art.js';
 import { bodyScale, gridOf, layoutConstellation, walkOrder } from './skills-layout.js';
 import { ASCENT, DESCENT, placeNames, usualSpot } from './skills-names.js';
+import { placeStars as poseStars } from './skills-pose.js';
 
 const CENTER_SHIFT_Y = 14; // centre des étoiles remonté dans la cellule
 const TITLE_RISE = 22; // nom court à 22 unités du bas de la cellule
@@ -67,15 +68,17 @@ function placeStars(group, origin, center, size) {
  * @param {object[]} options.groups `skills.groups` de la langue affichée
  * @param {object} options.text `skills` de la langue affichée (`explore`)
  * @param {boolean} options.phone grille de téléphone (2 colonnes) plutôt que de bureau
+ * @param {boolean} [options.flat] téléphone en paysage bas : 4 colonnes
  *
- * @returns {{ children: SVGElement[], width: number, height: number, scale: number,
- *   groups: object[] }} nœuds à placer dans le svg (skillsDefs d'abord), taille de la grille,
- *   échelle de repos et, par constellation, `{ id, node, title, center, cell, stars }` :
+ * @returns {{ children: SVGElement[], width: number, baseWidth: number, height: number,
+ *   scale: number, groups: object[] }} nœuds à placer dans le svg (skillsDefs d'abord),
+ *   taille de la grille (`baseWidth` : largeur colonnes jointives), échelle de repos et, par
+ *   constellation, `{ id, node, title, center, cell, stars }` :
  *   `cell` est sa cellule `{ x, y, width, height }`, `stars` suit l'ordre du parcours, `{ id,
  *   name, level, x, y, element, body, hit, label }` (`name` complet, jamais lu dans `label`)
  */
-export function buildOverview({ groups, text, phone }) {
-  const grid = gridOf(groups.length, { phone });
+export function buildOverview({ groups, text, phone, flat }) {
+  const grid = gridOf(groups.length, { phone, flat });
   const size = { width: grid.cellWidth, height: grid.cellHeight };
   const scale = bodyScale({ phone, focused: false });
   const built = groups.map((group, k) => {
@@ -107,10 +110,51 @@ export function buildOverview({ groups, text, phone }) {
   return {
     children: [skillsDefs(), ...built.map((entry) => entry.node)],
     width: grid.width,
+    baseWidth: grid.width,
     height: grid.height,
     scale,
     groups: built,
   };
+}
+
+/**
+ * @brief Déplace les constellations vers les cellules d'une autre grille, sans créer de nœud
+ *   (le focus et le déploiement restent).
+ *
+ * Étoiles, astres et liens sont posés au repos ; `placeLabels` replace ensuite les noms, et
+ * une constellation déployée se recadre (`relayout` de skills-focus.js).
+ *
+ * @param {object} built résultat de buildOverview, mis à jour
+ * @param {{ cols: number, width: number, height: number }} grid résultat de gridOf
+ * @param {number} unit unités du dessin par pixel affiché
+ * @param {number} [pitch] pas des colonnes en unités, au moins la largeur d'une cellule :
+ *   chaque cellule est centrée dans sa colonne
+ */
+export function reflow(built, grid, unit, pitch = built.groups[0].cell.width) {
+  built.groups.forEach((entry, k) => {
+    const { cell, center } = entry;
+    const dx = (k % grid.cols) * pitch + (pitch - cell.width) / 2 - cell.x;
+    const dy = Math.floor(k / grid.cols) * cell.height - cell.y;
+    for (const point of [cell, center, ...entry.stars]) {
+      point.x += dx;
+      point.y += dy;
+    }
+    const frame = entry.node.querySelector('.cell');
+    frame.setAttribute('x', cell.x);
+    frame.setAttribute('y', cell.y);
+    entry.title.setAttribute('x', center.x);
+    entry.title.setAttribute('y', cell.y + cell.height - TITLE_RISE);
+    poseStars(entry, entry.stars, {
+      t: 0,
+      drop: 0,
+      scale: built.scale,
+      unit,
+      phone: true,
+    });
+  });
+  built.width = grid.cols * pitch;
+  built.baseWidth = grid.width;
+  built.height = grid.height;
 }
 
 /**
