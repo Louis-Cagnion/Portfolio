@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 7/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 8/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : P2 (relance sur accord de Louis) ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : P3 (en cours) ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -12,8 +12,8 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] P1b builder : capture agrandie au clic (`lightbox.js`) ; fait par : sonnet/medium
   - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
   - [x] P1d builder : zoom à la molette et suite d'images (demande de Louis, télé validée) ; fait par : sonnet/medium
-  - [ ] P2 tester (arrêté le 25/12/2026 après un gel de la machine : relance sur accord de Louis) : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium
-  - [ ] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2
+  - [x] P2 tester : tests rouges de A1, A2 et A4 ; dépend de : - ; niveau pressenti : sonnet/medium ; fait par : sonnet/medium (relance)
+  - [~] P3 builder : champ `featured`, bloc, `js/ui/lightbox.js` (images et vidéos) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
   - [ ] P5 checker : suite complète et rendu ; dépend de P4
 - Illustrations des fiches projet (critères A3 et A4)
@@ -48,3 +48,4 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - M5 : des textures de Cub3D reprennent des personnages sous droits (Mario, Sans, Isaac, Wall-E) : capturer avec murs, sol et ciel seuls ; la MiniLibX n'est pas sur la machine Linux.
 - Contrat fixé avant P2 : données `projects.featured` (ids, vedette d'abord), `media` d'un projet (`{type: 'image'|'video', src, alt, poster?}`, sous `assets/projects/<id>/`), `home.featured` (`title`, `open`, `soon`, `zoom`), `ui.viewer` (`close`, `zoomIn`, `zoomOut`, `previous`, `next`, `position`, `imageMissing`, `videoMissing`) ; page : `section#featured` avant `#dossier`, `article.project[data-id]`, `button.open` qui passe par `openProject` ; module `js/ui/lightbox.js`, `openLightbox(win, media, start, caption, texts)` ; textes anglais à faire relire par Louis.
 - M5 : `assets/projects/fract-ol/` et `assets/projects/cub3d/` (1920 x 1200). Recette : copie exportée dans le scratchpad, MiniLibX de 42Paris, `-Werror` retiré (ses types sont plus stricts) et deux prototypes en double supprimés de `mlx_int.h` ; Cub3D : version bonus, libft du dépôt `Ultimate_libft_C`, deux cartes écrites pour la capture ; `xvfb-run` puis `ffmpeg -f x11grab -draw_mouse 0`.
+- P2 : groupe navigateur `vitrine` (69 cas) et `tests/unit/featured-data.test.mjs` (10) ; `featured-lightbox.js` à 726 lignes (plafond 750) ; la vidéo est dans `.lightbox-stage` ; `home.featured` et `ui.viewer` doivent entrer dans `tests/fixtures/valid-locale.json` ; le repère « Dossier du pilote » doit viser le bloc, comme la maquette.
