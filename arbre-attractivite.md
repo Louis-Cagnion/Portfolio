@@ -8,7 +8,8 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 
 - Projets phares sur l'accueil
   - [x] P1 builder : 3 maquettes du bloc (`docs/design/featured/?variant=a|b|c`) ; fait par : sonnet/medium
-  - Choix de Louis (en attente) : forme du bloc et projets retenus, puis critère dans `docs/design/plan.md`
+  - Choix de Louis (25/12/2026) : forme A sur téléphone, clic sur l'image pour l'agrandir ; forme sur PC et projets retenus à confirmer, puis critère dans `docs/design/plan.md`
+  - [~] P1b builder : agrandissement de la capture au clic, dans les maquettes ; niveau : sonnet/medium
   - [ ] P2 tester : tests rouges ; dépend du critère
   - [ ] P3 builder : réalisation (champ `featured`, bloc) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
