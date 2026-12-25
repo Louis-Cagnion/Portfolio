@@ -1,10 +1,8 @@
-# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 4/12, faites 6/12)
+# Arbre : correction des bugs du crash-test de la V1 (feuilles validées 8/13, faites 10/13)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée, [>] reportée au pré-mortem
-Prochaine feuille prête : CT-6.1
+En cours : CT-6.1 et CT-7.1
 Moniteur : sonnet/high, réévalué à la création de l'arbre (aucun point de contrôle encore)
-
-Branches `agent/ct-*` et worktrees `.claude/worktrees/ct-*` locaux au PC Linux, non poussés (restent `ct-1-1` et `ct-4-1`) ; maquette de CT-1.1 relançable par `timeout 3600 python3 -m http.server 5520 --bind 127.0.0.1` depuis `.claude/worktrees/ct-1-1`, URLs `/index.html?label=current|flip|clamp&demo=1#projects`.
 
 Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commun (320 px et plus, police jusqu'à 200 %) corrigé ici, cas niche reporté dans `todo.md` (pré-mortem). Un rendu qui change doit être montré dans Chrome à Louis avant d'être appliqué. Worktrees `.claude/worktrees/<feuille>` créés depuis `redesign/space` ; ports 5510 à 5519 (agents), 5520 à 5529 (moniteur), 5530 et plus (crash-test).
 
@@ -30,7 +28,10 @@ Règles : rapports reçus de la session crash-test par `SendMessage` ; cas commu
   - [v] CT-5.2 : `placeNames` (`js/sections/skills-names.js`, module pur, retour arrière borné) branché dans `placeLabels` ; fait par : la session (15/11/2026) ; noms bornés à la cellule de leur constellation, hors du titre et de la rangée du dessus, ordinateur seulement ; mesuré au survol réel à 881, 940, 1000, 1100, 1280, 1920 et 2560 px, FR et EN : 0 chevauchement, 0 débord ; `node --test` 470/470, groupe `competences` 730 réussis ; rendu validé par Louis le 15/11/2026, site reporté sur `main` (18c1a31)
 
 - CT-6 [nœud] : téléphone en paysage, vue d'ensemble de Compétences : constellations trop grosses, 2 par ligne (demande de Louis du 15/11/2026 : 3 ou 4 par ligne) ; point de contrôle : 844 x 390 et 667 x 375, portrait inchangé
-  - [ ] CT-6.1 builder : maquette jouable à 3 et à 4 colonnes en paysage (`PHONE_GRID` et `gridOf` de `js/sections/skills-layout.js`), à montrer à Louis dans Chrome avant le correctif ; dépend de : - ; niveau pressenti : sonnet/medium
+  - [~] CT-6.1 builder : maquette jouable à 3 et à 4 colonnes en paysage (`PHONE_GRID` et `gridOf` de `js/sections/skills-layout.js`), à montrer à Louis dans Chrome avant le correctif ; dépend de : - ; niveau pressenti : sonnet/medium
+
+- CT-7 [nœud] : piste du crash-test, second clic sur un soleil pendant l'entrée du zoom de Projets ; point de contrôle : la piste est confirmée (étapes rejouables) ou écartée (mesures)
+  - [~] CT-7.1 tester : essai en lecture seule dans Chrome sans fenêtre, bureau et téléphone ; dépend de : - ; niveau pressenti : haiku/high
 
 ## Faits pour la suite
 - CT-4.1 : à 667 x 375 la place visible est d'environ 245 px (de 58 à 303) : le correctif doit réduire la taille du disque ouvert en paysage, pas seulement le centrage. Barre du haut = `header.bar` (bas à 58 px) ; `nav.nav` est masquée sous 880 px. Le cas contient deux contrôles du bouton `.rec-hint` en plus du brief (visible, haut non sous la barre du haut) : le second est redondant avec le disque dans la fenêtre.
