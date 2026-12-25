@@ -3,7 +3,7 @@ Maquettes du bloc « Projets phares » : construit le bloc dans le vrai site (ch
 par index.html), entre le repère et le dossier du pilote. Textes des projets : data/fr.json.
 */
 import { el, svg } from '../../../js/core/dom.js';
-import { openLightbox } from './lightbox.js';
+import { addSheet, openLightbox } from './lightbox.js';
 
 const FEATURED = [
   { id: 'devpedia', shot: 'devpedia.webp' },
@@ -131,11 +131,8 @@ export function install(site, variant, content) {
     el('h2', { tabindex: '-1' }, TITLE),
     el('div', { class: 'featured-list' }, ...cards),
   );
-  const sheet = el('link', {
-    rel: 'stylesheet',
-    href: new URL('featured.css', import.meta.url).href,
-  });
-  site.document.head.append(sheet);
+  addSheet(site.document, 'porthole.css');
+  addSheet(site.document, 'featured.css');
   site.document.getElementById('dossier').before(block);
   retargetCue(site, block);
 }

@@ -1,4 +1,4 @@
-# Arbre : Attractivité (feuilles validées 0/6 pour les projets phares)
+# Arbre : Attractivité (feuilles validées 0/7 pour les projets phares)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
 Prochaine feuille prête : aucune, choix de Louis attendu avant P2
@@ -10,6 +10,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] P1 builder : 3 maquettes du bloc (`docs/design/featured/?variant=a|b|c`) ; fait par : sonnet/medium
   - Choix de Louis (25/12/2026) : forme A sur téléphone, clic sur l'image pour l'agrandir ; forme sur PC et projets retenus à confirmer, puis critère dans `docs/design/plan.md`
   - [x] P1b builder : capture agrandie au clic (`lightbox.js`) ; fait par : sonnet/medium
+  - [x] P1c builder : agrandissement en télé au style du hublot, fond assombri et page visible derrière (retour de Louis) ; fait par : sonnet/medium (relance)
   - [ ] P2 tester : tests rouges ; dépend du critère
   - [ ] P3 builder : réalisation (champ `featured`, bloc) ; dépend de P2
   - [ ] P4 analyst : revue ; dépend de P3
@@ -27,3 +28,4 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - P1 : textes hors `data/` à valider, avec leur anglais : « Projets phares », « Voir la fiche », « Capture à venir », « Capture d'écran : {titre} ».
 - P1 : refaire la capture de Devpedia avant intégration (faute « Acceuil » dans sa barre).
 - P1b : en portant `lightbox.js` dans le site, ajuster l'import de `dom.js` et le chemin de la feuille, et passer « Taille réelle », « Fermer », « Image indisponible » et « Agrandir la capture : {titre} » dans `data/*.json` ; garder le `tabindex="-1"` du dialogue et l'arrêt d'Échap (sinon `js/ui/sheet.js` ferme la fiche à la place).
+- P1c : cadre commun aux vignettes et à l'agrandissement dans `porthole.css`, à porter avec `lightbox.js`.

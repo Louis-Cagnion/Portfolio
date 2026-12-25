@@ -1,30 +1,23 @@
 /*
-Agrandissement d'une image (lightbox.js) : dialogue plein écran, barre de légende et de
-commandes, puis l'image. Chargée après les feuilles du site (jetons, .btn).
+Agrandissement d'une image (lightbox.js) : une télé au cadre du hublot (porthole.css), posée
+sur la page assombrie ; l'écran en haut, la légende et les commandes dessous.
 */
 
+/* --tv-gap : marge minimale autour de la télé, relue par lightbox.js. */
 .lightbox {
+  --tv-gap: 32px;
   box-sizing: border-box;
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-  max-height: 100%;
-  margin: 0;
-  padding:
-    env(safe-area-inset-top)
-    env(safe-area-inset-right)
-    env(safe-area-inset-bottom)
-    env(safe-area-inset-left);
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 2 * var(--tv-gap));
+  max-height: calc(100% - 2 * var(--tv-gap));
+  margin: auto;
+  padding: 0;
   border: 0;
+  border-radius: 30px;
   background: transparent;
   color: var(--text);
   font-family: var(--sans);
-}
-
-.lightbox[open] {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
 }
 
 /* La page dessous ne défile pas : ::backdrop doit être un conteneur de défilement. */
@@ -33,14 +26,54 @@ commandes, puis l'image. Chargée après les feuilles du site (jetons, .btn).
   overscroll-behavior: contain;
 }
 
-.lightbox:focus-visible {
-  outline-offset: -2px;
-}
-
 .lightbox::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: var(--void);
+  background: color-mix(in oklab, var(--void) 78%, transparent);
+}
+
+.lightbox-tv {
+  box-sizing: border-box;
+}
+
+.lightbox-stage {
+  display: flex;
+  margin-inline: auto;
+}
+
+.lightbox-stage img {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+.lightbox:has(.btn[hidden]) img {
+  cursor: auto;
+}
+
+.lightbox-stage p {
+  margin: 0;
+  padding: 32px 16px;
+}
+
+/* Taille réelle : l'écran défile, les marges auto centrent sans rien rendre inatteignable. */
+.lightbox-stage.real {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--faint) var(--void);
+}
+
+.lightbox-stage.real:focus-visible {
+  outline-offset: -5px;
+}
+
+.lightbox-stage.real img {
+  width: auto;
+  height: auto;
+  margin: auto;
+  cursor: zoom-out;
 }
 
 .lightbox-bar {
@@ -48,7 +81,7 @@ commandes, puis l'image. Chargée après les feuilles du site (jetons, .btn).
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  padding: 12px var(--gutter);
+  padding: 10px 6px 2px;
 }
 
 .lightbox-bar p {
@@ -78,45 +111,25 @@ commandes, puis l'image. Chargée après les feuilles du site (jetons, .btn).
   background: var(--accent-soft);
 }
 
-.lightbox-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  place-items: center;
-  min-height: 0;
-  padding: 0 var(--gutter) var(--gutter);
-}
+/* Téléphone, debout ou couché : cadre fin des petites vignettes. */
+@media (max-width: 500px), (max-height: 500px) {
+  .lightbox {
+    --tv-gap: 12px;
+    border-radius: 20px;
+  }
 
-.lightbox-stage img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  cursor: zoom-in;
-}
+  .lightbox .porthole {
+    padding: 7px;
+    border-radius: 20px;
+  }
 
-.lightbox:has(.btn[hidden]) img {
-  cursor: auto;
-}
+  .lightbox .porthole .glass {
+    border-radius: 12px;
+  }
 
-/* Taille réelle : la scène défile, les marges auto centrent sans rien rendre inatteignable. */
-.lightbox-stage.real {
-  display: flex;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 0;
-  scrollbar-color: var(--faint) var(--void);
-}
-
-.lightbox-stage.real:focus-visible {
-  outline-offset: -2px;
-}
-
-.lightbox-stage.real img {
-  flex: none;
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  cursor: zoom-out;
+  .lightbox-bar {
+    padding: 6px 2px 0;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

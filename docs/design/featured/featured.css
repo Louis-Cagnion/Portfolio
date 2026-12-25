@@ -70,44 +70,18 @@ C (un projet vedette). Feuille injectée dans le site, après les siennes (jeton
   }
 }
 
-/* ───── Hublot : cerclage à quatre rivets autour de la capture, seul geste signature ───── */
-.porthole {
-  --rivet:
-    radial-gradient(circle, var(--accent) 0 2px, var(--void) 2.5px 3.5px, transparent 4px);
+/* ───── Hublot : la capture dans le cadre de porthole.css ───── */
+.project .porthole {
   align-self: start;
   width: 100%;
   min-width: 0;
-  padding: 11px;
-  border: 1px solid var(--accent-edge);
-  border-radius: 30px;
-  background:
-    var(--rivet) 50% 1px / 9px 9px no-repeat,
-    var(--rivet) 50% calc(100% - 1px) / 9px 9px no-repeat,
-    var(--rivet) 1px 50% / 9px 9px no-repeat,
-    var(--rivet) calc(100% - 1px) 50% / 9px 9px no-repeat,
-    var(--panel);
 }
 
-.porthole .glass {
-  position: relative;
+.project .porthole .glass {
   aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 19px;
-  background: var(--void);
 }
 
-/* Ombre intérieure de la vitre, au-dessus de la capture. */
-.porthole .glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--line);
-  border-radius: inherit;
-  box-shadow: inset 0 6px 18px var(--scrim);
-  pointer-events: none;
-}
-
-.porthole img {
+.porthole .zoom img {
   display: block;
   width: 100%;
   height: 100%;

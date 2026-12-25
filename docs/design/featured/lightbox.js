@@ -1,37 +1,78 @@
 /*
-Agrandissement d'une image dans un <dialog> modal : ajustée à la fenêtre, ou à sa taille
-réelle en la faisant défiler. Feuille lightbox.css, voisine de ce module.
+Agrandissement d'une image dans un <dialog> modal en forme de télé : ajustée à la fenêtre,
+ou à sa taille réelle en la faisant défiler. Feuilles porthole.css et lightbox.css.
 */
 import { el } from '../../../js/core/dom.js';
 
-const SHEET = new URL('lightbox.css', import.meta.url).href;
-
 /**
- * @brief Feuille de l'agrandissement dans le document, ajoutée au premier appel.
+ * @brief Feuille voisine de ce module dans le document, ajoutée au premier appel.
  *
  * @param {Document} doc document qui reçoit la feuille
+ * @param {string} name nom du fichier CSS
  *
- * @returns {HTMLLinkElement} lien vers lightbox.css
+ * @returns {Promise<void>} tenue quand la feuille est chargée ou a échoué
  */
-function styleSheet(doc) {
-  const present = doc.querySelector(`link[href="${SHEET}"]`);
-  if (present) return present;
-  const link = el('link', { rel: 'stylesheet', href: SHEET });
-  doc.head.append(link);
-  return link;
+export function addSheet(doc, name) {
+  const href = new URL(name, import.meta.url).href;
+  let link = doc.querySelector(`link[href="${href}"]`);
+  if (!link) {
+    link = el('link', { rel: 'stylesheet', href });
+    doc.head.append(link);
+  }
+  if (link.sheet) return Promise.resolve();
+  return new Promise((resolve) => {
+    link.addEventListener('load', () => resolve(), { once: true });
+    link.addEventListener('error', () => resolve(), { once: true });
+  });
+}
+
+/**
+ * @brief Dimensionne l'écran et le cadre pour que la télé tienne dans la fenêtre.
+ *
+ * Ajustée, l'image entière ; à taille réelle, l'écran grandit jusqu'à la marge. Le bouton de
+ * bascule disparaît quand l'image est déjà entière à sa taille réelle.
+ *
+ * @param {Window} win fenêtre qui porte le dialogue
+ * @param {Record<'dialog' | 'tv' | 'stage' | 'bar' | 'img' | 'toggle', HTMLElement>} parts
+ */
+function fit(win, { dialog, tv, stage, bar, img, toggle }) {
+  const { naturalWidth, naturalHeight } = img;
+  if (!dialog.open || !naturalWidth) return;
+  const gap = parseFloat(win.getComputedStyle(dialog).getPropertyValue('--tv-gap'));
+  const { clientWidth, clientHeight } = win.document.documentElement;
+  const real = stage.classList.contains('real');
+  const frameX = tv.offsetWidth - bar.offsetWidth;
+  const room = clientWidth - 2 * gap - frameX;
+  // Largeur minimale : légende et boutons sur une rangée, sinon l'écran couché s'écrase
+  const floor = Math.min(room, 28 * parseFloat(win.getComputedStyle(tv).fontSize));
+  let width = room;
+  // La barre se replie selon la largeur : sa hauteur se remesure après chaque essai
+  for (let pass = 0; pass < 3; pass++) {
+    tv.style.width = `${Math.max(width, floor) + frameX}px`;
+    const height = clientHeight - 2 * gap - (tv.offsetHeight - stage.offsetHeight);
+    const scale = Math.min(1, room / naturalWidth, height / naturalHeight);
+    width = real ? Math.min(room, naturalWidth) : naturalWidth * scale;
+    stage.style.width = `${width}px`;
+    stage.style.height = `${real ? Math.min(height, naturalHeight) : naturalHeight * scale}px`;
+    toggle.hidden = !real && scale === 1;
+  }
+  tv.style.width = `${Math.max(width, floor) + frameX}px`;
 }
 
 /**
  * @brief Branche la bascule « ajustée / taille réelle » sur le bouton et sur l'image.
  *
- * Le point touché reste au centre ; le bouton disparaît quand l'image est déjà entière à sa
- * taille réelle.
+ * Le point touché reste au centre de l'écran.
  *
  * @param {Window} win fenêtre qui porte le dialogue
- * @param {{ stage: HTMLElement, img: HTMLImageElement, toggle: HTMLButtonElement }} parts
+ * @param {Record<string, HTMLElement>} parts éléments attendus par `fit`
+ *
+ * @returns {() => void} débranche l'écoute de la fenêtre
  */
-function bindZoom(win, { stage, img, toggle }) {
+function bindZoom(win, parts) {
+  const { stage, img, toggle } = parts;
   const isReal = () => stage.classList.contains('real');
+  const refit = () => fit(win, parts);
   const setReal = (real, x = 0.5, y = 0.5) => {
     stage.classList.toggle('real', real);
     toggle.setAttribute('aria-pressed', String(real));
@@ -42,14 +83,10 @@ function bindZoom(win, { stage, img, toggle }) {
       if (stage.ownerDocument.activeElement === stage) stage.closest('dialog').focus();
       stage.removeAttribute('tabindex');
     }
+    refit();
     if (!real) return;
     stage.scrollLeft = x * img.offsetWidth - stage.clientWidth / 2;
     stage.scrollTop = y * img.offsetHeight - stage.clientHeight / 2;
-  };
-  const offer = () => {
-    toggle.hidden = !isReal()
-      && img.naturalWidth <= img.clientWidth
-      && img.naturalHeight <= img.clientHeight;
   };
   toggle.addEventListener('click', () => setReal(!isReal()));
   img.addEventListener('click', (event) => {
@@ -61,10 +98,9 @@ function bindZoom(win, { stage, img, toggle }) {
       (event.clientY - box.top) / box.height,
     );
   });
-  img.addEventListener('load', offer);
-  const observer = new win.ResizeObserver(offer);
-  observer.observe(stage);
-  return () => observer.disconnect();
+  img.addEventListener('load', refit);
+  win.addEventListener('resize', refit);
+  return () => win.removeEventListener('resize', refit);
 }
 
 /**
@@ -115,31 +151,36 @@ export function openLightbox(win, src, alt, caption) {
     el('p', { id: 'lightbox-caption' }, caption),
     el('div', { class: 'lightbox-actions' }, toggle, close),
   );
+  const tv = el(
+    'div',
+    { class: 'porthole lightbox-tv' },
+    el('div', { class: 'glass' }, stage),
+    bar,
+  );
   const dialog = el(
     'dialog',
-    // tabindex : un clic sur l'image garde le focus, donc Échap, dans le dialogue
+    // tabindex : un clic sur la télé garde le focus, donc Échap, dans le dialogue
     { class: 'lightbox', 'aria-labelledby': 'lightbox-caption', tabindex: '-1' },
-    bar,
-    stage,
+    tv,
   );
-  const release = bindZoom(win, { stage, img, toggle });
+  const parts = { dialog, tv, stage, bar, img, toggle };
+  const release = bindZoom(win, parts);
   const dismiss = () => dialog.close();
   img.addEventListener('error', () => {
     toggle.remove();
+    stage.removeAttribute('style');
+    tv.removeAttribute('style');
     stage.replaceChildren(el('p', { role: 'alert' }, 'Image indisponible'));
   });
   close.addEventListener('click', dismiss);
-  /* Fond = dialogue, barre ou scène ajustée ; pressé et relâché dessus, pour qu'un glisser
-     parti de l'image ne ferme rien. La scène défilante porte des barres de défilement. */
-  const isBackdrop = (node) => node === dialog
-    || node === bar
-    || (node === stage && !stage.classList.contains('real'));
+  /* Fond = le dialogue lui-même, hors du cadre ; pressé et relâché dessus, pour qu'un
+     glisser parti de la télé ne ferme rien. */
   let pressed = null;
   dialog.addEventListener('pointerdown', (event) => {
     pressed = event.target;
   });
   dialog.addEventListener('click', (event) => {
-    if (isBackdrop(event.target) && isBackdrop(pressed)) dismiss();
+    if (event.target === dialog && pressed === dialog) dismiss();
   });
   dialog.addEventListener('keydown', (event) => {
     // Échap reste au dialogue : le panneau de fiche du site l'annulerait (js/ui/sheet.js).
@@ -154,15 +195,11 @@ export function openLightbox(win, src, alt, caption) {
     opener?.focus({ preventScroll: true });
   });
   doc.body.append(dialog);
-  const show = () => {
+  const sheets = ['porthole.css', 'lightbox.css'].map((name) => addSheet(doc, name));
+  Promise.all(sheets).then(() => {
     dialog.showModal();
+    fit(win, parts);
     close.focus();
-  };
-  const link = styleSheet(doc);
-  if (link.sheet) show();
-  else {
-    link.addEventListener('load', show, { once: true });
-    link.addEventListener('error', show, { once: true });
-  }
+  });
   return dialog;
 }
