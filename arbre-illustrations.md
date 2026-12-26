@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 3/12, faites 4)
+# Arbre : illustrations des fiches (feuilles validées 3/12, faites 3)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : W1
@@ -12,7 +12,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] B2 builder : quatre images publiées (fait par sonnet/medium, une relance)
 - C [programmes à lancer]
   - [!] M1 builder : deux images faites ; dépend de : rendu de minitalk vérifié à l'école, correction de pipex
-  - [x] C1 builder : six images Codewars, à valider (fait par sonnet/medium)
+  - [~] C1 builder : six images Codewars, à redonner avec le cœur du code déplié (Louis, 26/12/2026), après P1
   - [~] P1 builder : modules C++, même principe que les bibliothèques ; niveau pressenti : sonnet/medium
   - [ ] W1 builder : webserv et site HTTPS d'inception, côté client dans le navigateur ; niveau pressenti : sonnet/high
   - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
@@ -27,4 +27,5 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - Code d'un dépôt privé montré dans une image : accord de Louis d'abord ; projet d'école : fragment seulement.
 - B1 : sorties réelles dans `~/vm/born2beroot/sorties/` (utilisateur neutre `student`) ; `monitoring.sh` est celui reconstruit d'après le guide, pas l'original.
 - B2 : `docs/design/tree/born2beroot.py` rend une image sans dépôt ; `render.py` lancé tel quel recrée l'image mémoire de get_next_line, à ne pas commiter. Un agent builder n'a pas l'outil Skill : la garde d'interface lui refuse tout fichier `.css`.
+- Codewars n'est pas un projet d'école : son code se montre déplié (Louis, 26/12/2026).
 - `main` ne reçoit que des images que Louis a vues.
