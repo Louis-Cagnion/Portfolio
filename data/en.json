@@ -1236,6 +1236,12 @@
             "media": [
               {
                 "type": "image",
+                "src": "assets/projects/libft/tree-libc.webp",
+                "alt": "libft's ft_atoi.c open in VS Code, partly folded; below, the terminal compares libft's and libc's strlen, atoi, strncmp, toupper, memmove and strlcpy on twelve calls: the results are identical",
+                "label": "libft and libc on the same inputs"
+              },
+              {
+                "type": "image",
                 "src": "assets/projects/libft/tree.webp",
                 "alt": "The ft_split.c file of libft open in VS Code: ft_split counts the words, allocates the array, then fills it; below, the terminal shows a sentence split into five words",
                 "label": "ft_split.c: a sentence split into words"
