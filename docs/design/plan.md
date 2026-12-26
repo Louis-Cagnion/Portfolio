@@ -60,6 +60,8 @@ Restrictions et secours (interface web) :
   - un terminal intégré montre la sortie réelle du projet, jamais inventée ;
   - projet d'école : fragment seulement, le reste replié, jamais la solution d'un exercice ;
   - aucun login, e-mail, chemin ni nom de machine ; code d'un dépôt privé : accord de Louis d'abord.
+  - but lié à une notion importante que l'exécution seule ne montre pas (gestion mémoire, par exemple) : des exemples la démontrent par un test fiable qui peut échouer (mémoire : valgrind, chemins normaux et échecs d'allocation) ; un défaut trouvé se dit et se corrige avec Louis, jamais masqué ; notion étrangère au but : rien à montrer ;
+  - plusieurs captures quand le projet a plusieurs points principaux, une seule sinon : aucune image ajoutée pour faire nombre.
 - Langue par défaut : français, choix du visiteur mémorisé.
 - Le lien Devpedia des compétences et les introductions des catégories de projets sont conservés.
 - Les contenus (textes proposés le 08/10/2026 d'après ses dépôts, dates, ouverture de « Je me présente », photo) ont été reportés dans `data/*.json` après validation de Louis.
