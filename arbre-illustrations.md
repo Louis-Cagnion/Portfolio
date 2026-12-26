@@ -32,3 +32,4 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - Codewars n'est pas un projet d'école : son code se montre déplié (Louis, 26/12/2026).
 - `main` ne reçoit que des images que Louis a vues.
 - W1 : relire chaque image à la recherche d'un défaut du code avant de la garder ; inception se rejoue sur une copie (`docker compose -p`, images déjà construites, mots de passe jetables), arrêtée par `down -v`.
+- N1, proposition validée par Louis : un schéma réseau à nous (jamais un niveau recopié avec sa solution) avec ses adresses, et un petit programme qui calcule les sous-réseaux et prouve que les machines se joignent ; tâche de dessin : charger `frontend-design` et `impeccable`.

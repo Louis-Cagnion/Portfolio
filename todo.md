@@ -1,4 +1,4 @@
-> Prochaine tâche : les autres illustrations selon les consignes plus bas. Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`. Arbre des illustrations et feuille suivante : `arbre-illustrations.md`.
+> Prochaine tâche : illustration de netpractice (schéma réseau à nous et programme qui vérifie les sous-réseaux), après avoir montré à Louis les sept images de webserv et d'inception. Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`. Arbre des illustrations et feuille suivante : `arbre-illustrations.md`.
 
 ## Attractivité
 
