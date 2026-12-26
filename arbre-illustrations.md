@@ -1,0 +1,29 @@
+# Arbre : illustrations des fiches (feuilles validées 0/13)
+
+Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
+Prochaine feuille prête : M1
+Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
+Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
+
+- A [images déjà faites] : publication ; point de contrôle : rendu validé, suite complète verte
+  - [!] A1 moniteur : quatre images (libc, mémoire) à montrer à Louis ; dépend de : sa décision sur `ft_strchr(s, '\0')`
+- B [born2beroot]
+  - [~] B1 moniteur : `verify.py` rejoué sur la machine reconstruite (`~/vm/born2beroot/`), exigences de `exigences.md` confrontées aux sorties
+  - [ ] B2 builder : images tirées des sorties réelles ; dépend de : B1 ; niveau pressenti : sonnet/medium
+- C [programmes à lancer]
+  - [ ] M1 builder : minitalk, deux terminaux qui communiquent, sur une copie ; niveau pressenti : sonnet/medium
+  - [ ] C1 builder : Codewars, arborescence par langage et sorties de plusieurs exercices (C et Python) ; niveau pressenti : sonnet/medium
+  - [ ] P1 builder : modules C++, même principe que les bibliothèques ; niveau pressenti : sonnet/medium
+  - [ ] X1 builder : pipex, sortie réelle au terminal ; niveau pressenti : sonnet/medium
+  - [ ] W1 builder : webserv et site HTTPS d'inception, côté client dans le navigateur ; niveau pressenti : sonnet/high
+  - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
+  - [ ] N1 builder : netpractice, proposition validée par Louis ; niveau pressenti : sonnet/medium
+- D [machines virtuelles, sur une couche ou une copie]
+  - [ ] L1 builder : Little Penguin 1 ; l'original et son `.sha1` intacts ; niveau pressenti : sonnet/high
+  - [ ] L2 builder : ft_linux depuis l'archive compressée, sur une copie ; schémas de la publication à recréer ; niveau pressenti : sonnet/high
+- [ ] F1 moniteur : liste des fiches restées sans illustration, pour Louis ; dépend de : toutes les feuilles ci-dessus
+
+## Faits pour la suite
+- Règle d'illustration : « Illustration d'un projet de code » de `docs/design/plan.md` ; gabarit `docs/design/tree/ide.py` ; format et outils de capture : `contexte.md` du projet.
+- Code d'un dépôt privé montré dans une image : accord de Louis d'abord ; projet d'école : fragment seulement.
+- `main` ne reçoit que des images que Louis a vues.
