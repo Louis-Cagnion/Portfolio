@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 5/13, faites 6)
+# Arbre : illustrations des fiches (feuilles validées 5/13, faites 7)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : N1
@@ -15,7 +15,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [x] M1 builder : images minitalk et pipex, à publier avec le lot (Louis, 26/12/2026)
   - [v] C1 builder : six images Codewars, validées (26/12/2026)
   - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
-  - [~] W1 builder : webserv et site HTTPS d'inception, côté client dans le navigateur ; niveau pressenti : sonnet/high
+  - [x] W1 moniteur : sept images de webserv et d'inception, à montrer à Louis (fait par : sonnet/high)
   - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
   - [ ] N1 builder : netpractice, proposition validée par Louis ; niveau pressenti : sonnet/medium
 - D [machines virtuelles, sur une couche ou une copie]
@@ -31,3 +31,4 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - B2 : `docs/design/tree/born2beroot.py` rend une image sans dépôt ; `render.py` lancé tel quel recrée l'image mémoire de get_next_line, à ne pas commiter. Un agent builder n'a pas l'outil Skill : la garde d'interface lui refuse tout fichier `.css`.
 - Codewars n'est pas un projet d'école : son code se montre déplié (Louis, 26/12/2026).
 - `main` ne reçoit que des images que Louis a vues.
+- W1 : relire chaque image à la recherche d'un défaut du code avant de la garder ; inception se rejoue sur une copie (`docker compose -p`, images déjà construites, mots de passe jetables), arrêtée par `down -v`.
