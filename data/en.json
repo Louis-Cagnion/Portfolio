@@ -1153,7 +1153,7 @@
       {
         "id": "rncp6",
         "name": "RNCP6",
-        "intro": "The projects I have finished for 42's « Concepteur développeur de solutions informatiques » title (RNCP6): a 3D rendering engine in C and two Linux kernel projects.",
+        "intro": "The projects I have finished for 42's « Concepteur développeur de solutions informatiques » title (RNCP6): a 3D rendering engine in C and two Linux kernel projects. Their code is deliberately partly hidden, so that it cannot serve as a complete answer for other students to copy.",
         "projects": [
           {
             "id": "scop",
@@ -1294,7 +1294,7 @@
       {
         "id": "school",
         "name": "42 Perpignan",
-        "intro": "During my studies, I had the opportunity to work on several particularly interesting solo and group projects.",
+        "intro": "During my studies, I had the opportunity to work on several particularly interesting solo and group projects. Their code is deliberately partly hidden, so that it cannot serve as a complete answer for other students to copy.",
         "projects": [
           {
             "id": "libft",
@@ -1970,7 +1970,7 @@
       {
         "id": "piscine",
         "name": "Piscine 42",
-        "intro": "The Piscine is 42's month-long selection, before the curriculum: each planet in this system groups several modules. I validated some of them during the Piscine and completed the rest afterwards, for fun, up to 100%.",
+        "intro": "The Piscine is 42's month-long selection, before the curriculum: each planet in this system groups several modules. I validated some of them during the Piscine and completed the rest afterwards, for fun, up to 100%. Their code is deliberately partly hidden, so that it cannot serve as a complete answer for other students to copy.",
         "projects": [
           {
             "id": "terminal-scripts",

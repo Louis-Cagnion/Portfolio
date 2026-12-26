@@ -1153,7 +1153,7 @@
       {
         "id": "rncp6",
         "name": "RNCP6",
-        "intro": "Les projets du titre « Concepteur développeur de solutions informatiques » (RNCP6) de l'école 42 que j'ai terminés : un moteur de rendu 3D en C et deux projets autour du noyau Linux.",
+        "intro": "Les projets du titre « Concepteur développeur de solutions informatiques » (RNCP6) de l'école 42 que j'ai terminés : un moteur de rendu 3D en C et deux projets autour du noyau Linux. Leur code est volontairement masqué en partie, pour ne pas servir de réponse complète à copier par d'autres étudiants.",
         "projects": [
           {
             "id": "scop",
@@ -1297,7 +1297,7 @@
       {
         "id": "school",
         "name": "42 Perpignan",
-        "intro": "Durant mon cursus, j'ai eu l'occasion de réaliser plusieurs projets solo et de groupe particulièrement intéressants.",
+        "intro": "Durant mon cursus, j'ai eu l'occasion de réaliser plusieurs projets solo et de groupe particulièrement intéressants. Leur code est volontairement masqué en partie, pour ne pas servir de réponse complète à copier par d'autres étudiants.",
         "projects": [
           {
             "id": "libft",
@@ -1979,7 +1979,7 @@
       {
         "id": "piscine",
         "name": "Piscine 42",
-        "intro": "La Piscine est le mois de sélection de 42, avant le cursus : chaque planète de ce système regroupe des modules. J'en ai validé une partie pendant la Piscine, et terminé le reste après, pour le plaisir, jusqu'à 100 %.",
+        "intro": "La Piscine est le mois de sélection de 42, avant le cursus : chaque planète de ce système regroupe des modules. J'en ai validé une partie pendant la Piscine, et terminé le reste après, pour le plaisir, jusqu'à 100 %. Leur code est volontairement masqué en partie, pour ne pas servir de réponse complète à copier par d'autres étudiants.",
         "projects": [
           {
             "id": "terminal-scripts",
