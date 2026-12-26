@@ -1,4 +1,4 @@
-> Prochaine tâche : illustrations des projets, d'après la règle de `docs/design/plan.md` : captures mémoire et captures supplémentaires des bibliothèques (tests de fuites en cours le 26/12/2026), puis born2beroot à reconstruire, ft_linux, Little Penguin 1 et les autres fiches sans image. Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
+> Prochaine tâche : illustrations des projets, d'après la règle de `docs/design/plan.md` : captures supplémentaires des bibliothèques (mémoire : libft seulement, Ultimate libft et get_next_line attendent leurs séances de correction), puis born2beroot en cours de reconstruction, ft_linux, Little Penguin 1 et les autres fiches sans image. Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`.
 
 ## Attractivité
 
