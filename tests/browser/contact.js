@@ -8,7 +8,7 @@
   copyHint puis copied ; copie = writeText(adresse), annonce copiedStatus ou copyFailed
   {mail} dans .rec-status, retour à copyHint, annonce vide après 2200 ms ;
 - Entrée et Espace copient ; focus d'un sillon : piste .lit, nom .on, annonce ;
-- <= 820 px (51,25em, checklist §5, 820 px) : une colonne message, disque, aide ;
+- <= 820 px (51,25em, checklist §5, 820 px) : une colonne disque, aide, ligne, message ;
   disque <= 320 px, .locked sans pointeur ; clic = .open, viewBox "-165 -330 330 330" ;
   .rec-hint (44 px) tapHint puis backHint ; Échap referme (checklist §7, Échap) ;
 - > 820 px : deux colonnes, disque <= 560 px, aide masquée ; css/contact.css lié. */
@@ -609,17 +609,20 @@ async function resizeTests(ctx) {
 
 // ---------- Mise en page, débordement, cibles ----------
 
-/** Une colonne (message, disque, aide) au plus 820 px ; sinon disque à gauche du message. */
+/** Une colonne (disque, aide, ligne, message) au plus 820 px ; sinon disque à gauche. */
 function layoutProblems(p, phone) {
   const problems = [];
   const disc = p.disc.getBoundingClientRect();
   const msg = p.msg.getBoundingClientRect();
   if (phone) {
     const hint = p.hint.getBoundingClientRect();
-    if (msg.bottom > disc.top + TOLERANCE)
-      problems.push('une colonne : message avant le disque');
+    const line = p.wrap.querySelector('ul.contact-line').getBoundingClientRect();
     if (disc.bottom > hint.top + TOLERANCE)
       problems.push('une colonne : aide après le disque');
+    if (hint.bottom > line.top + TOLERANCE)
+      problems.push('une colonne : ligne après l\'aide');
+    if (line.bottom > msg.top + TOLERANCE)
+      problems.push('une colonne : message après la ligne');
     if (!p.disc.classList.contains('open') && disc.width > DISC_PHONE_MAX + TOLERANCE)
       problems.push(`disque de ${disc.width.toFixed(1)} px (> ${DISC_PHONE_MAX})`);
   } else {
