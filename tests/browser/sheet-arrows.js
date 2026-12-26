@@ -1,7 +1,7 @@
 /* Groupe « Flèches » : navigation entre les fiches de projets. Contrat fixé par le moniteur :
 `div.sheet-nav` en tête de #sheet, à gauche de #close, avec `div.arrows` (« ← », « → ») et
 `p.sheet-count[aria-live="polite"]` ; suite « liste » ou « système » selon la voie d'ouverture,
-sans boucle. Sonde : sheet-arrows-probe.js. */
+en boucle. Sonde : sheet-arrows-probe.js. */
 import { MIN_TARGET } from './checks.js';
 import { describe, waitFor } from './harness.js';
 import {
@@ -31,6 +31,7 @@ import {
   listSequence,
   move,
   navOf,
+  neighbour,
   openArrowSite,
   openFromChip,
   openFromHome,
@@ -110,28 +111,18 @@ async function structureProblems({ site, texts, sequence, rank }) {
   return [...problems, ...stateProblems(site, texts, sequence, rank)];
 }
 
-// ---------- Suites et extrémités ----------
+// ---------- Suites et boucle ----------
 
-/** Parcourt toute la suite (début, fin, un retour) : état à chaque rang, sans boucle. */
+/** Un tour complet dans chaque sens : première vers dernière, puis dernière vers première. */
 async function walkProblems({ site, texts, sequence, rank }) {
   let at = rank;
   const problems = stateProblems(site, texts, sequence, at);
-  while (at > 0 && problems.length === 0) {
-    at = await move(site, sequence, at, -1);
-    problems.push(...stateProblems(site, texts, sequence, at));
-  }
-  if (problems.length) return problems;
-  arrowsOf(site)[0].click();
-  problems.push(...stateProblems(site, texts, sequence, 0));
-  while (at < sequence.length - 1 && problems.length === 0) {
-    at = await move(site, sequence, at, 1);
-    problems.push(...stateProblems(site, texts, sequence, at));
-  }
-  if (problems.length) return problems;
-  arrowsOf(site)[1].click();
-  problems.push(...stateProblems(site, texts, sequence, at));
-  at = await move(site, sequence, at, -1);
-  return [...problems, ...stateProblems(site, texts, sequence, at)];
+  for (const step of [-1, 1])
+    for (let done = 0; done < sequence.length && problems.length === 0; done += 1) {
+      at = await move(site, sequence, at, step);
+      problems.push(...stateProblems(site, texts, sequence, at));
+    }
+  return problems;
 }
 
 async function focusProblems({ site, sequence, rank }) {
@@ -140,9 +131,10 @@ async function focusProblems({ site, sequence, rank }) {
   at = await move(site, sequence, at, -1);
   problems.push(...focusOn(site, arrowsOf(site)[0], 'la flèche précédente'));
   while (at > 0) at = await move(site, sequence, at, -1);
-  problems.push(...focusOn(site, arrowsOf(site)[1], 'la flèche suivante (début de suite)'));
-  while (at < sequence.length - 1) at = await move(site, sequence, at, 1);
-  problems.push(...focusOn(site, arrowsOf(site)[0], 'la flèche précédente (fin de suite)'));
+  at = await move(site, sequence, at, -1);
+  problems.push(...focusOn(site, arrowsOf(site)[0], 'la flèche précédente (vers la fin)'));
+  await move(site, sequence, at, 1);
+  problems.push(...focusOn(site, arrowsOf(site)[1], 'la flèche suivante (vers le début)'));
   return problems;
 }
 
@@ -210,18 +202,18 @@ async function keyProblems({ site, texts, sequence, rank }) {
   navOf(site);
   let at = rank;
   const problems = [];
-  const press = async (name, wanted) => {
+  const press = async (name, step) => {
+    const wanted = neighbour(sequence, at, step);
     key(site, focused(site), name);
     await waitRank(site, sequence, wanted);
     at = wanted;
     problems.push(...stateProblems(site, texts, sequence, at));
   };
-  await press('ArrowRight', at + 1);
-  await press('ArrowLeft', at - 1);
-  while (at > 0) await press('ArrowLeft', at - 1);
-  await press('ArrowLeft', 0);
-  while (at < sequence.length - 1) await press('ArrowRight', at + 1);
-  await press('ArrowRight', at);
+  await press('ArrowRight', 1);
+  await press('ArrowLeft', -1);
+  while (at > 0) await press('ArrowLeft', -1);
+  await press('ArrowLeft', -1); // de la première à la dernière
+  await press('ArrowRight', 1); // de la dernière à la première
   return problems.slice(0, 6);
 }
 
@@ -397,15 +389,15 @@ async function fitProblems({ site, sequence, rank }) {
 const WAYS = ['liste', 'planète', 'Voir la fiche', 'puce'];
 const CASES = [
   ['structure, noms et compteur en tête de fiche (liste)', 'liste', structureProblems],
-  ['liste : tous les projets dans l\'ordre, extrémités inactives', 'liste', walkProblems],
+  ['liste : tous les projets dans l\'ordre, en boucle', 'liste', walkProblems],
   ...WAYS.slice(1).map((way) => [
-    `${way} : les projets du système seulement, extrémités inactives`,
+    `${way} : les projets du système seulement, en boucle`,
     way,
     walkProblems,
   ]),
-  ['le focus reste sur la flèche, passe à l\'autre aux extrémités', 'planète', focusProblems],
+  ['le focus reste sur la flèche activée, bouclage compris', 'planète', focusProblems],
   ['titre, étiquettes, texte, liens, illustrations suivent, en haut', 'liste', followProblems],
-  ['touches ← et → : même effet, sans boucle', 'planète', keyProblems],
+  ['touches ← et → : même effet, en boucle', 'planète', keyProblems],
   ['touches sans effet sur la fiche sous l\'agrandissement', 'liste', lightboxProblems],
   ['touches laissées à une vidéo focalisée', 'liste', videoProblems],
   ...WAYS.flatMap((way) => ['bouton', 'Échap'].map((how) => [

@@ -154,7 +154,7 @@ export function arrowsOf(site) {
   return buttons;
 }
 
-/** Problèmes si titre, catégorie, compteur ou flèches inactives ne sont pas ceux du rang. */
+/** Problèmes si titre, catégorie ou compteur ne sont pas ceux du rang, ou flèche inactive. */
 export function stateProblems(site, texts, sequence, rank) {
   const { system, project } = sequence[rank];
   const count = navOf(site).querySelector('p.sheet-count');
@@ -168,8 +168,8 @@ export function stateProblems(site, texts, sequence, rank) {
       textOf(count),
       fill(texts.position, { current: rank + 1, total: sequence.length }),
     ],
-    ['précédent inactif', previous.disabled, rank === 0],
-    ['suivant inactif', next.disabled, rank === sequence.length - 1],
+    ['précédent inactif', previous.disabled, false],
+    ['suivant inactif', next.disabled, false],
   ];
   return wanted
     .filter(([, got, want]) => got !== want)
@@ -187,13 +187,18 @@ export function waitRank(site, sequence, rank) {
   );
 }
 
+/** Rang voisin dans la suite, parcourue en boucle. */
+export const neighbour = (sequence, rank, step) =>
+  (rank + step + sequence.length) % sequence.length;
+
 /** Active la flèche de sens `step` (-1 ou 1), focus d'abord, et attend le projet voisin. */
 export async function move(site, sequence, rank, step) {
   const button = arrowsOf(site)[step < 0 ? 0 : 1];
   button.focus();
   click(site, button);
-  await waitRank(site, sequence, rank + step);
-  return rank + step;
+  const wanted = neighbour(sequence, rank, step);
+  await waitRank(site, sequence, wanted);
+  return wanted;
 }
 
 export async function closeSheetBy(site, how) {
