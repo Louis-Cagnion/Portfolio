@@ -26,7 +26,73 @@ FONTS = ('https://fonts.googleapis.com/css2?'
 # rendu remplace par l'invite zsh.
 # `paint` : coloration d'un autre langage que ceux de highlight.py ;
 # `side` : largeur de l'explorateur en pixels, pour des noms longs (320 sinon).
+# `minimum` : lignes de code exigées, pour un fichier court (20 sinon).
 SHOTS = [
+    {
+        'image': 'little_penguin_1/usb',
+        'list': 'little_penguin.txt',
+        'repo': 'little-penguin-1-done',
+        'file': '04/main.c',
+        'open': [],
+        'excerpt': 'lp_usb.txt',
+        'minimum': 10,
+        'terminal': 'lp_usb_demo.txt',
+        'total': 18,
+        'crumbs': [[]],
+        'cursor': 15,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 26,
+    },
+    {
+        'image': 'little_penguin_1/misc',
+        'list': 'little_penguin.txt',
+        'repo': 'little-penguin-1-done',
+        'file': '05/main.c',
+        'open': [],
+        'excerpt': 'lp_misc.txt',
+        'terminal': 'lp_misc_demo.txt',
+        'total': 56,
+        'crumbs': [['file_op']],
+        'cursor': 32,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 20,
+    },
+    {
+        'image': 'little_penguin_1/debugfs',
+        'list': 'little_penguin.txt',
+        'repo': 'little-penguin-1-done',
+        'file': '07/foo.c',
+        'open': [],
+        'excerpt': 'lp_debugfs.txt',
+        'terminal': 'lp_debugfs_demo.txt',
+        'total': 53,
+        'crumbs': [['read_foo(struct file *, char *, size_t, loff_t *)']],
+        'cursor': 17,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 18,
+    },
+    {
+        'image': 'little_penguin_1/mymounts',
+        'list': 'little_penguin.txt',
+        'repo': 'little-penguin-1-done',
+        'file': '09/main.c',
+        'open': [],
+        'excerpt': 'lp_mymounts.txt',
+        'terminal': 'lp_mymounts_demo.txt',
+        'total': 108,
+        'crumbs': [['create_mymounts(void)']],
+        'cursor': 89,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 19,
+    },
     {
         'image': 'ultimate_libft/tree-c-1',
         'list': 'Ultimate_libft_C.txt',
@@ -231,6 +297,10 @@ ICONS = {
     'test': ('purple', '≡'),
     '.env': ('yellow', '⚙'),
     '.gitignore': ('orange', '◆'),
+    '.config': ('purple', '⚙'),
+    '.log': ('purple', '≡'),
+    '.patch': ('purple', '≡'),
+    '.rules': ('purple', '⚙'),
 }
 # Marque d'une ligne d'extrait : numéro, collante, repliée et solde de blocs caché.
 MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
@@ -241,6 +311,8 @@ ANSI_COLORS = {31: '#cd3131', 32: '#0dbc79', 33: '#e5e510', 35: '#bc3fbc', 36: '
 PROMPT = ('<b class="prompt-arrow">➜</b>  <b class="prompt-folder">{folder}</b> '
           '<b class="prompt-git">git:(</b><b class="prompt-branch">main</b>'
           '<b class="prompt-git">)</b> ')
+# Invite du shell d'une machine distante (SSH), telle que la transcription la porte.
+REMOTE = '-bash-5.3# '
 # En-tête de l'école 42 ou adresse e-mail : jamais dans une image.
 PERSONAL = re.compile(r'[\w.+-]+@\S+\.\w|\bBy:|\*{10}')
 ACTIVITY = {
@@ -416,18 +488,28 @@ def terminal_line(line):
 
 
 def terminal(name, folder):
-    """Panneau « Terminal » de VS Code : la transcription, puis une invite en attente."""
+    """
+    Panneau « Terminal » de VS Code : la transcription, puis une invite en attente, celle
+    du poste, ou celle de la machine distante si la transcription finit sur elle.
+    """
     if not name:
         return ''
     prompt = PROMPT.format(folder=escape(folder))
+    source = read_code(name).split('\n')
+    waiting = prompt
+    if source[-1].rstrip() == REMOTE.rstrip():
+        source.pop()
+        waiting = REMOTE
     rows = []
-    for line in read_code(name).split('\n'):
-        if line.startswith('$ '):
-            command = terminal_line(line[2:])
-            rows.append(f'<span>{prompt}<b class="prompt-command">{command}</b></span>')
+    for line in source:
+        start = next((mark for mark in ('$ ', REMOTE) if line.startswith(mark)), None)
+        if start:
+            lead = prompt if start == '$ ' else REMOTE
+            command = terminal_line(line[len(start):])
+            rows.append(f'<span>{lead}<b class="prompt-command">{command}</b></span>')
         else:
             rows.append(f'<span>{terminal_line(line)}</span>')
-    rows.append(f'<span>{prompt}</span><i class="block"></i>')
+    rows.append(f'<span>{waiting}</span><i class="block"></i>')
     lines = ''.join(f'<div class="output">{row}</div>' for row in rows)
     views = ''.join(f'<span class="view">{view}</span>'
                     for view in ('PROBLEMS', 'OUTPUT', 'DEBUG CONSOLE'))
@@ -446,7 +528,7 @@ def cursor_column(groups, number):
 
 def page_html(shot, tree_rows, open_folders):
     """Page d'une image : la fenêtre entière de VS Code."""
-    groups = read_excerpt(shot['excerpt'])
+    groups = read_excerpt(shot['excerpt'], shot.get('minimum', 20))
     name = shot['file'].rsplit('/', 1)[-1]
     menus = ''.join(f'<span class="menu">{menu}</span>'
                     for menu in 'File Edit Selection View Go Run Terminal Help'.split())

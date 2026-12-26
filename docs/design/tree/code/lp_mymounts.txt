@@ -1,0 +1,22 @@
+10+	static char *copy_source_path(const char *str)
+37	
+38+	static void free_read_resources(char *source_path, char *buf, struct file *file)
+45	
+46+	static ssize_t read_mymounts(struct file *f, char *to, size_t count, loff_t *ppos)
+83	
+84	static const struct proc_ops ops = {.proc_read_buf = read_mymounts};
+85	static struct proc_dir_entry *mymounts_entry;
+86	
+87	static struct proc_dir_entry *create_mymounts(void)
+88	{
+89		return proc_create("mymounts", 0444, NULL, &ops);
+90	}
+91	
+92+	static int __init mymounts_init(void)
+98	
+99+	static void __exit mymounts_exit(void)
+104	
+105	module_init(mymounts_init)
+106	module_exit(mymounts_exit)
+107	MODULE_LICENSE("GPL");
+108	MODULE_DESCRIPTION("Assignment 09");

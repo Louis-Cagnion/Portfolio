@@ -1262,7 +1262,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/usb.webp",
+                "alt": "VS Code: a module with folded functions, its udev rule listed in the explorer; in the terminal, over SSH, the module is first absent, then dmesg shows the USB keyboard being plugged in and \"Hello world!\", and lsmod the loaded module",
+                "label": "Module loaded when a keyboard is plugged in"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/misc.webp",
+                "alt": "VS Code: the declaration of a misc device and its operations, function bodies folded; in the terminal, /dev/fortytwo returns the identifier \"student\", accepts the right value, rejects the wrong one and disappears when the module is removed",
+                "label": "The /dev/fortytwo device"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/debugfs.webp",
+                "alt": "VS Code: reading a debugfs file under a mutex; in the terminal, three files with different permissions, the jiffies counter moving, a text written by root and read back by the nobody user, who is refused write access",
+                "label": "debugfs files protected by a lock"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/mymounts.webp",
+                "alt": "VS Code: the creation of the /proc/mymounts file and the module loading, the rest folded; in the terminal, reading it gives one line per mount, with its source and mount point",
+                "label": "The mount list in /proc/mymounts"
+              }
+            ]
           }
         ]
       },

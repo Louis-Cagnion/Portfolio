@@ -1,0 +1,11 @@
+1	// SPDX-License-Identifier: GPL-2.0
+2	#include <linux/module.h>
+3	
+4+	static int __init start_print(void)
+9	
+10+	static void __exit stop_print(void)
+14	
+15	module_init(start_print)
+16	module_exit(stop_print)
+17	MODULE_LICENSE("GPL");
+18	MODULE_DESCRIPTION("Assignment 04");

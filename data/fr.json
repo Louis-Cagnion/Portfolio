@@ -1265,7 +1265,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/usb.webp",
+                "alt": "VS Code : un module aux fonctions repliées, sa règle udev visible dans l'explorateur ; dans le terminal, connecté en SSH, le module est d'abord absent, puis dmesg montre le clavier USB branché et « Hello world! », et lsmod le module chargé",
+                "label": "Module chargé au branchement d'un clavier"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/misc.webp",
+                "alt": "VS Code : la déclaration d'un périphérique misc et de ses opérations, corps des fonctions repliés ; dans le terminal, /dev/fortytwo renvoie l'identifiant « student », accepte la bonne valeur, refuse la mauvaise et disparaît au retrait du module",
+                "label": "Périphérique /dev/fortytwo"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/debugfs.webp",
+                "alt": "VS Code : la lecture d'un fichier debugfs sous mutex ; dans le terminal, trois fichiers aux droits différents, le compteur jiffies qui avance, un texte écrit par root et relu par l'utilisateur nobody, à qui l'écriture est refusée",
+                "label": "Fichiers debugfs protégés par un verrou"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/mymounts.webp",
+                "alt": "VS Code : la création du fichier /proc/mymounts et le chargement du module, le reste replié ; dans le terminal, sa lecture donne une ligne par montage, avec sa source et son point de montage",
+                "label": "La liste des montages dans /proc/mymounts"
+              }
+            ]
           }
         ]
       },

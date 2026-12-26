@@ -1,0 +1,23 @@
+11+	static ssize_t read_login(struct file *f, char __user *to, size_t count, loff_t *ppos)
+15	
+16+	static ssize_t write_login(struct file *f, const char __user *from, size_t count, loff_t *ppos)
+29	
+30	static const struct file_operations file_op = {
+31		.read = read_login,
+32		.write = write_login,
+33		.owner = THIS_MODULE
+34	};
+35	static struct miscdevice device = {
+36		.name = "fortytwo",
+37		.minor = MISC_DYNAMIC_MINOR,
+38		.fops = &file_op
+39	};
+40	
+41+	static int __init fortytwo_init(void)
+46	
+47+	static void __exit fortytwo_exit(void)
+52	
+53	module_init(fortytwo_init)
+54	module_exit(fortytwo_exit)
+55	MODULE_LICENSE("GPL");
+56	MODULE_DESCRIPTION("Assignment 05");

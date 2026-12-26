@@ -1,0 +1,16 @@
+$ ssh -p 2222 root@localhost
+-bash-5.3# cd /root/07 && insmod fortytwo.ko
+-bash-5.3# cd /sys/kernel/debug/fortytwo && ls -l
+total 0
+-rw-r--r-- 1 root root 0 Dec 27 00:41 foo
+-rw-rw-rw- 1 root root 0 Dec 27 00:41 id
+-r--r--r-- 1 root root 0 Dec 27 00:41 jiffies
+-bash-5.3# cat jiffies; sleep 1; cat jiffies
+4294685227
+4294686228
+-bash-5.3# echo bonjour > foo
+-bash-5.3# su -s /bin/sh nobody -c 'cat foo'
+bonjour
+-bash-5.3# su -s /bin/sh nobody -c 'echo pirate > foo'
+sh: line 1: foo: Permission denied
+-bash-5.3#

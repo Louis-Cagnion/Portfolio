@@ -1,0 +1,15 @@
+$ ssh -p 2222 root@localhost
+-bash-5.3# cd /root/09 && insmod main.ko
+-bash-5.3# cat /proc/mymounts
+/dev/root /
+devtmpfs /dev
+tmpfs /run
+proc /proc
+sysfs /sys
+tmpfs /dev/shm
+cgroup2 /sys/fs/cgroup
+/dev/sda1 /boot
+/dev/sda4 /usr/src
+devpts /dev/pts
+debugfs /sys/kernel/debug
+-bash-5.3#

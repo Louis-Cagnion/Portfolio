@@ -1,0 +1,13 @@
+$ ssh -p 2222 root@localhost
+-bash-5.3# cd /root/05 && insmod main.ko
+-bash-5.3# ls -l /dev/fortytwo
+crw------- 1 root root 10, 258 Dec 27 00:41 /dev/fortytwo
+-bash-5.3# cat /dev/fortytwo
+student
+-bash-5.3# printf student > /dev/fortytwo && echo 'Login accepted'
+Login accepted
+-bash-5.3# printf xtudent > /dev/fortytwo && echo 'Login accepted'
+-bash: printf: write error: Invalid argument
+-bash-5.3# rmmod main && test ! -e /dev/fortytwo && echo 'Device removed'
+Device removed
+-bash-5.3#

@@ -1,0 +1,10 @@
+$ ssh -p 2222 root@localhost
+-bash-5.3# lsmod | grep main
+-bash-5.3# dmesg | grep -E 'Product:|Hello'
+[    0.813163] usb usb1: Product: xHCI Host Controller
+[    0.813755] usb usb2: Product: xHCI Host Controller
+[    9.372383] usb 1-1: Product: QEMU USB Keyboard
+[    9.465291] Hello world!
+-bash-5.3# lsmod | grep main
+main                   12288  0
+-bash-5.3#

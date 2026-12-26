@@ -1,0 +1,23 @@
+9	static char buff[PAGE_SIZE];
+10	static size_t len_buf;
+11	static DEFINE_MUTEX(lock);
+12	
+13	static ssize_t read_foo(struct file *f, char __user *to, size_t count, loff_t *ppos)
+14	{
+15		ssize_t size;
+16	
+17		mutex_lock(&lock);
+18		size = simple_read_from_buffer(to, count, ppos, buff, len_buf);
+19		mutex_unlock(&lock);
+20		return size;
+21	}
+22	
+23+	static ssize_t write_foo(struct file *f, const char __user *from, size_t count, loff_t *ppos)
+42	
+43	static const struct file_operations foo_op = {
+44		.read = read_foo,
+45		.write = write_foo,
+46		.owner = THIS_MODULE
+47	};
+48	
+49+	struct dentry *create_foo(struct dentry *parent)
