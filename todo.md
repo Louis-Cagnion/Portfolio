@@ -14,6 +14,10 @@ Constats de l'évaluation du site publié (15/11/2026) : aucune image, 4 fiches 
 
 - Illustrations manquantes (réponse de Louis du 25/12/2026 : pas d'originaux de ses publications LinkedIn) : à la fin, lui donner la liste des fiches sans illustration pour qu'il les fournisse ou qu'on les refasse ; des images peuvent se reconstruire, dont les schémas de la publication ft_linux, faits par Claude, à recréer à l'identique.
 
+## Piscine
+
+- Holy graph de la piscine retrouvé par Louis (26/12/2026), avec les dépôts de rendu : s'en servir pour vérifier et compléter le système Piscine (`data/*.json`) ; usage précis à demander à Louis. Extraits de code : mise en valeur seulement, jamais la solution d'un exercice.
+
 ## Refonte spatiale
 
 - Pré-mortem, revue du bloc « Projets phares » (25/12/2026, mineurs) : (1) premier média vidéo sans `poster` (permis par `js/core/schema.js:110`) : vignette vide sans message (`js/sections/featured.js:44-49`) ; (2) mouvement réduit, bouton Retour avec l'agrandissement ouvert : focus sur `body` (`js/ui/lightbox.js:341-347`) ; (3) vignette manquante : « Image indisponible » masqué aux lecteurs d'écran par l'`aria-label` du bouton (`js/sections/featured.js:58-69`) ; (4) échec de « Voir la fiche » journalisé « skills : » (`js/sections/skills-related.js:74`) ; (5) recherche d'un projet par identifiant écrite trois fois (`featuredOf`, `relatedOf`, `findProject`) ; (6) règle de mouvement réduit redondante (`css/lightbox.css:185-189`) ; (7) `ui.viewer.close` double `ui.close` ; (8) `/#featured` direct à 320 px et police 200 % : le défilement dépasse le bloc ; (9) bouton Retour pendant le saut de « Voir la fiche ».
