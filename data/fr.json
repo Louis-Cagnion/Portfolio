@@ -1317,7 +1317,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/monitoring.webp",
+                "alt": "Le script monitoring.sh ouvert dans VS Code, en partie replié : il relève les informations du système et les envoie par wall ; en dessous, le terminal montre la diffusion reçue de cron : noyau, processeurs, mémoire, disque, réseau et nombre de commandes sudo",
+                "label": "monitoring.sh : la diffusion reçue de cron"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/partitions.webp",
+                "alt": "Terminal : lsblk montre /boot en clair et un volume chiffré qui porte sept volumes logiques (racine, swap, home, var, srv, tmp, var-log) ; cryptsetup confirme un chiffrement LUKS2",
+                "label": "Partitions chiffrées sous LVM"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/policies.webp",
+                "alt": "Terminal : quatre mots de passe refusés (trop court, sans chiffre, caractères répétés, nom d'utilisateur) ; les règles d'expiration et de sudo, trois mauvais mots de passe sudo et un refus sans terminal",
+                "label": "Mots de passe et sudo : les refus"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/wordpress.webp",
+                "alt": "La page d'accueil du site WordPress de la machine, titré Born2beroot, avec son premier article",
+                "label": "Bonus : le site WordPress"
+              }
+            ]
           },
           {
             "id": "push_swap",

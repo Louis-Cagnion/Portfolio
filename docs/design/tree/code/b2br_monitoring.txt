@@ -1,0 +1,15 @@
+1	#!/bin/bash
+2+	arc=$(uname -a)
+5+	fram=$(free -m | awk '$1 == "Mem:" {print $2}')
+22	wall "	#Architecture: $arc
+23		#CPU physical: $pcpu
+24		#vCPU: $vcpu
+25		#Memory Usage: $uram/${fram}MB ($pram%)
+26		#Disk Usage: $udisk/${fdisk}Gb ($pdisk%)
+27		#CPU load: $cpul
+28		#Last boot: $lb
+29		#LVM use: $lvmu
+30		#Connexions TCP: $ctcp ESTABLISHED
+31		#User log: $ulog
+32		#Network: IP $ip ($mac)
+33		#Sudo: $cmds cmd" # broadcast our system information on all terminals

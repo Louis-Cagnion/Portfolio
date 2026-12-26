@@ -1,0 +1,26 @@
+$ grep -E '^PASS_(MAX|MIN|WARN)' /etc/login.defs
+PASS_MAX_DAYS	30
+PASS_MIN_DAYS	2
+PASS_WARN_AGE	7
+
+$ sudo cat /etc/sudoers.d/sudo_config
+[sudo] password for student:
+Defaults	passwd_tries=3
+Defaults	badpass_message="Mot de passe incorrect, essaie encore."
+Defaults	logfile="/var/log/sudo/sudo.log"
+Defaults	log_input,log_output
+Defaults	iolog_dir="/var/log/sudo"
+Defaults	requiretty
+Defaults	secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+
+$ sudo -k; sudo true   # three wrong passwords
+[sudo] password for student:
+Mot de passe incorrect, essaie encore.
+[sudo] password for student:
+Mot de passe incorrect, essaie encore.
+[sudo] password for student:
+sudo: 3 incorrect password attempts
+
+$ sudo -S id   # no terminal
+sudo: sorry, you must have a tty to run sudo
+exit code: 1

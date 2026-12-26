@@ -1,0 +1,15 @@
+Broadcast message from root@student42 (somewhere) (Sat Dec 26 17:20:01 2026):
+
+	#Architecture: Linux student42 6.1.0-27-amd64 #1 SMP PREEMPT_DYNAMIC Deb
+ian 6.1.115-1 (2024-11-01) x86_64 GNU/Linux
+	#CPU physical: 1
+	#vCPU: 2
+	#Memory Usage: 420/1966MB (21.38%)
+	#Disk Usage: 1563/28Gb (5%)
+	#CPU load: 0.0%
+	#Last boot: 2026-12-26 17:16
+	#LVM use: yes
+	#Connexions TCP: 1 ESTABLISHED
+	#User log: 1
+	#Network: IP 10.0.2.15  (08:00:27:4a:2b:42)
+	#Sudo: 31 cmd

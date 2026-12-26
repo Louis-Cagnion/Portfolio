@@ -24,6 +24,7 @@ FONTS = ('https://fonts.googleapis.com/css2?'
 # `scroll` : rangées de l'explorateur défilées hors de vue ;
 # `terminal` : transcription du terminal dans code/, commandes précédées de « $ », que le
 # rendu remplace par l'invite zsh.
+# `paint` : coloration d'un autre langage que ceux de highlight.py.
 SHOTS = [
     {
         'image': 'ultimate_libft/tree-c-1',
@@ -212,6 +213,7 @@ ICONS = {
     '.hpp': ('purple', 'H+'),
     '.js': ('yellow', 'JS'),
     '.md': ('blue', 'ⓘ'),
+    '.sh': ('orange', '$'),
     'Makefile': ('orange', 'M'),
 }
 # Marque d'une ligne d'extrait : numéro, collante, repliée et solde de blocs caché.
@@ -273,7 +275,7 @@ def read_code(name):
     return text.rstrip('\n')
 
 
-def read_excerpt(name):
+def read_excerpt(name, minimum=20):
     """Éditeurs d'un extrait : listes de (numéro, est collante, ligne, solde replié)."""
     groups = []
     for block in read_code(name).split('\n---\n'):
@@ -285,8 +287,8 @@ def read_excerpt(name):
             group.append((int(number), bool(sticky), code, delta))
         groups.append(group)
     shown = sum(len(group) for group in groups)
-    if not 20 <= shown <= 35:
-        sys.exit(f'code/{name} : {shown} lignes de code, 20 à 35 attendues')
+    if not minimum <= shown <= 35:
+        sys.exit(f'code/{name} : {shown} lignes de code, {minimum} à 35 attendues')
     return groups
 
 
@@ -314,7 +316,7 @@ def tree_row(path, is_folder, shot, open_folders):
             f'<span class="name">{escape(name)}</span></div>')
 
 
-def colors(rows):
+def colors(rows, paint=highlight):
     """
     HTML de chaque ligne montrée. Une ligne d'accolades ajoutée après un repli, puis
     retirée, garde aux crochets la couleur que leur donne le code caché.
@@ -325,7 +327,7 @@ def colors(rows):
         source.append(code)
         if delta:
             source.append(('{' if delta > 0 else '}') * abs(delta))
-    colored = highlight('\n'.join(source))
+    colored = paint('\n'.join(source))
     return [colored[index] for index in shown]
 
 
@@ -355,7 +357,7 @@ def editor(shot, rows, crumbs, focused):
         code_line(number, is_sticky, index == stuck - 1, delta is not None, html, source,
                   focused and number == shot['cursor'])
         for index, ((number, is_sticky, source, delta), html)
-            in enumerate(zip(rows, colors(rows)))
+            in enumerate(zip(rows, colors(rows, shot.get('paint', highlight))))
     )
     first, last = rows[stuck][0], rows[-1][0]
     top = 100 * (first - 1) / shot['total']
