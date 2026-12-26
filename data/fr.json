@@ -984,14 +984,14 @@
               {
                 "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-2.webp",
-                "alt": "Explorateur de fichiers d'Ultimate libft en C : les dossiers printing, proto_functions, related_to_strings et verifications dépliés",
-                "label": "Affichage, chaînes et vérifications"
+                "alt": "Le fichier ft_split.c d'Ultimate libft ouvert dans VS Code, en partie replié : le test des séparateurs, plusieurs caractères au choix, et la fonction qui vérifie ses entrées avant de découper",
+                "label": "ft_split.c : plusieurs séparateurs"
               },
               {
                 "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-cpp.webp",
-                "alt": "Explorateur de fichiers d'Ultimate libft en C++ : les en-têtes, les sources, le Makefile et le README",
-                "label": "La version C++"
+                "alt": "Le fichier getGradientColor.cpp d'Ultimate libft en C++ ouvert dans VS Code : une valeur entre un minimum et un maximum devient une couleur de terminal, du rouge au vert",
+                "label": "getGradientColor.cpp : un dégradé"
               }
             ]
           },
@@ -1238,8 +1238,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/libft/tree.webp",
-                "alt": "Explorateur de fichiers de la libft : une fonction par fichier source, les listes chaînées en bonus, libft.h et le Makefile",
-                "label": "Les fichiers de la libft"
+                "alt": "Le fichier ft_split.c de la libft ouvert dans VS Code, en grande partie replié : la libération de tous les mots déjà copiés quand une allocation échoue",
+                "label": "ft_split.c : l'échec d'allocation"
               }
             ]
           },
@@ -1259,8 +1259,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/ft_printf/tree.webp",
-                "alt": "Explorateur de fichiers de ft_printf : le dossier déplié avec ses sources, son en-tête et le Makefile",
-                "label": "Les fichiers de ft_printf"
+                "alt": "Le fichier ft_printf2.c de ft_printf ouvert dans VS Code, en partie replié : des drapeaux de mise en forme écartés quand ils sont incompatibles",
+                "label": "ft_printf2.c : arbitrer les drapeaux"
               }
             ]
           },
@@ -1280,8 +1280,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/get_next_line/tree.webp",
-                "alt": "Explorateur de fichiers de get_next_line : la fonction, ses utilitaires et son en-tête, chacun avec sa version bonus",
-                "label": "Les fichiers et leurs bonus"
+                "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié : la variable statique qui conserve l'état entre deux appels, et la libération de tout si la lecture échoue",
+                "label": "get_next_line.c : état et erreurs"
               }
             ]
           },

@@ -1,0 +1,23 @@
+13	#include "ft_printf.h"
+14	
+15+	t_struct	flags(char c, t_struct v)
+35	
+36	t_struct	flag_filter(int i, t_struct v)
+37	{
+38+		int	j;
+44		v = keep_prior_flag('0', '-', v);
+45		v = keep_prior_flag(' ', '+', v);
+46		if (srch_flag(v.flags, '0') && (v.str[i] == 'c' || v.str[i] == 's'))
+47+			v = erase_flag('0', v);
+54		if (srch_flag(v.flags, '.') && v.str[i] == 'c')
+55			v = erase_flag('.', v);
+56		if (srch_flag(v.flags, '#') && !(v.str[i] == 'x' || v.str[i] == 'X'))
+57			v = erase_flag('#', v);
+58		return (v);
+59	}
+60	
+61+	t_struct	parse_nd_flags3(int *i, t_struct v, va_list args)
+89	
+90+	t_struct	parse_nd_flags2(int *i, t_struct v, va_list args)
+112	
+113+	int	standard_conds(t_struct v, int i)

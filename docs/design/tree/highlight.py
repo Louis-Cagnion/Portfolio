@@ -1,4 +1,4 @@
-"""Coloration d'un extrait C ou JavaScript aux couleurs « Dark+ » de VS Code (ide.css)."""
+"""Coloration d'un extrait C, C++ ou JavaScript aux couleurs « Dark+ » de VS Code (ide.css)."""
 import re
 from html import escape
 
@@ -14,8 +14,10 @@ TOKEN = re.compile(
 CONTROL = frozenset('if else for while do return continue break switch case'.split())
 STORAGE = frozenset(
     'const let var function new typeof null true false undefined '
-    'int char void long double float unsigned static struct sizeof NULL'.split()
+    'int char void long double float unsigned static struct sizeof NULL static_cast'.split()
 )
+# Espace de noms et classes de la bibliothèque standard C++.
+STD_TYPES = frozenset('std string ostringstream'.split())
 # Un nom suivi de « ( », ou une clé qui reçoit une fonction.
 CALLED = re.compile(r'\s*(\(|:\s*\()')
 
@@ -26,7 +28,7 @@ def word_class(word, rest):
         return 'control'
     if word in STORAGE:
         return 'storage'
-    if word == 'va_list' or word.startswith('t_') or word.endswith('_t'):
+    if word == 'va_list' or word in STD_TYPES or word.startswith('t_') or word.endswith('_t'):
         return 'type'
     if CALLED.match(rest):
         return 'function'

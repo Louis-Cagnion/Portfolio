@@ -3,7 +3,9 @@ Images « VS Code » des bibliothèques : explorateur à gauche, un extrait rée
 
 Les extraits sont dans code/*.txt, recopiés à l'identique des dépôts sources : « numéro de
 ligne, tabulation, ligne » ; « * » après le numéro marque une ligne collante (l'en-tête du
-bloc parent, que VS Code garde en haut) ; « --- » sépare deux éditeurs empilés.
+bloc parent, que VS Code garde en haut) ; « + » une ligne repliée, suivi du solde de blocs
+caché s'il n'est pas nul ; « --- » sépare deux éditeurs empilés. Les lignes repliées ne sont
+jamais écrites ici : les extraits de l'école ne doivent pas suffire à refaire l'exercice.
 """
 import re
 import sys
@@ -16,7 +18,8 @@ HERE = Path(__file__).resolve().parent
 FONTS = ('https://fonts.googleapis.com/css2?'
          'family=Cascadia+Mono&family=Open+Sans:wght@400;600;700&display=swap')
 # Une image par entrée. `open` : dossiers dépliés en plus de ceux du fichier ouvert ;
-# `crumbs` : symboles du fil d'Ariane, un tableau par éditeur ; `total` : lignes du fichier.
+# `crumbs` : symboles du fil d'Ariane, un tableau par éditeur ; `total` : lignes du fichier ;
+# `scroll` : rangées de l'explorateur défilées hors de vue.
 SHOTS = [
     {
         'image': 'ultimate_libft/tree-c-1',
@@ -48,15 +51,96 @@ SHOTS = [
         'eol': 'LF',
         'font': 22,
     },
+    {
+        'image': 'ultimate_libft/tree-c-2',
+        'list': 'Ultimate_libft_C.txt',
+        'repo': 'Ultimate_libft_C',
+        'file': 'srcs/related_to_strings/modifiations/splits/ft_split.c',
+        'open': ['includes'],
+        'scroll': 10,
+        'excerpt': 'charset_split.txt',
+        'total': 114,
+        'crumbs': [['ft_split(char *, char *)']],
+        'cursor': 110,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 22,
+    },
+    {
+        'image': 'ultimate_libft/tree-cpp',
+        'list': 'Ultimate_libft_CPP.txt',
+        'repo': 'Ultimate_libft_CPP',
+        'file': 'srcs/getGradientColor.cpp',
+        'open': ['includes'],
+        'excerpt': 'gradient.txt',
+        'total': 27,
+        'crumbs': [['getGradientColor(double, double, double)']],
+        'cursor': 8,
+        'language': 'C++',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 28,
+    },
+    {
+        'image': 'libft/tree',
+        'list': 'libft.txt',
+        'repo': 'libft',
+        'file': 'ft_split.c',
+        'open': [],
+        'scroll': 12,
+        'excerpt': 'libft_split.txt',
+        'total': 188,
+        'crumbs': [['ft_free(char **, int)']],
+        'cursor': 51,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 28,
+    },
+    {
+        'image': 'ft_printf/tree',
+        'list': 'printf.txt',
+        'repo': 'printf',
+        'file': 'ft_printf/ft_printf2.c',
+        'open': [],
+        'excerpt': 'flag_filter.txt',
+        'total': 121,
+        'crumbs': [['flag_filter(int, t_struct)']],
+        'cursor': 44,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 28,
+    },
+    {
+        'image': 'get_next_line/tree',
+        'list': 'get_next_line.txt',
+        'repo': 'get_next_line',
+        'file': 'gnl/get_next_line.c',
+        'open': [],
+        'excerpt': 'line_save.txt',
+        'total': 134,
+        'crumbs': [['ft_line_save(char *, int)']],
+        'cursor': 28,
+        'language': 'C',
+        'indent': 'Tab Size: 4',
+        'eol': 'LF',
+        'font': 28,
+    },
 ]
 # Icône « Seti » (thème d'icônes par défaut) par nom ou extension : (classe, lettres).
 ICONS = {
     '.c': ('blue', 'C'),
+    '.cpp': ('blue', 'C+'),
     '.h': ('purple', 'H'),
+    '.hpp': ('purple', 'H+'),
     '.js': ('yellow', 'JS'),
     '.md': ('blue', 'ⓘ'),
     'Makefile': ('orange', 'M'),
 }
+# Marque d'une ligne d'extrait : numéro, collante, repliée et solde de blocs caché.
+MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
 # En-tête de l'école 42 ou adresse e-mail : jamais dans une image.
 PERSONAL = re.compile(r'\S+@\S+\.\w|\bBy:|\*{10}')
 ACTIVITY = {
@@ -100,15 +184,19 @@ Promise.all(fonts.map((font) => document.fonts.load(font))).then((faces) => {
 
 
 def read_excerpt(name):
-    """Éditeurs d'un extrait : listes de (numéro, est collante, ligne)."""
+    """Éditeurs d'un extrait : listes de (numéro, est collante, ligne, solde replié)."""
     text = (HERE / 'code' / name).read_text(encoding='utf-8')
     if PERSONAL.search(text):
         sys.exit(f'code/{name} : en-tête d\'école ou adresse e-mail dans l\'extrait')
     groups = []
     for block in text.rstrip('\n').split('\n---\n'):
         rows = [line.split('\t', 1) for line in block.split('\n')]
-        groups.append([(int(mark.rstrip('*')), mark.endswith('*'), code)
-                       for mark, code in rows])
+        group = []
+        for mark, code in rows:
+            number, sticky, folded, hidden = MARK.fullmatch(mark).groups()
+            delta = int(hidden or 0) if folded else None
+            group.append((int(number), bool(sticky), code, delta))
+        groups.append(group)
     shown = sum(len(group) for group in groups)
     if not 20 <= shown <= 35:
         sys.exit(f'code/{name} : {shown} lignes de code, 20 à 35 attendues')
@@ -139,15 +227,33 @@ def tree_row(path, is_folder, shot, open_folders):
             f'<span class="name">{escape(name)}</span></div>')
 
 
-def code_line(number, is_sticky, last_sticky, html, source, is_current):
+def colors(rows):
+    """
+    HTML de chaque ligne montrée. Une ligne d'accolades ajoutée après un repli, puis
+    retirée, garde aux crochets la couleur que leur donne le code caché.
+    """
+    source, shown = [], []
+    for _, _, code, delta in rows:
+        shown.append(len(source))
+        source.append(code)
+        if delta:
+            source.append(('{' if delta > 0 else '}') * abs(delta))
+    colored = highlight('\n'.join(source))
+    return [colored[index] for index in shown]
+
+
+def code_line(number, is_sticky, last_sticky, is_folded, html, source, is_current):
     """Une ligne de code : numéro réel, guides d'indentation et texte coloré."""
     indent = len(source.expandtabs(4)) - len(source.expandtabs(4).lstrip())
     classes = 'line' + (' sticky' if is_sticky else '') + (' last' if last_sticky else '')
     classes += ' current' if is_current else ''
+    classes += ' folded' if is_folded else ''
     guides = f'<i class="guides" style="width: {indent // 4 * 4}ch"></i>' if indent else ''
     caret = '<i class="caret"></i>' if is_current else ''
+    chevron = '<i class="chevron"></i>' if is_folded else ''
+    dots = '<i class="ellipsis">⋯</i>' if is_folded else ''
     return (f'<div class="{classes}"><span class="number">{number}</span>{guides}'
-            f'<span class="text">{html}{caret}</span></div>')
+            f'{chevron}<span class="text">{html}{caret}{dots}</span></div>')
 
 
 def editor(shot, rows, crumbs, focused):
@@ -157,12 +263,12 @@ def editor(shot, rows, crumbs, focused):
     path.append(icon(name) + escape(name))
     path += [f'<i class="symbol"></i>{escape(symbol)}' for symbol in crumbs]
     trail = '<i class="sep">›</i>'.join(f'<span>{part}</span>' for part in path)
-    colored = highlight('\n'.join(source for _, _, source in rows))
-    stuck = sum(is_sticky for _, is_sticky, _ in rows)
+    stuck = sum(is_sticky for _, is_sticky, _, _ in rows)
     lines = ''.join(
-        code_line(number, is_sticky, index == stuck - 1, html, source,
+        code_line(number, is_sticky, index == stuck - 1, delta is not None, html, source,
                   focused and number == shot['cursor'])
-        for index, ((number, is_sticky, source), html) in enumerate(zip(rows, colored))
+        for index, ((number, is_sticky, source, delta), html)
+            in enumerate(zip(rows, colors(rows)))
     )
     first, last = rows[stuck][0], rows[-1][0]
     top = 100 * (first - 1) / shot['total']
@@ -177,7 +283,7 @@ def editor(shot, rows, crumbs, focused):
 
 def cursor_column(groups, number):
     """Colonne de la fin de la ligne du curseur, tabulations comptées sur quatre."""
-    source = next(source for row, _, source in groups[-1] if row == number)
+    source = next(source for row, _, source, _ in groups[-1] if row == number)
     return len(source.expandtabs(4)) + 1
 
 

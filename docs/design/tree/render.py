@@ -1,6 +1,6 @@
 """
-Images des bibliothèques C, C++ et JavaScript : explorateur de fichiers au rendu du site
-(tree.css), ou fenêtre de VS Code avec un extrait de code (ide.py).
+Images des bibliothèques C, C++ et JavaScript : fenêtre de VS Code, explorateur de fichiers
+et extrait de code (ide.py).
 
 Les noms viennent de lists/*.txt (un chemin par ligne). Chaque image est une page HTML
 rendue par Chrome sans fenêtre, puis enregistrée en webp 1920 x 1200. Le script échoue si
@@ -16,7 +16,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -29,29 +28,10 @@ import ide  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 WIDTH, HEIGHT = 1920, 1200
+# Rangées entières que l'explorateur montre ; au-delà, VS Code fait défiler.
+TREE_ROWS = 32
 # Fenêtre plus haute que l'image : la zone utile de Chrome est plus petite que la fenêtre.
 WINDOW_HEIGHT = 1400
-FONTS = ('https://fonts.googleapis.com/css2?'
-         'family=IBM+Plex+Sans:wght@400;500;600;700&display=swap')
-# Dossiers de l'image en arborescence de l'Ultimate libft C (la première montre du code).
-SECOND_HALF = tuple(
-    f'srcs/{name}'
-    for name in ('printing', 'proto_functions', 'related_to_strings', 'verifications')
-)
-# Par bibliothèque : liste, nom du dépôt, grossissement, puis (image, colonnes, filtre).
-LIBS = [
-    ('Ultimate_libft_C.txt', 'Ultimate_libft_C', 0.92, [
-        ('ultimate_libft/tree-c-2', 4, lambda path: path.startswith(SECOND_HALF)),
-    ]),
-    ('Ultimate_libft_CPP.txt', 'Ultimate_libft_CPP', 1.8, [
-        ('ultimate_libft/tree-cpp', 1, lambda path: True),
-    ]),
-    ('libft.txt', 'libft', 1.6, [('libft/tree', 3, lambda path: True)]),
-    ('printf.txt', 'printf', 1.9, [('ft_printf/tree', 1, lambda path: True)]),
-    ('get_next_line.txt', 'get_next_line', 2.2, [
-        ('get_next_line/tree', 1, lambda path: True),
-    ]),
-]
 # Ce qui n'est pas du contenu de bibliothèque : (motif reconnu, raison).
 EXCLUSIONS = [
     (lambda path: path == '.gitignore', 'réglage Git'),
@@ -62,33 +42,6 @@ EXCLUSIONS = [
     (lambda path: path.endswith('test.txt'), 'fichier de test'),
     (lambda path: path.startswith('tests/'), 'fichiers de test'),
 ]
-# Icône par nom ou extension : (classe de couleur, lettres).
-ICONS = {
-    '.c': ('source', 'C'),
-    '.cpp': ('source', 'C++'),
-    '.h': ('header', 'H'),
-    '.hpp': ('header', 'H++'),
-    '.md': ('doc', 'MD'),
-    'Makefile': ('make', 'M'),
-}
-CHEVRON = '<svg class="chevron" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>'
-FOLDER = ('<svg class="icon folder" viewBox="0 0 24 24">'
-          '<path d="M2 5.5h7l2 2.5h11v11.5H2z"/></svg>')
-# Contrôle joué dans la page : police du site chargée, aucun texte ni rangée hors cadre.
-CHECK = """
-const font = document.fonts.load('400 20px "IBM Plex Sans"');
-font.then((faces) => document.fonts.ready.then(() => {
-    const frame = document.querySelector('.columns').getBoundingClientRect();
-    const cut = [...document.querySelectorAll('.name')].filter((name) => {
-        const box = name.getBoundingClientRect();
-        const column = name.closest('.column').getBoundingClientRect();
-        return name.scrollWidth > name.clientWidth || box.right > column.right
-            || box.bottom > frame.bottom;
-    }).map((name) => name.textContent);
-    const row = document.querySelector('.row').getBoundingClientRect().height;
-    document.body.dataset.report = JSON.stringify({ font: faces.length > 0, cut, row });
-}));
-"""
 
 
 def excluded(path):
@@ -136,80 +89,6 @@ def ancestors(path):
     """Dossiers parents d'un chemin, du plus haut au plus proche."""
     parts = path.split('/')[:-1]
     return ['/'.join(parts[:end]) for end in range(1, len(parts) + 1)]
-
-
-def fill_columns(rows, size):
-    """
-    Découpe les rangées en colonnes d'au plus `size` rangées. Chaque colonne rappelle en
-    tête les dossiers parents de sa première rangée, et ne finit pas sur un dossier.
-    """
-    columns, start = [], 0
-    while start < len(rows):
-        sticky = [(path, True, True) for path in ancestors(rows[start][0])]
-        end = min(len(rows), start + max(1, size - len(sticky)))
-        while end < len(rows) and end - start > 1 and rows[end - 1][1]:
-            end -= 1
-        columns.append(sticky + [(*row, False) for row in rows[start:end]])
-        start = end
-    return columns
-
-
-def balance(rows, count):
-    """Colonnes les plus courtes possibles pour tenir en `count` colonnes."""
-    size = max(1, len(rows) // count)
-    while len(columns := fill_columns(rows, size)) > count:
-        size += 1
-    return columns
-
-
-def file_icon(name):
-    """Icône d'un fichier : feuille marquée des lettres de son type."""
-    kind, letters = ICONS.get(name) or ICONS.get(Path(name).suffix) or ('doc', '')
-    return (f'<svg class="icon {kind}" viewBox="0 0 24 24">'
-            '<rect x="1" y="2" width="22" height="20" rx="3"/>'
-            f'<text x="12" y="16">{letters}</text></svg>')
-
-
-def row_html(path, is_folder, is_sticky):
-    """Une rangée de l'explorateur ; `data-path` marque les rangées qui comptent."""
-    name = path.rsplit('/', 1)[-1]
-    guides = '<i class="guide"></i>' * path.count('/')
-    lead = CHEVRON + FOLDER if is_folder else '<i class="chevron"></i>' + file_icon(name)
-    mark = '' if is_sticky else f' data-path="{escape(path)}"'
-    classes = 'row' + (' folder-row' if is_folder else '') + (' sticky' if is_sticky else '')
-    return (f'<div class="{classes}"{mark}>{guides}{lead}'
-            f'<span class="name">{escape(name)}</span></div>')
-
-
-def page_html(repo, zoom, columns):
-    """Page d'une image : fenêtre d'IDE, titre « EXPLORER », nom du dépôt, colonnes."""
-    body = ''.join(
-        '<div class="column">' + ''.join(row_html(*row) for row in column) + '</div>'
-        for column in columns
-    )
-    layout = 'single' if len(columns) == 1 else 'grid'
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<link rel="stylesheet" href="{(ROOT / 'css/tokens.css').as_uri()}">
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{(HERE / 'tree.css').as_uri()}">
-</head>
-<body style="--zoom: {zoom}; --count: {len(columns)}">
-<div class="window">
-  <header><i></i><i></i><i></i><span>{escape(repo)}</span></header>
-  <nav><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v10H8z M8 7H4v14h11v-4"/></svg></nav>
-  <main>
-    <h1>EXPLORER</h1>
-    <div class="repo">{CHEVRON}<span>{escape(repo)}</span></div>
-    <div class="columns {layout}">{body}</div>
-  </main>
-</div>
-<script>{CHECK}</script>
-</body>
-</html>
-"""
 
 
 class Rendered(HTMLParser):
@@ -283,28 +162,16 @@ def check_coverage(source, kept, drawn):
     print(f'{source} : {len(kept)}/{len(kept)} entrées gardées dessinées')
 
 
-def render_library(folder, source, repo, zoom, images):
-    """Les arborescences d'une bibliothèque, puis le contrôle de sa liste."""
-    kept, dropped = read_list(source)
-    rows = list(flatten(build_tree(kept)))
-    drawn = []
-    for name, count, wanted in images:
-        columns = balance([row for row in rows if wanted(row[0])], count)
-        drawn += render(folder, name, page_html(repo, zoom, columns))
-    expected = [path for path in kept if any(wanted(path) for _, _, wanted in images)]
-    check_coverage(source, expected, drawn)
-    for path, reason in dropped.items():
-        print(f'  écarté : {path} ({reason})')
-
-
 def render_shot(folder, shot):
-    """Une image VS Code : explorateur déplié jusqu'au fichier ouvert, puis le code."""
+    """Une image : explorateur déplié jusqu'au fichier ouvert, puis le code."""
     kept, _ = read_list(shot['list'])
     if shot['file'] not in kept:
         sys.exit(f'{shot["list"]} : {shot["file"]} absent, impossible de l\'ouvrir')
     open_folders = {*ancestors(shot['file']), *shot['open']}
     rows = [row for row in flatten(build_tree(kept))
             if open_folders.issuperset(ancestors(row[0]))]
+    start = shot.get('scroll', 0)
+    rows = rows[start:start + TREE_ROWS]
     drawn = render(folder, shot['image'], ide.page_html(shot, rows, open_folders))
     check_coverage(shot['list'], [path for path, _ in rows], drawn)
 
@@ -312,8 +179,6 @@ def render_shot(folder, shot):
 def main():
     """Produit et contrôle toutes les images."""
     with tempfile.TemporaryDirectory() as folder:
-        for library in LIBS:
-            render_library(Path(folder), *library)
         for shot in ide.SHOTS:
             render_shot(Path(folder), shot)
 

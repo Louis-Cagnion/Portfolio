@@ -331,6 +331,24 @@ main {
     box-shadow: 0 4px 6px -3px #000000;
 }
 
+.folded {
+    background: #264f7826;
+}
+
+.line .chevron {
+    position: absolute;
+    top: calc(var(--line) / 2 - 4px);
+    left: 98px;
+    margin: 0;
+    border-color: #c5c5c5;
+}
+
+.ellipsis {
+    margin-left: 6px;
+    padding: 0 4px;
+    color: #9a9a9a;
+}
+
 .current::before {
     content: "";
     position: absolute;
