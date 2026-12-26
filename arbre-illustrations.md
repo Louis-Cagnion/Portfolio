@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 5/13, faites 8)
+# Arbre : illustrations des fiches (feuilles validées 6/14, faites 8)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : H1
@@ -15,9 +15,10 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [x] M1 builder : images minitalk et pipex, à publier avec le lot (Louis, 26/12/2026)
   - [v] C1 builder : six images Codewars, validées (26/12/2026)
   - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
-  - [x] W1 moniteur : sept images de webserv et d'inception, à montrer à Louis (fait par : sonnet/high)
+  - [x] W1 moniteur : sept images de webserv et d'inception validées sauf la capture de Monit, à montrer à Louis (fait par : sonnet/high)
   - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
-  - [x] N1 moniteur : deux images de netpractice, à montrer à Louis (fait par : sonnet/high)
+  - [v] N1 moniteur : deux images de netpractice, validées (26/12/2026)
+  - [ ] G1 moniteur : image mémoire de get_next_line, version obligatoire ; niveau pressenti : sonnet/medium
 - D [machines virtuelles, sur une couche ou une copie]
   - [ ] L1 builder : Little Penguin 1 ; l'original et son `.sha1` intacts ; niveau pressenti : sonnet/high
   - [ ] L2 builder : ft_linux depuis l'archive compressée, sur une copie ; schémas de la publication à recréer ; niveau pressenti : sonnet/high
