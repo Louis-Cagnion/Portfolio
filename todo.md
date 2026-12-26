@@ -13,6 +13,7 @@ Constats de l'évaluation du site publié (15/11/2026) : aucune image, 4 fiches 
 
 - Illustrations manquantes (réponse de Louis du 25/12/2026 : pas d'originaux de ses publications LinkedIn) : à la fin, lui donner la liste des fiches sans illustration pour qu'il les fournisse ou qu'on les refasse ; des images peuvent se reconstruire, dont les schémas de la publication ft_linux, faits par Claude, à recréer à l'identique.
 - Illustrations par projet (consignes de Louis du 26/12/2026, règle de `docs/design/plan.md`) : minitalk, deux terminaux qui communiquent ; Codewars, arborescence par langage et sorties de plusieurs exercices de chacun (C et Python), le projet qui aura le plus d'images ; modules C++, même principe que les bibliothèques ; born2beroot, ft_linux, Little Penguin 1 et netpractice : propositions à lui soumettre.
+- Suite validée par Louis (26/12/2026) : born2beroot, reconstruire la machine d'après le sujet, ses bonus, les retours de correction et le guide GitHub qu'il désignera ; ft_linux, partir de l'archive compressée de la machine Linux, sur une copie ; Little Penguin 1, machine virtuelle présente, sur une copie ; netpractice, proposition validée ; webserv et le site HTTPS d'inception, montrer aussi le côté client dans le navigateur ; chatbot, capture d'une conversation.
 
 ## Piscine
 
