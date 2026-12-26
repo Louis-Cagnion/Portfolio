@@ -946,7 +946,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-1.webp",
+                "alt": "Skyscraper (kyu 1) en C dans VS Code : SolvePuzzle initialise les possibilités, déduit les tours à partir des indices puis lance le retour sur trace ; en dessous, le terminal affiche une grille 7×7 résolue avec ses indices",
+                "label": "Skyscraper (kyu 1) : une grille 7×7 résolue"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-2.webp",
+                "alt": "L'interpréteur d'assembleur écrit en C, ouvert dans VS Code : la boucle qui exécute les instructions, en partie repliée ; en dessous, le terminal montre un programme puis les résultats de cinq programmes",
+                "label": "Interpréteur d'assembleur : cinq programmes exécutés"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-3.webp",
+                "alt": "La fonction spiralize en C dans VS Code, sa boucle principale repliée ; en dessous, le terminal affiche une spirale de 1 dans une matrice 5×5",
+                "label": "Spiralize : une spirale dans une matrice"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-1.webp",
+                "alt": "RoboScript en Python dans VS Code : les fonctions qui développent les motifs et les répétitions, en partie repliées ; en dessous, le terminal montre les tracés obtenus pour deux programmes",
+                "label": "RoboScript : des programmes qui dessinent"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-2.webp",
+                "alt": "Un décodeur de morse en Python dans VS Code, en partie replié ; en dessous, le terminal montre un signal binaire, le morse reconnu puis la phrase en anglais",
+                "label": "Morse : d'un signal binaire à une phrase"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-3.webp",
+                "alt": "La fonction range_extraction en Python dans VS Code, sa boucle repliée ; en dessous, le terminal montre deux listes d'entiers résumées en intervalles",
+                "label": "Des listes d'entiers résumées en intervalles"
+              }
+            ]
           },
           {
             "id": "ultimate_libft",
@@ -1410,7 +1447,7 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "Faire dialoguer un client et un serveur avec deux signaux seulement, SIGUSR1 et SIGUSR2 : chaque caractère est envoyé bit par bit, et le serveur accuse réception de chacun, ce qui évite d'en perdre en route."
+                "html": "Faire dialoguer un client et un serveur avec deux signaux seulement, SIGUSR1 et SIGUSR2 : chaque caractère est envoyé bit par bit."
               }
             ],
             "links": [],

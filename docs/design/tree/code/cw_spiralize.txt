@@ -1,0 +1,24 @@
+1	/**
+2	 * @brief Fills a square matrix with a clockwise spiral of 1s.
+3	 *
+4	 * - Initializes all elements to 0.
+5	 *
+6	 * - Starts from the top-left corner and moves in a clockwise spiral.
+7	 *
+8	 * - Changes direction whenever the next step would go out of bounds
+9	 *   or encounter a previously filled cell.
+10	 *
+11	 * @param n Size of the square matrix.
+12	 * @param spiral The n x n matrix to fill with the spiral pattern.
+13	 */
+14	void spiralize(int n, int spiral[n][n])
+15	{
+16		for (int i = 0; i < n; i++)
+17			for (int j = 0; j < n; j++)
+18				spiral[i][j] = 0;
+19		int dl[] = {1, 0, -1, 0};
+20		int dc[] = {0, 1, 0, -1};
+21		int x = 0, y = 0, dir = 0;
+22		for (int steps = 0; steps < (n * n);)
+23+-1		{
+43	}

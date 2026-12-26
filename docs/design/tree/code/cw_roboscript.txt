@@ -1,0 +1,20 @@
+3	def expand_patterns(code, pattern_dict, call_stack=None):
+4		if call_stack is None:
+5			call_stack = {}
+6+		def replace_match(match):
+16		return re.sub( r'P(\d+)', replace_match, code)
+17	
+18	def remove_patterns(code):
+19		pattern_regex  = r'p(\d+)(.*?)q'
+20		pattern_dict = {}
+21+		for id, seq in re.findall(pattern_regex , code):
+26		return expand_patterns(re.sub(pattern_regex, '', code), pattern_dict)
+27	
+28	def full_string(code):
+29		return re.sub(r'(.)\d+', lambda m: m[1] * int(m[0][1:]), code)
+30	
+31+	def find_group(code):
+43	
+44+	def RS2_decode(code):
+53	
+54+	def execute(code):

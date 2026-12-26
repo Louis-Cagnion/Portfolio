@@ -946,7 +946,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-1.webp",
+                "alt": "Skyscraper (kyu 1) in C in VS Code: SolvePuzzle initialises the candidates, deduces towers from the clues, then runs the backtracking; below, the terminal shows a solved 7×7 grid with its clues",
+                "label": "Skyscraper (kyu 1): a solved 7×7 grid"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-2.webp",
+                "alt": "The assembler interpreter written in C, open in VS Code: the loop that runs the instructions, partly folded; below, the terminal shows one program, then the results of five programs",
+                "label": "Assembler interpreter: five programs run"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-3.webp",
+                "alt": "The spiralize function in C in VS Code, its main loop folded; below, the terminal shows a spiral of 1s in a 5×5 matrix",
+                "label": "Spiralize: a spiral in a matrix"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-1.webp",
+                "alt": "RoboScript in Python in VS Code: the functions that expand patterns and repetitions, partly folded; below, the terminal shows the paths drawn by two programs",
+                "label": "RoboScript: programs that draw"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-2.webp",
+                "alt": "A Morse code decoder in Python in VS Code, partly folded; below, the terminal shows a binary signal, the recognised Morse code, then the English sentence",
+                "label": "Morse: from a binary signal to a sentence"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-3.webp",
+                "alt": "The range_extraction function in Python in VS Code, its loop folded; below, the terminal shows two lists of integers summarised as ranges",
+                "label": "Lists of integers summarised as ranges"
+              }
+            ]
           },
           {
             "id": "ultimate_libft",
@@ -1407,7 +1444,7 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "Make a client and a server talk using only two signals, SIGUSR1 and SIGUSR2: each character is sent bit by bit, and the server acknowledges each one, so none gets lost on the way."
+                "html": "Make a client and a server talk using only two signals, SIGUSR1 and SIGUSR2: each character is sent bit by bit."
               }
             ],
             "links": [],

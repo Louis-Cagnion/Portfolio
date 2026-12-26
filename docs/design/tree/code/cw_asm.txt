@@ -1,0 +1,20 @@
+44	char	*exec_routine(char **arr_cmds, int routine_lvl)
+45	{
+46+		if (!arr_cmds || !*arr_cmds)
+48		char *answer = (char *)-1;
+49	
+50		for (int j = 0; arr_cmds[j]; j++)//while i didn't reach the end of the asm
+51		{
+56			if ( end || !strncmp(arr_cmds[j], "end", 3))// if i have end, i quit the exec and return answer
+57				return (end = true, answer);
+58			else if (routine_lvl && !strncmp(arr_cmds[j], "ret", 3))//if i have ret and i'm in a sub_routine, i quit the sub_routine
+59				return (ret = true, answer);
+60+			else if (!strncmp(arr_cmds[j], "msg ", 4))//if i have msg, i go get the message
+66+			else if (!strncmp(arr_cmds[j], "call ", 5))//if i have call, i go execute the sub_routine of the label
+72			else if (arr_cmds[j][strlen(arr_cmds[j]) - 1] == ':')
+73				skip_sub_routine(arr_cmds, &j);
+74+			else if (arr_cmds[j][0] == 'j')
+87+			else
+98		}
+99		return (answer);
+100	}

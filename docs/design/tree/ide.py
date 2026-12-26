@@ -24,7 +24,8 @@ FONTS = ('https://fonts.googleapis.com/css2?'
 # `scroll` : rangées de l'explorateur défilées hors de vue ;
 # `terminal` : transcription du terminal dans code/, commandes précédées de « $ », que le
 # rendu remplace par l'invite zsh.
-# `paint` : coloration d'un autre langage que ceux de highlight.py.
+# `paint` : coloration d'un autre langage que ceux de highlight.py ;
+# `side` : largeur de l'explorateur en pixels, pour des noms longs (320 sinon).
 SHOTS = [
     {
         'image': 'ultimate_libft/tree-c-1',
@@ -212,14 +213,17 @@ ICONS = {
     '.h': ('purple', 'H'),
     '.hpp': ('purple', 'H+'),
     '.js': ('yellow', 'JS'),
+    '.py': ('blue', 'PY'),
+    '.txt': ('purple', '≡'),
     '.md': ('blue', 'ⓘ'),
     '.sh': ('orange', '$'),
     'Makefile': ('orange', 'M'),
 }
 # Marque d'une ligne d'extrait : numéro, collante, repliée et solde de blocs caché.
 MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
-# Séquence ANSI d'un terminal : couleur 24 bits, ou retour à la couleur normale.
-ANSI = re.compile(r'\x1b\[(?:38;2;(\d+);(\d+);(\d+)|0)m')
+# Séquence ANSI de style d'un terminal, et couleurs de base du terminal sombre de VS Code.
+ANSI = re.compile(r'\x1b\[([\d;]*)m')
+ANSI_COLORS = {31: '#cd3131', 32: '#0dbc79', 33: '#e5e510', 36: '#11a8cd'}
 # Invite du thème zsh « robbyrussell », sans nom d'utilisateur ni de machine.
 PROMPT = ('<b class="prompt-arrow">➜</b>  <b class="prompt-folder">{folder}</b> '
           '<b class="prompt-git">git:(</b><b class="prompt-branch">main</b>'
@@ -370,12 +374,31 @@ def editor(shot, rows, crumbs, focused):
 </section>"""
 
 
+def ansi_style(codes, style):
+    """Style d'un terminal après une séquence : couleur, gras et souligné cumulés."""
+    values = [int(value or 0) for value in codes.split(';')]
+    if values[:2] == [38, 2]:
+        return {**style, 'color': f'rgb({values[2]}, {values[3]}, {values[4]})'}
+    for value in values:
+        if value == 0:
+            style = {}
+        elif value == 1:
+            style = {**style, 'font-weight': '700'}
+        elif value == 4:
+            style = {**style, 'text-decoration': 'underline'}
+        else:
+            style = {**style, 'color': ANSI_COLORS[value]}
+    return style
+
+
 def terminal_line(line):
-    """HTML d'une ligne de terminal : les couleurs ANSI 24 bits du programme sont rendues."""
+    """HTML d'une ligne de terminal : les couleurs et styles ANSI du programme sont rendus."""
     parts = ANSI.split(escape(line))
-    html = parts[0]
-    for red, green, blue, text in zip(*[iter(parts[1:])] * 4):
-        html += f'<b style="color: rgb({red}, {green}, {blue})">{text}</b>' if red else text
+    html, style = parts[0], {}
+    for codes, text in zip(parts[1::2], parts[2::2]):
+        style = ansi_style(codes, style)
+        css = '; '.join(f'{key}: {value}' for key, value in style.items())
+        html += f'<b style="{css}">{text}</b>' if css and text else text
     return html
 
 
@@ -423,6 +446,7 @@ def page_html(shot, tree_rows, open_folders):
         outline(paths, key) for key, paths in ACTIVITY.items() if key != 'files')
     foot = ''.join(outline(paths, key) for key, paths in FOOT.items())
     column = cursor_column(groups, shot['cursor'])
+    columns = f"grid-template-columns: 68px {shot.get('side', 320)}px 1fr"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -431,7 +455,7 @@ def page_html(shot, tree_rows, open_folders):
 <link rel="stylesheet" href="{(HERE / 'ide.css').as_uri()}">
 </head>
 <body style="--font: {shot['font']}px; --first: {len(groups[0])}">
-<div class="window {'split-view' if len(groups) > 1 else 'single'}">
+<div class="window {'split-view' if len(groups) > 1 else 'single'}" style="{columns}">
   <div class="title-bar"><i class="logo"></i>{menus}
     <span class="title">{escape(name)} - {escape(shot['repo'])} - Visual Studio Code</span>
     <i class="controls">─&#8195;☐&#8195;✕</i></div>

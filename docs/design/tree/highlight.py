@@ -1,9 +1,9 @@
-"""Coloration d'un extrait C, C++ ou JavaScript aux couleurs « Dark+ » de VS Code (ide.css)."""
+"""Coloration d'un extrait aux couleurs « Dark+ » de VS Code (ide.css) : C, C++, JavaScript."""
 import re
 from html import escape
 
 TOKEN = re.compile(
-    r'(?P<comment>/\*.*?\*/|//[^\n]*)'
+    r'(?P<comment>/\*(?:.*?\*/|[^\n]*)|//[^\n]*)'
     r'|(?P<string>"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|`(?:\\.|[^`\\])*`)'
     r'|(?P<digit>\b\d+\b)'
     r'|(?P<word>[A-Za-z_]\w*)'
@@ -14,7 +14,8 @@ TOKEN = re.compile(
 CONTROL = frozenset('if else for while do return continue break switch case'.split())
 STORAGE = frozenset(
     'const let var function new typeof null true false undefined '
-    'int char void long double float unsigned static struct sizeof NULL static_cast'.split()
+    'int char bool void long double float unsigned static struct sizeof '
+    'NULL static_cast'.split()
 )
 # Espace de noms et classes de la bibliothèque standard C++.
 STD_TYPES = frozenset('std string ostringstream'.split())
@@ -36,9 +37,15 @@ def word_class(word, rest):
 
 
 def highlight(source):
+    """HTML de chaque ligne d'un extrait C, C++ ou JavaScript."""
+    return paint_tokens(source, TOKEN, word_class)
+
+
+def paint_tokens(source, token, classify):
     """
-    HTML de chaque ligne de `source`. Les paires de crochets prennent trois couleurs selon
-    leur profondeur : `source` commence donc hors de tout bloc (lignes collantes d'abord).
+    HTML de chaque ligne de `source`, découpée par l'expression `token` d'un langage. Les
+    paires de crochets prennent trois couleurs selon leur profondeur : `source` commence donc
+    hors de tout bloc (lignes collantes d'abord).
     """
     lines, depth, end = [''], 0, 0
 
@@ -50,11 +57,11 @@ def highlight(source):
                 piece = escape(piece, quote=False)
                 lines[-1] += f'<b class="{kind}">{piece}</b>' if kind else piece
 
-    for match in TOKEN.finditer(source):
+    for match in token.finditer(source):
         emit(source[end:match.start()])
         text, kind, end = match.group(), match.lastgroup, match.end()
         if kind == 'word':
-            kind = word_class(text, source[end:])
+            kind = classify(text, source[end:])
         elif kind == 'arrow':
             kind = 'storage'
         elif kind == 'bracket':

@@ -1,0 +1,18 @@
+$ python3 roboscript_demo.py "p1(F3LF4R)2F2qP1(RF2)2P1"
+        ***
+        * *
+     ******
+     *  *  
+     ****  
+     *     
+  ****     
+  *  *     
+  ****     
+  *        
+***        
+$ python3 roboscript_demo.py "p312F4RqP312P312P312P312"
+*****
+*   *
+*   *
+*   *
+*****

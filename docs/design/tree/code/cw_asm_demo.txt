@@ -1,0 +1,17 @@
+$ cat program.asm
+; My first program
+mov  a, 5
+inc  a
+call function
+msg  '(5+1)/2 = ', a    ; output message
+end
+
+function:
+    div  a, 2
+    ret
+$ for p in program factorial fibonacci gcd power; do ./demo $p.asm | tail -n 1; done
+(5+1)/2 = 3
+5! = 120
+Term 8 of Fibonacci series is: 21
+gcd(81, 153) = 9
+2^10 = 1024

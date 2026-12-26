@@ -1,0 +1,24 @@
+1	def range_extraction(args):
+2		"""
+3			Summarize a list of integers by collapsing consecutive sequences into ranges.
+4	
+5			args:
+6				args: A list of integers sorted in ascending order.
+7	
+8			Consecutive numbers of length 3 or more are represented as "start-end".
+9			Numbers that are isolated or in pairs are left as individual numbers.
+10	
+11			returns:
+12				A string representing the summarized ranges, separated by commas.
+13	
+14			example:
+15				>>> solution([-10, -9, -8, -6, -3, -2, -1, 0, 1, 3, 4, 5])
+16				'-10--8,-6,-3-1,3-5'
+17				>>> solution([1, 2, 3, 5, 6])
+18				'1-3,5,6'
+19		"""
+20		if not args:
+21			return ""
+22		answer, start = [], 0
+23+		while start < len(args):
+32		return ",".join(answer)

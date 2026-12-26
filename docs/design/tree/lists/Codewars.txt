@@ -1,0 +1,89 @@
+.vscode/settings.json
+README.md
+c/alphanumeric.c
+c/assembler_interpreter/.vscode/settings.json
+c/assembler_interpreter/Makefile
+c/assembler_interpreter/includes/assembler_interpreter.h
+c/assembler_interpreter/includes/comparisons.h
+c/assembler_interpreter/includes/labels.h
+c/assembler_interpreter/includes/message.h
+c/assembler_interpreter/includes/movements.h
+c/assembler_interpreter/includes/utils.h
+c/assembler_interpreter/srcs/assembler_interpreter.c
+c/assembler_interpreter/srcs/comparisons.c
+c/assembler_interpreter/srcs/globals.c
+c/assembler_interpreter/srcs/labels.c
+c/assembler_interpreter/srcs/main.c
+c/assembler_interpreter/srcs/message.c
+c/assembler_interpreter/srcs/movements.c
+c/assembler_interpreter/srcs/utils.c
+c/decode_morse.c
+c/driving_licence.c
+c/find_short.c
+c/formatDuration.c
+c/ft_multiply.c
+c/human_readable_time.c
+c/isValidWalk.c
+c/is_merge.c
+c/is_prime.c
+c/knight.c
+c/kyu 1/.vscode/settings.json
+c/kyu 1/Makefile
+c/kyu 1/includes/skyscraper.h
+c/kyu 1/speedtest.sh
+c/kyu 1/src/main.c
+c/kyu 1/src/s_backtracking.c
+c/kyu 1/src/s_backtracking_utils.c
+c/kyu 1/src/s_deduction.c
+c/kyu 1/src/s_print.c
+c/kyu 1/src/s_utils.c
+c/kyu 1/src/skyscraper.c
+c/last_digit.c
+c/likes.c
+c/longest_word.c
+c/mix.c
+c/multiply.c
+c/nbyear.c
+c/parse_int.c
+c/rev_wstr.c
+c/rgb.c
+c/roman_numerals_helper.c
+c/score.c
+c/simple_assembler.c
+c/snail.c
+c/soluce.c
+c/spiralize.c
+c/square_digits.c
+c/strsum.c
+c/sum_dig_pow.c
+c/the_observed_pin.c
+c/tribonacci.c
+c/ultimate_last_digit.c
+c/valid_braces.c
+c/xo.c
+python/functions/RoboScript/.vscode/settings.json
+python/functions/RoboScript/RoboScript_1.py
+python/functions/RoboScript/RoboScript_2.py
+python/functions/RoboScript/RoboScript_3.py
+python/functions/RoboScript/RoboScript_4.py
+python/functions/RoboScript/RoboScript_5.py
+python/functions/RoboScript/__init__.py
+python/functions/RoboScript/mise_en_page.py
+python/functions/RoboScript/text.txt
+python/functions/__init__.py
+python/functions/add_binary.py
+python/functions/add_to_average.py
+python/functions/count_arara.py
+python/functions/decode.py
+python/functions/dig_pow.py
+python/functions/high_and_low.py
+python/functions/is_interesting.py
+python/functions/luck_check.py
+python/functions/morse/__init__.py
+python/functions/morse/advanced_decode_morse.py
+python/functions/morse/decode_morse.py
+python/functions/morse/decode_morse_irl.py
+python/functions/range_extraction.py
+python/functions/strip_comments.py
+python/functions/unique_in_order.py
+python/help.py

@@ -1,0 +1,20 @@
+1	#include "skyscraper.h"
+2	
+3+	/**
+28	int **SolvePuzzle(int *clues)
+29	{
+30		//return NULL if clues == NULL
+31		if (!clues)
+32			return (NULL);
+33	
+34		//init the boards of available numbers
+35		int available_nbs[N][N] = {0}, solution[N][N] = {0};
+36		init_availability(available_nbs);
+37		put_towers_deduced(available_nbs, solution, clues);
+38		//return the solution
+39		if (!backtracking_solve(available_nbs, solution, clues, 0))
+40			return NULL;
+41		int **result = init_solution();
+42+		for (int line = 0; line < N; line++)
+45		return result;
+46	}
