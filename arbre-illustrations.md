@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 5/12, faites 5)
+# Arbre : illustrations des fiches (feuilles validées 5/12, faites 6)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : N1
@@ -12,7 +12,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] B1 moniteur : exigences du sujet toutes tenues (26/12/2026)
   - [v] B2 builder : quatre images publiées (fait par sonnet/medium, une relance)
 - C [programmes à lancer]
-  - [!] M1 builder : deux images faites ; dépend de : rendu de minitalk vérifié à l'école, correction de pipex
+  - [x] M1 builder : images minitalk et pipex, à publier avec le lot (Louis, 26/12/2026)
   - [v] C1 builder : six images Codewars, validées (26/12/2026)
   - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
   - [~] W1 builder : webserv et site HTTPS d'inception, côté client dans le navigateur ; niveau pressenti : sonnet/high
