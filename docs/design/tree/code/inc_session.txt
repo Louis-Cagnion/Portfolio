@@ -1,0 +1,14 @@
+$ docker compose -f srcs/docker-compose.yml ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}'
+SERVICE          IMAGE                STATUS
+adminer          adminer:1.0          Up 2 minutes
+ftp              ftp:1.0              Up About a minute
+mariadb          mariadb:1.0          Up 2 minutes
+monit            monit:1.0            Up About a minute
+nginx            nginx:1.0            Up About a minute
+redis            redis:1.0            Up 2 minutes
+static_website   static_website:1.0   Up 2 minutes
+wordpress        wordpress:1.0        Up 2 minutes
+$ curl -skv --resolve student.42.fr:443:127.0.0.1 https://student.42.fr -o /dev/null |& grep 'SSL co\|subj\|< HT'
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+*  subject: C=FR; ST=42; L=Intra; O=42; CN=student.42.fr
+< HTTP/1.1 200 OK

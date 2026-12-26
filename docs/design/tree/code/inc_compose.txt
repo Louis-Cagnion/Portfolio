@@ -1,0 +1,23 @@
+2	services:
+3+	  mariadb:
+22+	  wordpress:
+44	  nginx:
+45+	    build:
+49	    image: nginx:1.0
+50	    container_name: nginx
+51	    restart: unless-stopped
+52	    env_file:
+53	      - .env
+54	    depends_on:
+55	      - wordpress
+56	    volumes:
+57	      - wordpress_data:/var/www/wordpress:ro
+58	    networks:
+59	      - inception
+60	    ports:
+61	      - "443:443"
+63+	  redis:
+74+	  ftp:
+97+	  adminer:
+111+	  static_website:
+125+	  monit:

@@ -1750,7 +1750,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/inception/tree-compose.webp",
+                "alt": "docker-compose.yml in VS Code, the nginx service expanded; below, the terminal lists the eight running services then a TLSv1.3 connection to the site, response 200",
+                "label": "Eight Docker services, with Nginx serving HTTPS on port 443"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/inception/client-wordpress.webp",
+                "alt": "Home page of the \"Inception\" WordPress site in the browser",
+                "label": "In the browser: WordPress served over HTTPS"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/inception/client-static.webp",
+                "alt": "Portfolio home page served by the static website container",
+                "label": "Bonus: a static website, this portfolio, served by its own container"
+              }
+            ]
           },
           {
             "id": "webserv",

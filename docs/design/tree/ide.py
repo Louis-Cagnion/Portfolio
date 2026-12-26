@@ -229,6 +229,8 @@ ICONS = {
     'Makefile': ('orange', 'M'),
     'Dockerfile': ('blue', '▤'),
     'test': ('purple', '≡'),
+    '.env': ('yellow', '⚙'),
+    '.gitignore': ('orange', '◆'),
 }
 # Marque d'une ligne d'extrait : numéro, collante, repliée et solde de blocs caché.
 MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
