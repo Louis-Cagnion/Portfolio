@@ -1400,7 +1400,7 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "Make a client and a server talk using only two signals, SIGUSR1 and SIGUSR2: each character is sent bit by bit, and the server acknowledges each one, so none gets lost on the way."
+                "html": "Make a client and a server talk using only two signals, SIGUSR1 and SIGUSR2: each character is sent bit by bit."
               }
             ],
             "links": [],

@@ -1403,7 +1403,7 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "Faire dialoguer un client et un serveur avec deux signaux seulement, SIGUSR1 et SIGUSR2 : chaque caractère est envoyé bit par bit, et le serveur accuse réception de chacun, ce qui évite d'en perdre en route."
+                "html": "Faire dialoguer un client et un serveur avec deux signaux seulement, SIGUSR1 et SIGUSR2 : chaque caractère est envoyé bit par bit."
               }
             ],
             "links": [],
