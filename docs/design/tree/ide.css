@@ -460,7 +460,37 @@ main {
 .output {
     display: flex;
     align-items: center;
+    color: #9d9d9d;
     white-space: pre;
+}
+
+/* Invite zsh « robbyrussell » aux couleurs du terminal sombre de VS Code, puis la commande. */
+.prompt-arrow,
+.prompt-folder,
+.prompt-git,
+.prompt-branch,
+.prompt-command {
+    font-weight: 700;
+}
+
+.prompt-arrow {
+    color: #23d18b;
+}
+
+.prompt-folder {
+    color: #29b8db;
+}
+
+.prompt-git {
+    color: #3b8eea;
+}
+
+.prompt-branch {
+    color: #f14c4c;
+}
+
+.prompt-command {
+    color: #ffffff;
 }
 
 .block {

@@ -18,11 +18,12 @@ from highlight import highlight
 
 HERE = Path(__file__).resolve().parent
 FONTS = ('https://fonts.googleapis.com/css2?'
-         'family=Cascadia+Mono&family=Open+Sans:wght@400;600;700&display=swap')
+         'family=Cascadia+Mono:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap')
 # Une image par entrée. `open` : dossiers dépliés en plus de ceux du fichier ouvert ;
 # `crumbs` : symboles du fil d'Ariane, un tableau par éditeur ; `total` : lignes du fichier ;
 # `scroll` : rangées de l'explorateur défilées hors de vue ;
-# `terminal` : transcription du terminal dans code/, commandes précédées de « $ ».
+# `terminal` : transcription du terminal dans code/, commandes précédées de « $ », que le
+# rendu remplace par l'invite zsh.
 SHOTS = [
     {
         'image': 'ultimate_libft/tree-c-1',
@@ -152,6 +153,10 @@ ICONS = {
 MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
 # Séquence ANSI d'un terminal : couleur 24 bits, ou retour à la couleur normale.
 ANSI = re.compile(r'\x1b\[(?:38;2;(\d+);(\d+);(\d+)|0)m')
+# Invite du thème zsh « robbyrussell », sans nom d'utilisateur ni de machine.
+PROMPT = ('<b class="prompt-arrow">➜</b>  <b class="prompt-folder">{folder}</b> '
+          '<b class="prompt-git">git:(</b><b class="prompt-branch">main</b>'
+          '<b class="prompt-git">)</b> ')
 # En-tête de l'école 42 ou adresse e-mail : jamais dans une image.
 PERSONAL = re.compile(r'\S+@\S+\.\w|\bBy:|\*{10}')
 ACTIVITY = {
@@ -171,7 +176,7 @@ FOOT = {
 }
 # Contrôle joué dans la page : polices chargées, aucun texte hors de son cadre.
 CHECK = """
-const fonts = ['22px "Cascadia Mono"', '20px "Open Sans"'];
+const fonts = ['22px "Cascadia Mono"', 'bold 22px "Cascadia Mono"', '20px "Open Sans"'];
 Promise.all(fonts.map((font) => document.fonts.load(font))).then((faces) => {
     document.fonts.ready.then(() => {
         const frames = '.code, .side, .crumbs, .tabs, .panel, .title-bar, .status';
@@ -307,19 +312,26 @@ def terminal_line(line):
     return html
 
 
-def terminal(name):
+def terminal(name, folder):
     """Panneau « Terminal » de VS Code : la transcription, puis une invite en attente."""
     if not name:
         return ''
-    lines = ''.join(f'<div class="output"><span>{terminal_line(line)}</span></div>'
-                    for line in read_code(name).split('\n'))
+    prompt = PROMPT.format(folder=escape(folder))
+    rows = []
+    for line in read_code(name).split('\n'):
+        if line.startswith('$ '):
+            command = terminal_line(line[2:])
+            rows.append(f'<span>{prompt}<b class="prompt-command">{command}</b></span>')
+        else:
+            rows.append(f'<span>{terminal_line(line)}</span>')
+    rows.append(f'<span>{prompt}</span><i class="block"></i>')
+    lines = ''.join(f'<div class="output">{row}</div>' for row in rows)
     views = ''.join(f'<span class="view">{view}</span>'
                     for view in ('PROBLEMS', 'OUTPUT', 'DEBUG CONSOLE'))
     return f"""<section class="panel">
   <div class="views">{views}<span class="view active">TERMINAL</span>
-    <span class="view">PORTS</span><span class="shell">＋ bash ⌄&#8195;···&#8195;×</span></div>
-  <div class="shell-text">{lines}<div class="output"><span>$ </span><i class="block"></i></div>
-  </div>
+    <span class="view">PORTS</span><span class="shell">＋ zsh ⌄&#8195;···&#8195;×</span></div>
+  <div class="shell-text">{lines}</div>
 </section>"""
 
 
@@ -364,7 +376,7 @@ def page_html(shot, tree_rows, open_folders):
     <div class="section fold"><i class="chevron"></i>OUTLINE</div>
     <div class="section fold"><i class="chevron"></i>TIMELINE</div>
   </aside>
-  <main>{editors}{terminal(shot.get('terminal'))}</main>
+  <main>{editors}{terminal(shot.get('terminal'), shot['repo'])}</main>
   <div class="status">
     <span class="remote">&gt;&lt;</span>
     <span>{outline(ACTIVITY['branch'], 'small')}main</span>
