@@ -831,7 +831,7 @@
               {
                 "intro": "You can check it out",
                 "label": "here",
-                "href": "https://louis-cagnion.github.io/Chatbot/"
+                "href": "https://github.com/Louis-Cagnion/Chatbot"
               }
             ],
             "media": []
@@ -1235,7 +1235,7 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "The very first project of the curriculum: recreate about forty functions of the C standard library (string and memory handling, conversions, output), then, as a bonus, a small linked-list toolbox. This library then followed me through all my C projects, to the point of becoming the Ultimate libft."
+                "html": "The very first project of the curriculum: recreate about forty functions of the C standard library (string and memory handling, conversions, output), then, as a bonus, a small linked-list toolbox. The functions taken from the standard library had to behave like the originals, crashes included: the point is to reproduce them, not to harden them against errors the original does not handle. This library then followed me through all my C projects, to the point of becoming the Ultimate libft."
               }
             ],
             "links": [],

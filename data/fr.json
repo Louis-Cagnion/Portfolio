@@ -831,7 +831,7 @@
               {
                 "intro": "Vous pouvez y jeter un œil",
                 "label": "ici",
-                "href": "https://louis-cagnion.github.io/Chatbot/"
+                "href": "https://github.com/Louis-Cagnion/Chatbot"
               }
             ],
             "media": []
@@ -1238,7 +1238,7 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "Le tout premier projet du cursus : recréer une quarantaine de fonctions de la bibliothèque standard du C (manipulation de chaînes et de mémoire, conversions, affichage), puis, en bonus, une petite boîte à outils de listes chaînées. Cette bibliothèque m'a ensuite suivi dans tous mes projets C, au point de devenir l'Ultimate libft."
+                "html": "Le tout premier projet du cursus : recréer une quarantaine de fonctions de la bibliothèque standard du C (manipulation de chaînes et de mémoire, conversions, affichage), puis, en bonus, une petite boîte à outils de listes chaînées. Les fonctions reprises de la bibliothèque standard devaient se comporter comme les originales, plantages compris : on les reproduit, sans les blinder contre des erreurs que l'originale ne gère pas. Cette bibliothèque m'a ensuite suivi dans tous mes projets C, au point de devenir l'Ultimate libft."
               }
             ],
             "links": [],
