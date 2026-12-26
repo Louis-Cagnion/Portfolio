@@ -1,7 +1,7 @@
-# Arbre : illustrations des fiches (feuilles validées 5/13, faites 7)
+# Arbre : illustrations des fiches (feuilles validées 5/13, faites 8)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
-Prochaine feuille prête : N1
+Prochaine feuille prête : H1
 Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Publication : une seule, quand le lot est complet (Louis, 26/12/2026 : « on ne publie pas a moitie »).
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
@@ -17,7 +17,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
   - [x] W1 moniteur : sept images de webserv et d'inception, à montrer à Louis (fait par : sonnet/high)
   - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
-  - [ ] N1 builder : netpractice, proposition validée par Louis ; niveau pressenti : sonnet/medium
+  - [x] N1 moniteur : deux images de netpractice, à montrer à Louis (fait par : sonnet/high)
 - D [machines virtuelles, sur une couche ou une copie]
   - [ ] L1 builder : Little Penguin 1 ; l'original et son `.sha1` intacts ; niveau pressenti : sonnet/high
   - [ ] L2 builder : ft_linux depuis l'archive compressée, sur une copie ; schémas de la publication à recréer ; niveau pressenti : sonnet/high
@@ -32,4 +32,4 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - Codewars n'est pas un projet d'école : son code se montre déplié (Louis, 26/12/2026).
 - `main` ne reçoit que des images que Louis a vues.
 - W1 : relire chaque image à la recherche d'un défaut du code avant de la garder ; inception se rejoue sur une copie (`docker compose -p`, images déjà construites, mots de passe jetables), arrêtée par `down -v`.
-- N1, proposition validée par Louis : un schéma réseau à nous (jamais un niveau recopié avec sa solution) avec ses adresses, et un petit programme qui calcule les sous-réseaux et prouve que les machines se joignent ; tâche de dessin : charger `frontend-design` et `impeccable`.
+- N1 : `docs/design/tree/netpractice.py` rend les deux images depuis le réseau de `netpractice_check.py` ; les légendes disent que ce programme est écrit pour la fiche.
