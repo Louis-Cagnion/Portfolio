@@ -1,0 +1,25 @@
+13	#include "libft.h"
+14	
+15+	static void	ft_env_sort2(t_list **prev, t_list **cur, t_list **after)
+31	
+32	/**
+33	 * @brief
+34	 * Sort a chain list.
+35	*/
+36	void	ft_list_sort(t_list **begin_list)
+37	{
+38		t_list	*prev;
+39		t_list	*cur;
+40		t_list	*after;
+41	
+42		while (!ft_is_sorted_list(*begin_list))
+43		{
+44			prev = *begin_list;
+45			cur = prev->next;
+46			after = cur->next;
+47			if (ft_strcmp((char *)prev->data, (char *)cur->data) > 0)
+48+1			{
+53			}
+54			ft_env_sort2(&prev, &cur, &after);
+55		}
+56	}

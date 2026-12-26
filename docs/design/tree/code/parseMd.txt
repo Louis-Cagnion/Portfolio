@@ -1,20 +1,11 @@
 687*	function parseAppendText(pageDiv, fileName, fileText) {
-706*	    const rules = [
-736	        {
-737	            name: 'blockquote',
-738	            priority: 800,
-739	            test: (ctx) => quotesRegex.test(ctx.line),
-740	            run: (ctx) => {
-741	                let [quotesBlock, newI] = getFullList(ctx.lines, ctx.i, ctx.length, quotesRegex);
-742	                if (!quotesBlock)
-743	                    return ;
-744	                createQuotesFromText(quotesBlock, ctx.pageDiv, ctx.fileName, quotesRegex);
-745	                ctx.i = newI;
-746	            }
-747	        },
----
-687*	function parseAppendText(pageDiv, fileName, fileText) {
 825*	    for(let i = 0; i < textLength; i++) {
+826	        ctx.i = i;
+827	        ctx.line = textLines[ctx.i];
+828	        /* ignore empty lines */
+829	        if (ctx.line.trim() === '')
+830	            continue;
+831	        /* replace md inline synthaxe to html equivalent */
 832	        ctx.line = mdToHtmlFormatting(ctx.line);
 833	        /* identify a forced return */
 834	        if (endSpaceRegex.test(ctx.line)) {

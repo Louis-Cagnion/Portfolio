@@ -978,19 +978,19 @@
               {
                 "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-1.webp",
-                "alt": "The multi_free.c file of the C Ultimate libft open in VS Code: a variadic function that frees strings and string arrays in a single call, using the types announced by its first argument",
-                "label": "multi_free.c: one call to free all"
+                "alt": "Ultimate libft's multi_free.c open in VS Code: a variadic function that frees strings and string arrays in a single call; below, the terminal shows Valgrind confirming that everything was freed",
+                "label": "multi_free.c: free in one call"
               },
               {
                 "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-2.webp",
-                "alt": "The ft_split.c file of the C Ultimate libft open in VS Code, partly folded: the check against a set of separators, and the function that validates its input before splitting",
-                "label": "ft_split.c: several separators"
+                "alt": "Ultimate libft's ft_list_sort.c open in VS Code, partly folded: sorting a linked list; below, the terminal shows five words before and after sorting",
+                "label": "ft_list_sort.c: sorting a linked list"
               },
               {
                 "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-cpp.webp",
-                "alt": "The getGradientColor.cpp file of the C++ Ultimate libft open in VS Code: a value between a minimum and a maximum becomes a terminal color, from red to green",
+                "alt": "Ultimate libft's getGradientColor.cpp open in VS Code: the function that computes a colour between a minimum and a maximum; below, the terminal shows the resulting gradient, from red to cyan",
                 "label": "getGradientColor.cpp: a gradient"
               }
             ]
@@ -1011,8 +1011,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/libft_javascript/tree.webp",
-                "alt": "The parseMd.js file of Libft JavaScript open in VS Code, on the Markdown converter: the blockquote rule, then the loop that hands each line to the first rule that recognises it",
-                "label": "parseMd.js: the rule engine"
+                "alt": "Libft JavaScript's parseMd.js open in VS Code, on the loop that hands each line to the first rule that matches it; below, the terminal shows a Markdown text and the HTML produced",
+                "label": "parseMd.js: from Markdown to HTML"
               }
             ]
           },
@@ -1256,8 +1256,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/ft_printf/tree.webp",
-                "alt": "The ft_printf2.c file of ft_printf open in VS Code, partly folded: formatting flags dropped when they are incompatible",
-                "label": "ft_printf2.c: sorting out flags"
+                "alt": "ft_printf's ft_printf.c open in VS Code: the function that picks what to print from the conversion read; below, the terminal shows two real calls going through every conversion",
+                "label": "ft_printf.c: every conversion"
               }
             ]
           },
@@ -1277,8 +1277,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/get_next_line/tree.webp",
-                "alt": "The get_next_line.c file open in VS Code, mostly folded: the static variable that keeps state between two calls, and everything being freed if reading fails",
-                "label": "get_next_line.c: state and errors"
+                "alt": "get_next_line.c open in VS Code, mostly folded, with the static variable that keeps state between calls; below, the terminal shows a three-line file returned one call at a time",
+                "label": "get_next_line.c: one line per call"
               }
             ]
           },

@@ -7,6 +7,7 @@ ligne, tabulation, ligne » ; « * » après le numéro marque une ligne collant
 bloc parent, que VS Code garde en haut) ; « + » une ligne repliée, suivi du solde de blocs
 caché s'il n'est pas nul ; « --- » sépare deux éditeurs empilés. Les lignes repliées ne sont
 jamais écrites ici : les extraits de l'école ne doivent pas suffire à refaire l'exercice.
+Une transcription de terminal garde les séquences de couleur émises par le programme.
 """
 import re
 import sys
@@ -30,13 +31,14 @@ SHOTS = [
         'file': 'srcs/free/multi_free.c',
         'open': ['includes'],
         'excerpt': 'multi_free.txt',
+        'terminal': 'multi_free_demo.txt',
         'total': 64,
         'crumbs': [['multi_free(char *, ...)']],
         'cursor': 58,
         'language': 'C',
         'indent': 'Tab Size: 4',
         'eol': 'CRLF',
-        'font': 27,
+        'font': 20,
     },
     {
         'image': 'libft_javascript/tree',
@@ -45,25 +47,26 @@ SHOTS = [
         'file': 'srcs/parseMd.js',
         'open': [],
         'excerpt': 'parseMd.txt',
+        'terminal': 'parseMd_demo.txt',
         'total': 872,
-        'crumbs': [['parseAppendText', 'rules'], ['parseAppendText']],
+        'crumbs': [['parseAppendText']],
         'cursor': 840,
         'language': 'JavaScript',
         'indent': 'Spaces: 4',
         'eol': 'LF',
-        'font': 22,
+        'font': 20,
     },
     {
         'image': 'ultimate_libft/tree-c-2',
         'list': 'Ultimate_libft_C.txt',
         'repo': 'Ultimate_libft_C',
-        'file': 'srcs/related_to_strings/modifiations/splits/ft_split.c',
+        'file': 'srcs/chain_lists/modification/ft_list_sort.c',
         'open': ['includes'],
-        'scroll': 10,
-        'excerpt': 'charset_split.txt',
-        'total': 114,
-        'crumbs': [['ft_split(char *, char *)']],
-        'cursor': 110,
+        'excerpt': 'list_sort.txt',
+        'terminal': 'list_sort_demo.txt',
+        'total': 74,
+        'crumbs': [['ft_list_sort(t_list **)']],
+        'cursor': 54,
         'language': 'C',
         'indent': 'Tab Size: 4',
         'eol': 'LF',
@@ -76,13 +79,14 @@ SHOTS = [
         'file': 'srcs/getGradientColor.cpp',
         'open': ['includes'],
         'excerpt': 'gradient.txt',
+        'terminal': 'gradient_demo.txt',
         'total': 27,
         'crumbs': [['getGradientColor(double, double, double)']],
         'cursor': 8,
         'language': 'C++',
         'indent': 'Tab Size: 4',
         'eol': 'LF',
-        'font': 28,
+        'font': 21,
     },
     {
         'image': 'libft/tree',
@@ -105,16 +109,17 @@ SHOTS = [
         'image': 'ft_printf/tree',
         'list': 'printf.txt',
         'repo': 'printf',
-        'file': 'ft_printf/ft_printf2.c',
+        'file': 'ft_printf/ft_printf.c',
         'open': [],
-        'excerpt': 'flag_filter.txt',
-        'total': 121,
-        'crumbs': [['flag_filter(int, t_struct)']],
-        'cursor': 44,
+        'excerpt': 'parser.txt',
+        'terminal': 'printf_demo.txt',
+        'total': 130,
+        'crumbs': [['parser(int, int *, t_struct, va_list)']],
+        'cursor': 28,
         'language': 'C',
         'indent': 'Tab Size: 4',
         'eol': 'LF',
-        'font': 28,
+        'font': 22,
     },
     {
         'image': 'get_next_line/tree',
@@ -123,13 +128,14 @@ SHOTS = [
         'file': 'gnl/get_next_line.c',
         'open': [],
         'excerpt': 'line_save.txt',
+        'terminal': 'gnl_demo.txt',
         'total': 134,
-        'crumbs': [['ft_line_save(char *, int)']],
-        'cursor': 28,
+        'crumbs': [['get_next_line(int)']],
+        'cursor': 81,
         'language': 'C',
         'indent': 'Tab Size: 4',
         'eol': 'LF',
-        'font': 28,
+        'font': 22,
     },
 ]
 # Icône « Seti » (thème d'icônes par défaut) par nom ou extension : (classe, lettres).
@@ -144,6 +150,8 @@ ICONS = {
 }
 # Marque d'une ligne d'extrait : numéro, collante, repliée et solde de blocs caché.
 MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
+# Séquence ANSI d'un terminal : couleur 24 bits, ou retour à la couleur normale.
+ANSI = re.compile(r'\x1b\[(?:38;2;(\d+);(\d+);(\d+)|0)m')
 # En-tête de l'école 42 ou adresse e-mail : jamais dans une image.
 PERSONAL = re.compile(r'\S+@\S+\.\w|\bBy:|\*{10}')
 ACTIVITY = {
@@ -290,11 +298,20 @@ def editor(shot, rows, crumbs, focused):
 </section>"""
 
 
+def terminal_line(line):
+    """HTML d'une ligne de terminal : les couleurs ANSI 24 bits du programme sont rendues."""
+    parts = ANSI.split(escape(line))
+    html = parts[0]
+    for red, green, blue, text in zip(*[iter(parts[1:])] * 4):
+        html += f'<b style="color: rgb({red}, {green}, {blue})">{text}</b>' if red else text
+    return html
+
+
 def terminal(name):
     """Panneau « Terminal » de VS Code : la transcription, puis une invite en attente."""
     if not name:
         return ''
-    lines = ''.join(f'<div class="output"><span>{escape(line)}</span></div>'
+    lines = ''.join(f'<div class="output"><span>{terminal_line(line)}</span></div>'
                     for line in read_code(name).split('\n'))
     views = ''.join(f'<span class="view">{view}</span>'
                     for view in ('PROBLEMS', 'OUTPUT', 'DEBUG CONSOLE'))
