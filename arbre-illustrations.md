@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 3/12, faites 5)
+# Arbre : illustrations des fiches (feuilles validées 5/12, faites 5)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : N1
@@ -13,8 +13,8 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] B2 builder : quatre images publiées (fait par sonnet/medium, une relance)
 - C [programmes à lancer]
   - [!] M1 builder : deux images faites ; dépend de : rendu de minitalk vérifié à l'école, correction de pipex
-  - [x] C1 builder : six images Codewars au code déplié, à valider (sonnet/medium, une relance)
-  - [x] P1 builder : quatre images des modules C++, à valider (fait par sonnet/low)
+  - [v] C1 builder : six images Codewars, validées (26/12/2026)
+  - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
   - [~] W1 builder : webserv et site HTTPS d'inception, côté client dans le navigateur ; niveau pressenti : sonnet/high
   - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
   - [ ] N1 builder : netpractice, proposition validée par Louis ; niveau pressenti : sonnet/medium
