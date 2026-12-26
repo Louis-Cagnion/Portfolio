@@ -1299,12 +1299,6 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "get_next_line.c open in VS Code, mostly folded, with the static variable that keeps state between calls; below, the terminal shows a three-line file returned one call at a time",
                 "label": "get_next_line.c: one line per call"
-              },
-              {
-                "type": "image",
-                "src": "assets/projects/get_next_line/tree-mem.webp",
-                "alt": "get_next_line.c open in VS Code, mostly folded, with the release done at the end of reading; below, the terminal reads a three-line file to the end with a buffer of 1, 42, then 9999 bytes: under Valgrind, as many frees as allocations",
-                "label": "A file read to the end, under Valgrind"
               }
             ]
           },

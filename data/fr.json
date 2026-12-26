@@ -1302,12 +1302,6 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié, avec la variable statique qui conserve l'état entre deux appels ; en dessous, le terminal montre un fichier de trois lignes rendu appel après appel",
                 "label": "get_next_line.c : une ligne par appel"
-              },
-              {
-                "type": "image",
-                "src": "assets/projects/get_next_line/tree-mem.webp",
-                "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié, avec la libération faite en fin de lecture ; en dessous, le terminal lit un fichier de trois lignes jusqu'au bout avec un tampon de 1, 42 puis 9999 octets : sous Valgrind, autant de libérations que d'allocations",
-                "label": "Un fichier lu jusqu'au bout, sous Valgrind"
               }
             ]
           },
