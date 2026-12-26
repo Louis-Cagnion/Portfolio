@@ -11,7 +11,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] B1 moniteur : exigences du sujet toutes tenues (26/12/2026)
   - [v] B2 builder : quatre images publiées (fait par sonnet/medium, une relance)
 - C [programmes à lancer]
-  - [!] M1 builder : deux images faites ; dépend de : décision de Louis sur les défauts de minitalk et pipex
+  - [!] M1 builder : deux images faites ; dépend de : rendu de minitalk vérifié à l'école, correction de pipex
   - [~] C1 builder : Codewars, arborescence par langage et sorties de plusieurs exercices (C et Python) ; niveau pressenti : sonnet/medium
   - [ ] P1 builder : modules C++, même principe que les bibliothèques ; niveau pressenti : sonnet/medium
   - [ ] W1 builder : webserv et site HTTPS d'inception, côté client dans le navigateur ; niveau pressenti : sonnet/high
