@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 0/13)
+# Arbre : illustrations des fiches (feuilles validées 0/13, faites 1)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : M1
@@ -8,8 +8,8 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - A [images déjà faites] : publication ; point de contrôle : rendu validé, suite complète verte
   - [~] A1 moniteur : trois images (libc, mémoire) montrées à Louis, à valider
 - B [born2beroot]
-  - [~] B1 moniteur : `verify.py` rejoué sur la machine reconstruite (`~/vm/born2beroot/`), exigences de `exigences.md` confrontées aux sorties
-  - [ ] B2 builder : images tirées des sorties réelles ; dépend de : B1 ; niveau pressenti : sonnet/medium
+  - [x] B1 moniteur : exigences du sujet toutes tenues (26/12/2026)
+  - [~] B2 builder : images tirées des sorties réelles ; dépend de : B1 ; niveau pressenti : sonnet/medium
 - C [programmes à lancer]
   - [ ] M1 builder : minitalk, deux terminaux qui communiquent, sur une copie ; niveau pressenti : sonnet/medium
   - [ ] C1 builder : Codewars, arborescence par langage et sorties de plusieurs exercices (C et Python) ; niveau pressenti : sonnet/medium
@@ -26,4 +26,5 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 ## Faits pour la suite
 - Règle d'illustration : « Illustration d'un projet de code » de `docs/design/plan.md` ; gabarit `docs/design/tree/ide.py` ; format et outils de capture : `contexte.md` du projet.
 - Code d'un dépôt privé montré dans une image : accord de Louis d'abord ; projet d'école : fragment seulement.
+- B1 : sorties réelles dans `~/vm/born2beroot/sorties/` (utilisateur neutre `student`) ; `monitoring.sh` est celui reconstruit d'après le guide, pas l'original.
 - `main` ne reçoit que des images que Louis a vues.
