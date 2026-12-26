@@ -985,6 +985,12 @@
               },
               {
                 "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-mem.webp",
+                "alt": "Le fichier ft_arrdup.c d'Ultimate libft ouvert dans VS Code : la copie d'un tableau de chaînes, qui libère tout si une allocation échoue ; en dessous, le terminal fait échouer tour à tour les quatre allocations de la copie de trois mots : Valgrind ne trouve aucune fuite",
+                "label": "ft_arrdup : chaque allocation qui échoue"
+              },
+              {
+                "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-2.webp",
                 "alt": "Le fichier ft_list_sort.c d'Ultimate libft ouvert dans VS Code, en partie replié : le tri d'une liste chaînée ; en dessous, le terminal montre cinq mots avant et après le tri",
                 "label": "ft_list_sort.c : trier une liste chaînée"
@@ -1248,6 +1254,12 @@
                 "src": "assets/projects/libft/tree.webp",
                 "alt": "Le fichier ft_split.c de la libft ouvert dans VS Code : ft_split compte les mots, alloue le tableau puis le remplit ; en dessous, le terminal montre une phrase découpée en cinq mots",
                 "label": "ft_split.c : une phrase découpée en mots"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree-mem.webp",
+                "alt": "Le fichier ft_split.c de la libft ouvert dans VS Code, en partie replié, avec la fonction qui libère les mots déjà alloués quand une allocation échoue ; en dessous, le terminal fait échouer tour à tour les quatre allocations de ft_split sur « one two three » : Valgrind ne trouve aucune fuite",
+                "label": "ft_split : chaque allocation qui échoue"
               }
             ]
           },

@@ -985,6 +985,12 @@
               },
               {
                 "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-mem.webp",
+                "alt": "Ultimate libft's ft_arrdup.c open in VS Code: copying a string array, freeing everything if an allocation fails; below, the terminal makes each of the four allocations of a three-word copy fail in turn: Valgrind finds no leak",
+                "label": "ft_arrdup: each failing allocation"
+              },
+              {
+                "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-2.webp",
                 "alt": "Ultimate libft's ft_list_sort.c open in VS Code, partly folded: sorting a linked list; below, the terminal shows five words before and after sorting",
                 "label": "ft_list_sort.c: sorting a linked list"
@@ -1245,6 +1251,12 @@
                 "src": "assets/projects/libft/tree.webp",
                 "alt": "The ft_split.c file of libft open in VS Code: ft_split counts the words, allocates the array, then fills it; below, the terminal shows a sentence split into five words",
                 "label": "ft_split.c: a sentence split into words"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree-mem.webp",
+                "alt": "libft's ft_split.c open in VS Code, partly folded, with the function that frees the words already allocated when an allocation fails; below, the terminal makes each of the four allocations of ft_split on \"one two three\" fail in turn: Valgrind finds no leak",
+                "label": "ft_split: each failing allocation"
               }
             ]
           },
