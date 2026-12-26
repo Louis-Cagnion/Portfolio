@@ -1,0 +1,20 @@
+24	char	**ft_arrdup(char **array)
+25	{
+26		char	**dup;
+27		int		i;
+28	
+29		if (!array)
+30			return (NULL);
+31		dup = (char **)malloc(sizeof(char *) * (ft_count_words(array) + 1));
+32		if (!dup)
+33			return (NULL);
+34		i = -1;
+35		while (array[++i])
+36		{
+37			dup[i] = ft_strdup(array[i]);
+38			if (!dup[i])
+39				return (free_array(&dup), NULL);
+40		}
+41		dup[i] = NULL;
+42		return (dup);
+43	}

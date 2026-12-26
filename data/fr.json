@@ -985,6 +985,12 @@
               },
               {
                 "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-mem.webp",
+                "alt": "Le fichier ft_arrdup.c d'Ultimate libft ouvert dans VS Code : la copie d'un tableau de chaînes, qui libère tout si une allocation échoue ; en dessous, le terminal fait échouer tour à tour les quatre allocations de la copie de trois mots : Valgrind ne trouve aucune fuite",
+                "label": "ft_arrdup : chaque allocation qui échoue"
+              },
+              {
+                "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-2.webp",
                 "alt": "Le fichier ft_list_sort.c d'Ultimate libft ouvert dans VS Code, en partie replié : le tri d'une liste chaînée ; en dessous, le terminal montre cinq mots avant et après le tri",
                 "label": "ft_list_sort.c : trier une liste chaînée"
@@ -1232,16 +1238,28 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "Le tout premier projet du cursus : recréer une quarantaine de fonctions de la bibliothèque standard du C (manipulation de chaînes et de mémoire, conversions, affichage), puis, en bonus, une petite boîte à outils de listes chaînées. Cette bibliothèque m'a ensuite suivi dans tous mes projets C, au point de devenir l'Ultimate libft."
+                "html": "Le tout premier projet du cursus : recréer une quarantaine de fonctions de la bibliothèque standard du C (manipulation de chaînes et de mémoire, conversions, affichage), puis, en bonus, une petite boîte à outils de listes chaînées. Les fonctions reprises de la bibliothèque standard devaient se comporter comme les originales, plantages compris : on les reproduit, sans les blinder contre des erreurs que l'originale ne gère pas. Cette bibliothèque m'a ensuite suivi dans tous mes projets C, au point de devenir l'Ultimate libft."
               }
             ],
             "links": [],
             "media": [
               {
                 "type": "image",
+                "src": "assets/projects/libft/tree-libc.webp",
+                "alt": "Le fichier ft_atoi.c de la libft ouvert dans VS Code, en partie replié ; en dessous, le terminal compare strlen, atoi, strncmp, toupper, memmove et strlcpy de la libft et de la libc sur douze appels : les résultats sont identiques",
+                "label": "libft et libc sur les mêmes entrées"
+              },
+              {
+                "type": "image",
                 "src": "assets/projects/libft/tree.webp",
                 "alt": "Le fichier ft_split.c de la libft ouvert dans VS Code : ft_split compte les mots, alloue le tableau puis le remplit ; en dessous, le terminal montre une phrase découpée en cinq mots",
                 "label": "ft_split.c : une phrase découpée en mots"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree-mem.webp",
+                "alt": "Le fichier ft_split.c de la libft ouvert dans VS Code, en partie replié, avec la fonction qui libère les mots déjà alloués quand une allocation échoue ; en dessous, le terminal fait échouer tour à tour les quatre allocations de ft_split sur « one two three » : Valgrind ne trouve aucune fuite",
+                "label": "ft_split : chaque allocation qui échoue"
               }
             ]
           },
@@ -1284,6 +1302,12 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié, avec la variable statique qui conserve l'état entre deux appels ; en dessous, le terminal montre un fichier de trois lignes rendu appel après appel",
                 "label": "get_next_line.c : une ligne par appel"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree-mem.webp",
+                "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié, avec la libération faite en fin de lecture ; en dessous, le terminal lit un fichier de trois lignes jusqu'au bout avec un tampon de 1, 42 puis 9999 octets : sous Valgrind, autant de libérations que d'allocations",
+                "label": "Un fichier lu jusqu'au bout, sous Valgrind"
               }
             ]
           },

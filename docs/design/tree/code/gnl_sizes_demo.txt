@@ -1,0 +1,11 @@
+$ cat each_size.sh
+for size in 1 42 9999; do
+    cc -D BUFFER_SIZE=$size read_all.c get_next_line.c get_next_line_utils.c -o read_all
+    valgrind --leak-check=full --log-file=vg.log ./read_all notes.txt > /dev/null
+    heap=$(grep -o '[0-9,]* allocs, [0-9,]* frees' vg.log)
+    echo "BUFFER_SIZE=$size: $heap, $(grep -o 'no leaks.*' vg.log)"
+done
+$ sh each_size.sh
+BUFFER_SIZE=1: 89 allocs, 89 frees, no leaks are possible
+BUFFER_SIZE=42: 14 allocs, 14 frees, no leaks are possible
+BUFFER_SIZE=9999: 13 allocs, 13 frees, no leaks are possible

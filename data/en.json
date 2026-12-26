@@ -985,6 +985,12 @@
               },
               {
                 "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-mem.webp",
+                "alt": "Ultimate libft's ft_arrdup.c open in VS Code: copying a string array, freeing everything if an allocation fails; below, the terminal makes each of the four allocations of a three-word copy fail in turn: Valgrind finds no leak",
+                "label": "ft_arrdup: each failing allocation"
+              },
+              {
+                "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-2.webp",
                 "alt": "Ultimate libft's ft_list_sort.c open in VS Code, partly folded: sorting a linked list; below, the terminal shows five words before and after sorting",
                 "label": "ft_list_sort.c: sorting a linked list"
@@ -1229,16 +1235,28 @@
             "blocks": [
               {
                 "type": "text",
-                "html": "The very first project of the curriculum: recreate about forty functions of the C standard library (string and memory handling, conversions, output), then, as a bonus, a small linked-list toolbox. This library then followed me through all my C projects, to the point of becoming the Ultimate libft."
+                "html": "The very first project of the curriculum: recreate about forty functions of the C standard library (string and memory handling, conversions, output), then, as a bonus, a small linked-list toolbox. The functions taken from the standard library had to behave like the originals, crashes included: the point is to reproduce them, not to harden them against errors the original does not handle. This library then followed me through all my C projects, to the point of becoming the Ultimate libft."
               }
             ],
             "links": [],
             "media": [
               {
                 "type": "image",
+                "src": "assets/projects/libft/tree-libc.webp",
+                "alt": "libft's ft_atoi.c open in VS Code, partly folded; below, the terminal compares libft's and libc's strlen, atoi, strncmp, toupper, memmove and strlcpy on twelve calls: the results are identical",
+                "label": "libft and libc on the same inputs"
+              },
+              {
+                "type": "image",
                 "src": "assets/projects/libft/tree.webp",
                 "alt": "The ft_split.c file of libft open in VS Code: ft_split counts the words, allocates the array, then fills it; below, the terminal shows a sentence split into five words",
                 "label": "ft_split.c: a sentence split into words"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree-mem.webp",
+                "alt": "libft's ft_split.c open in VS Code, partly folded, with the function that frees the words already allocated when an allocation fails; below, the terminal makes each of the four allocations of ft_split on \"one two three\" fail in turn: Valgrind finds no leak",
+                "label": "ft_split: each failing allocation"
               }
             ]
           },
@@ -1281,6 +1299,12 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "get_next_line.c open in VS Code, mostly folded, with the static variable that keeps state between calls; below, the terminal shows a three-line file returned one call at a time",
                 "label": "get_next_line.c: one line per call"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree-mem.webp",
+                "alt": "get_next_line.c open in VS Code, mostly folded, with the release done at the end of reading; below, the terminal reads a three-line file to the end with a buffer of 1, 42, then 9999 bytes: under Valgrind, as many frees as allocations",
+                "label": "A file read to the end, under Valgrind"
               }
             ]
           },

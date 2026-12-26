@@ -1,0 +1,21 @@
+13	#include "get_next_line.h"
+14	
+15+	char	*ft_line_save(char *line_save, int fd)
+35	
+36+	char	*line_to_print(const char *line_save)
+51	
+52+	char	*newline_save(char *line_save, int len_line)
+78	
+79	char	*get_next_line(int fd)
+80	{
+81		static char	*line_save;
+82		char		*line;
+83	
+84+		line = NULL;
+96		if (!line_save[0])
+97		{
+98			free(line_save);
+99			line_save = NULL;
+100		}
+101		return (line);
+102	}

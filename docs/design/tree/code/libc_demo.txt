@@ -1,0 +1,13 @@
+$ cc -fno-builtin compare.c libft.a -o compare && ./compare
+strlen("")                   libft 0       libc 0       same
+strlen("hello world")        libft 11      libc 11      same
+atoi("  -42abc")             libft -42     libc -42     same
+atoi("\t\n +7")              libft 7       libc 7       same
+atoi("--5")                  libft 0       libc 0       same
+atoi("")                     libft 0       libc 0       same
+strncmp("abc", "abd", 3)     libft -1      libc -1      same
+strncmp("abc", "xyz", 0)     libft 0       libc 0       same
+toupper('a')                 libft 65      libc 65      same
+memmove(s + 2, s, 4)         libft ababcd  libc ababcd  same
+memmove(s, s + 2, 4)         libft cdefef  libc cdefef  same
+strlcpy(dst, "hello", 5)     libft hell    libc hell    same
