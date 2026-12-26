@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 6/14, faites 8)
+# Arbre : illustrations des fiches (feuilles validées 7/14, faites 8)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : H1
@@ -15,7 +15,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [x] M1 builder : images minitalk et pipex, à publier avec le lot (Louis, 26/12/2026)
   - [v] C1 builder : six images Codewars, validées (26/12/2026)
   - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
-  - [x] W1 moniteur : sept images de webserv et d'inception validées sauf la capture de Monit, à montrer à Louis (fait par : sonnet/high)
+  - [v] W1 moniteur : sept images de webserv et d'inception, validées (26/12/2026) (fait par : sonnet/high)
   - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
   - [v] N1 moniteur : deux images de netpractice, validées (26/12/2026)
   - [ ] G1 moniteur : image mémoire de get_next_line, version obligatoire ; niveau pressenti : sonnet/medium
