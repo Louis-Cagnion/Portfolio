@@ -1,7 +1,7 @@
-$ curl -s -o /dev/null -w '%{http_code}\n' -c alice -F file=@notes.txt http://127.0.0.1:5512/uploads
+$ curl -s -o /dev/null -w '%{http_code}\n' -c alice -F file=@notes.txt http://127.0.0.1:8080/uploads
 201
-$ curl -s -w '%{http_code}\n' -X DELETE 'http://127.0.0.1:5512/delete_file.html?filename=notes.txt'
+$ curl -s -w '%{http_code}\n' -X DELETE 'http://127.0.0.1:8080/delete_file.html?filename=notes.txt'
 {"status":"error","message":"File not found"}
 404
-$ curl -s -o /dev/null -w '%{http_code}\n' -X DELETE -b alice 'http://127.0.0.1:5512/delete_file.html?filename=notes.txt'
+$ curl -s -o /dev/null -w '%{http_code}\n' -X DELETE -b alice 'http://127.0.0.1:8080/delete_file.html?filename=notes.txt'
 200
