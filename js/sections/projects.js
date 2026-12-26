@@ -142,12 +142,35 @@ function sheetView(projects, viewer, { system, project }) {
 }
 
 /**
+ * @brief Flèches (contrat de ui/sheet.js) d'un projet dans sa suite, parcourue en boucle.
+ *
+ * @param {object} projects données `projects` de la langue
+ * @param {object} viewer textes `ui.viewer` de la langue
+ * @param {object[]} suite projets parcourus par les flèches
+ * @param {string} id identifiant d'un projet de `suite`
+ * @param {(id: string) => void} show montre un projet de la suite
+ *
+ * @returns {object | null} `view.nav` ; null si la suite n'a qu'un projet
+ */
+function sheetNav(projects, viewer, suite, id, show) {
+  if (suite.length < 2) return null;
+  const rank = suite.findIndex((project) => project.id === id);
+  return {
+    previous: projects.previous,
+    next: projects.next,
+    position: format(viewer.position, { current: rank + 1, total: suite.length }),
+    onStep: (delta) => show(suite[(rank + delta + suite.length) % suite.length].id),
+  };
+}
+
+/**
  * @brief Entrées de la liste : un bouton natif par projet, avec la pastille du système.
  *
  * @param {object[]} systems `projects.systems`
  * @param {(id: string, origin: HTMLElement) => void} open ouverture de la fiche
  *
- * @returns {{ label: Text, item: HTMLElement }[]} texte et `li` de chaque projet
+ * @returns {{ label: Text, button: HTMLElement, item: HTMLElement }[]} texte, bouton et `li`
+ *   de chaque projet
  */
 function buildEntries(systems, open) {
   return systems.flatMap((system) => system.projects.map((project) => {
@@ -156,7 +179,7 @@ function buildEntries(systems, open) {
     const label = document.createTextNode(plainTitle(project.title));
     const button = el('button', { type: 'button' }, dot, label);
     button.addEventListener('click', () => open(project.id, button));
-    return { label, item: el('li', {}, button) };
+    return { label, button, item: el('li', {}, button) };
   }));
 }
 
@@ -230,20 +253,44 @@ export function mount(root) {
     entries: [], // buildEntries : texte de chaque entrée de la liste
     phone: narrow.matches,
     openId: null, // projet de la fiche ouverte
+    way: {}, // voie d'ouverture de la fiche : { fromList, onClose }
     view: restView(1, 1),
+  };
+
+  /** Élément d'un projet qui reprend le focus : son entrée de liste, sinon sa planète. */
+  const originOf = (id) => {
+    if (!state.way.fromList)
+      return state.built.planets.find((planet) => planet.id === id)?.nodes.g;
+    const rank = projectsOf(state.projects.systems).findIndex((each) => each.id === id);
+    return state.entries[rank]?.button;
+  };
+
+  /**
+   * Vue de la fiche, avec ses flèches : ouverte par la liste, elles parcourent tous les
+   * projets ; sinon ceux du système.
+   */
+  const viewOf = (found) => {
+    const { projects, viewer, way } = state;
+    const suite = way.fromList ? projectsOf(projects.systems) : found.system.projects;
+    const show = (id) => open(id, originOf(id), way);
+    return {
+      ...sheetView(projects, viewer, found),
+      nav: sheetNav(projects, viewer, suite, found.project.id, show),
+    };
   };
 
   /**
    * Fiche du projet `id` ; `origin` reprend le focus à sa fermeture.
-   * `options.onClose` est transmis à la fiche et appelé une fois à sa fermeture.
+   * `way.onClose` est transmis à la fiche et appelé une fois à sa fermeture ;
+   * `way.fromList` étend les flèches à tous les projets.
    */
-  const open = (id, origin, options) => {
+  const open = (id, origin, way = {}) => {
     if (!state.projects) throw new Error('projects : rubrique pas encore rendue');
     const found = findProject(state.projects, id);
     if (!found) throw new Error(`projects : projet « ${id} » absent des données`);
     state.openId = id;
-    const view = sheetView(state.projects, state.viewer, found);
-    initSheet(document).open(view, origin, options);
+    state.way = way;
+    initSheet(document).open(viewOf(found), origin, { onClose: way.onClose });
   };
 
   /** Replace chaque planète selon l'angle et la vue courants, puis écarte les étiquettes. */
@@ -365,7 +412,7 @@ export function mount(root) {
     const sheet = initSheet(document);
     if (!sheet.isOpen()) return;
     const found = findProject(state.projects, state.openId);
-    if (found) sheet.update(sheetView(state.projects, state.viewer, found));
+    if (found) sheet.update(viewOf(found));
     else sheet.close();
   };
 
@@ -410,7 +457,10 @@ export function mount(root) {
     if (same) translate();
     else {
       state.signature = idsOf(projects.systems);
-      state.entries = buildEntries(projects.systems, open);
+      state.entries = buildEntries(
+        projects.systems,
+        (id, button) => open(id, button, { fromList: true }),
+      );
       parts.list.replaceChildren(...state.entries.map((entry) => entry.item));
       build();
     }

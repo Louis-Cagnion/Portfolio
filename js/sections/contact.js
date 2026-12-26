@@ -2,6 +2,7 @@
 Contact : disque d'or dont l'étiquette copie l'adresse e-mail et dont chaque sillon mène à un
 réseau ; sur téléphone, le disque est verrouillé puis s'ouvre sur sa moitié haute (sa moitié
 droite en paysage), noms sur deux lignes, lettres droites en paysage.
+Sous le disque, les quatre réseaux en liens texte, dont le survol ou le focus allume le sillon.
 Structure et comportement de la maquette ;
 dessin dans contact-disc.js, styles dans css/contact.css.
 */
@@ -55,6 +56,8 @@ export function mount(root) {
   const status = el('p', { class: 'rec-status', role: 'status' });
   const hint = el('button', { type: 'button', class: 'rec-hint' });
   let art = null;
+  let lineLinks = []; // liens en clair, dans l'ordre des sillons
+  const hover = matchMedia('(hover: hover)');
   const phone = matchMedia(BREAKPOINTS.phoneDisc);
   const landscape = matchMedia(LANDSCAPE);
 
@@ -201,6 +204,30 @@ export function mount(root) {
       say('armed', k);
     });
   };
+  /**
+   * @brief Liens en clair des réseaux, dont le survol ou le focus allume le sillon de même
+   *   rang ; les noms sont remplis par update.
+   *
+   * @returns {HTMLUListElement} ul.contact-line
+   */
+  const buildLine = () => {
+    lineLinks = c.channels.map((channel, k) => {
+      const link = el('a', { href: channel.href });
+      if (k > 0) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+      // Au toucher, le survol émulé laisserait le sillon allumé après le tap.
+      link.addEventListener('mouseenter', () => {
+        if (hover.matches) preview(k);
+      });
+      link.addEventListener('focus', () => preview(k));
+      for (const type of ['mouseleave', 'blur'])
+        link.addEventListener(type, () => preview(state.armed));
+      return link;
+    });
+    return el('ul', { class: 'contact-line' }, ...lineLinks.map((link) => el('li', {}, link)));
+  };
   const wireCore = () => {
     const { core, coreName } = art;
     for (const type of ['mouseenter', 'focus']) {
@@ -277,6 +304,7 @@ export function mount(root) {
         el('section', { class: 'msg' }, question, message),
         status,
         hint,
+        buildLine(),
       );
       root.append(title, wrap);
     }
@@ -289,6 +317,7 @@ export function mount(root) {
       const { name } = c.channels[k];
       groove.link.setAttribute('aria-label', format(c.groove, { n: k + 1, name }));
       setNameText(groove.text, name.toUpperCase());
+      lineLinks[k].textContent = k ? name : mail;
     });
     renderCore();
     syncDisc();

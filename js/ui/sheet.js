@@ -8,6 +8,8 @@ view = { category, title, tags, blocks: [{ type: 'text', html } | { type: 'list'
 links: [{ intro, label, href }] }. Les `html` ne passent que par setRich. Balisage et
 styles : index.html, css/projects.css. Avec des `media`, la section « Illustrations »
 (ui/illustrations.js) précède le corps ; elle lit aussi `id`, `illustrations` et `viewer`.
+`view.nav` (facultatif) = { previous, next, position, onStep(±1) } : flèches et compteur en
+tête, touches ← et → ; `onStep` rappelle `open` avec la vue voisine, en boucle.
 */
 import { setRich } from '../core/dom.js';
 import { createIllustrations } from './illustrations.js';
@@ -15,6 +17,8 @@ import { createIllustrations } from './illustrations.js';
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const REDUCED = '(prefers-reduced-motion: reduce)';
 const HIDE_DELAY_MS = 700; // repli si transitionend n'arrive pas (plus que --dur-sheet)
+const KEY_STEPS = { ArrowLeft: -1, ArrowRight: 1 };
+const GLYPHS = { '-1': '←', 1: '→' };
 const controllers = new WeakMap();
 
 /**
@@ -71,6 +75,64 @@ function shapeOf(view) {
 }
 
 /**
+ * @brief Flèches et compteur en tête de fiche, présents seulement si la vue a une suite.
+ *
+ * Le focus reste sur la flèche activée.
+ *
+ * @param {HTMLElement} sheet fiche
+ * @param {HTMLElement} close bouton de fermeture, devant lequel le bloc se place
+ *
+ * @returns {{ render: Function, press: Function }} render(nav) suit `view.nav` ;
+ *   press(delta) active la flèche de sens -1 ou 1, faux s'il n'y a pas de suite
+ */
+function createNav(sheet, close) {
+  const doc = sheet.ownerDocument;
+  let suite = null;
+
+  const arrow = (delta) => {
+    const button = make(doc, 'button', [GLYPHS[delta]]);
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      const held = sheet.contains(doc.activeElement);
+      suite.onStep(delta);
+      // Le contenu réécrit a pu emporter l'élément focalisé : le focus reste dans la fiche
+      if (held && !sheet.contains(doc.activeElement)) button.focus();
+    });
+    return button;
+  };
+
+  const arrows = [arrow(-1), arrow(1)];
+  const box = make(doc, 'div', arrows);
+  box.className = 'arrows';
+  const count = make(doc, 'p');
+  count.className = 'sheet-count';
+  count.setAttribute('aria-live', 'polite');
+  const root = make(doc, 'div', [box, count]);
+  root.className = 'sheet-nav';
+
+  const render = (nav) => {
+    suite = nav ?? null;
+    if (!suite) {
+      root.remove();
+      return;
+    }
+    if (!root.isConnected) close.before(root);
+    const [previous, next] = arrows;
+    previous.setAttribute('aria-label', suite.previous);
+    next.setAttribute('aria-label', suite.next);
+    count.textContent = suite.position;
+  };
+
+  const press = (delta) => {
+    if (!suite) return false;
+    arrows[delta < 0 ? 0 : 1].click();
+    return true;
+  };
+
+  return { render, press };
+}
+
+/**
  * @brief Active la fiche d'un document ; un second appel rend le même contrôleur.
  *
  * const sheet = initSheet(document);
@@ -96,6 +158,7 @@ export function initSheet(doc) {
     body: doc.getElementById('sBody'),
   };
   const illustrations = createIllustrations(parts.body);
+  const nav = createNav(sheet, parts.close);
   const state = {
     open: false,
     origin: null,
@@ -125,6 +188,7 @@ export function initSheet(doc) {
       anchors[i].previousSibling.textContent = `${link.intro} `;
       writeLink(anchors[i], link);
     });
+    nav.render(view.nav);
     state.title = view.title;
   };
 
@@ -179,7 +243,10 @@ export function initSheet(doc) {
     if (!wasOpen || shapeOf(view) !== state.shape) build(view);
     writeTexts(view);
     illustrations[wasOpen ? 'update' : 'show'](view);
-    if (wasOpen) return;
+    if (wasOpen) {
+      sheet.scrollTop = 0;
+      return;
+    }
     state.open = true;
     clearTimeout(state.timer);
     state.held = [...doc.body.children].filter(
@@ -228,6 +295,14 @@ export function initSheet(doc) {
     if (event.key !== 'Escape' || !state.open) return;
     event.preventDefault();
     close({ quiet: true });
+  });
+  doc.addEventListener('keydown', (event) => {
+    const delta = KEY_STEPS[event.key];
+    const modified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+    if (!delta || modified || !state.open) return;
+    // Les touches restent à l'agrandissement (dialogue ouvert) et à une vidéo focalisée
+    if (doc.querySelector('dialog[open]') || event.target.closest?.('video')) return;
+    if (nav.press(delta)) event.preventDefault();
   });
 
   const controller = {

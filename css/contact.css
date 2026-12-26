@@ -1,16 +1,23 @@
 /*
-Contact : disque d'or (js/sections/contact.js et contact-disc.js). Règles de la maquette ;
+Contact : disque d'or (js/sections/contact.js et contact-disc.js) et ligne des réseaux en
+clair (maquette docs/design/contact/, forme A). Règles de la maquette ;
 le mouvement réduit est déjà coupé
 pour toutes les animations par css/layout.css. Les dorés du disque et les opacités d'ombre
 n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
 */
 
-/* ───── Mise en page : disque et message côte à côte, une colonne sur téléphone ───── */
+/* ───── Mise en page : disque à gauche du message et de la ligne, une colonne sur
+   téléphone ; les rangées 1fr centrent ce bloc face au disque ───── */
 #contact .record-wrap {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-areas: "disc msg";
-  gap: 0 48px;
+  grid-template-areas:
+    "disc ."
+    "disc msg"
+    "disc line"
+    "disc .";
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 48px;
   align-items: center;
   margin-top: 28px;
 }
@@ -58,6 +65,45 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
 
 #contact .rec-hint {
   display: none;
+}
+
+/* ───── Réseaux en clair : liens discrets, le disque garde le premier rôle ───── */
+#contact .contact-line {
+  grid-area: line;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+  min-width: 0;
+  /* Avec la marge du dernier paragraphe (14 px) : 18 px sous le message. */
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 500 0.85rem/1.4 var(--mono);
+}
+
+#contact .contact-line a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-decoration-color: var(--accent-edge);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color var(--dur-fast), text-decoration-color var(--dur-fast);
+}
+
+#contact .contact-line a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  #contact .contact-line a:hover {
+    color: var(--accent-hover);
+    text-decoration-color: currentcolor;
+  }
 }
 
 /* ───── Disque : or, reflet, sillons, gravures ───── */
@@ -230,10 +276,16 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
   #contact .record-wrap {
     grid-template-columns: 1fr;
     grid-template-areas:
-      "msg"
       "disc"
-      "hint";
+      "hint"
+      "msg";
+    grid-template-rows: none;
     gap: 12px;
+  }
+
+  /* Le cœur du disque mène déjà aux contacts : la ligne les doublerait. */
+  #contact .contact-line {
+    display: none;
   }
 
   #contact .disc {
@@ -278,33 +330,61 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
   }
 }
 
-/* Téléphone en paysage : disque ouvert à droite, bouton de retour à sa gauche, texte masqué.
-   88 px = .tabbar (72) et marge (16) sous le disque, centré dans la place visible. */
-@media (max-width: 51.25em) and (orientation: landscape) and (max-height: 32em) {
+/* ───── Écran couché et bas (844 x 390 compris, plus large que le point de rupture du
+   téléphone) : disque à droite dès la hauteur du titre ───── */
+@media (max-width: 55em) and (orientation: landscape) and (max-height: 32em) {
+  /* Le disque monte à côté du titre : le titre ne prend que sa largeur. */
+  #contact h2 {
+    width: fit-content;
+  }
+
   #contact .record-wrap {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "msg disc"
-      "hint disc";
-    align-items: center;
-    column-gap: 24px;
-    row-gap: 12px;
+      "hint disc"
+      "msg disc";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 12px 24px;
   }
 
   #contact .record-wrap:has(.disc.open) {
     grid-template-areas: "hint disc";
+    grid-template-rows: none;
+    align-items: center;
   }
 
   #contact .record-wrap:has(.disc.open) .msg {
     display: none;
   }
 
-  #contact .disc.open {
-    max-width: calc(100svh - var(--bar-h) - 88px);
+  /* Remonté de la hauteur du titre et de sa marge ; 190 px : barre du haut, barre
+     d'onglets et marges. Le disque reste entier au-dessus de la barre. */
+  #contact .disc:not(.open) {
+    width: calc(100svh - 190px);
+    margin-top: -4.3rem;
   }
 
   #contact .rec-hint {
     justify-self: start;
+  }
+
+  /* Sans bouton (plus large que le téléphone) : la ligne suit le message. */
+  @media not all and (max-width: 51.25em) {
+    #contact .record-wrap {
+      grid-template-areas:
+        "msg disc"
+        "line disc";
+      row-gap: 0;
+    }
+  }
+}
+
+/* Téléphone en paysage, disque ouvert : 88 px = .tabbar (72) et marge (16) sous le disque,
+   centré dans la place visible. */
+@media (max-width: 51.25em) and (orientation: landscape) and (max-height: 32em) {
+  #contact .disc.open {
+    max-width: calc(100svh - var(--bar-h) - 88px);
   }
 }
 
