@@ -1,7 +1,7 @@
-# Arbre : illustrations des fiches (feuilles validées 1/13, faites 1)
+# Arbre : illustrations des fiches (feuilles validées 1/13, faites 2)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
-Prochaine feuille prête : M1
+Prochaine feuille prête : M1 (après la validation de B2)
 Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
 
@@ -9,7 +9,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] A1 moniteur : trois images publiées
 - B [born2beroot]
   - [x] B1 moniteur : exigences du sujet toutes tenues (26/12/2026)
-  - [~] B2 builder : images tirées des sorties réelles ; dépend de : B1 ; niveau pressenti : sonnet/medium
+  - [x] B2 builder : quatre images, à valider (fait par sonnet/medium, une relance)
 - C [programmes à lancer]
   - [ ] M1 builder : minitalk, deux terminaux qui communiquent, sur une copie ; niveau pressenti : sonnet/medium
   - [ ] C1 builder : Codewars, arborescence par langage et sorties de plusieurs exercices (C et Python) ; niveau pressenti : sonnet/medium
@@ -27,4 +27,5 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - Règle d'illustration : « Illustration d'un projet de code » de `docs/design/plan.md` ; gabarit `docs/design/tree/ide.py` ; format et outils de capture : `contexte.md` du projet.
 - Code d'un dépôt privé montré dans une image : accord de Louis d'abord ; projet d'école : fragment seulement.
 - B1 : sorties réelles dans `~/vm/born2beroot/sorties/` (utilisateur neutre `student`) ; `monitoring.sh` est celui reconstruit d'après le guide, pas l'original.
+- B2 : `docs/design/tree/born2beroot.py` rend une image sans dépôt ; `render.py` lancé tel quel recrée l'image mémoire de get_next_line, à ne pas commiter. Un agent builder n'a pas l'outil Skill : la garde d'interface lui refuse tout fichier `.css`.
 - `main` ne reçoit que des images que Louis a vues.
