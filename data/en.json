@@ -602,6 +602,8 @@
     "approach": "Approach the {name} system",
     "systemOf": "{name} system",
     "listLabel": "Project list",
+    "previous": "Previous project",
+    "next": "Next project",
     "illustrations": {
       "title": "Illustrations",
       "show": "Show: {title}",

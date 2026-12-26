@@ -114,6 +114,28 @@ Chargée après css/journey.css par index.html.
   cursor: pointer;
 }
 
+/* ───── Flèches entre fiches et compteur : à gauche de la croix, le reste dessous ───── */
+.sheet-nav {
+  float: left;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  max-width: calc(100% - 52px); /* la croix (44 px) et un écart restent sur la ligne */
+  margin-bottom: 12px;
+}
+
+.sheet-count {
+  margin: 0;
+  font: 400 0.8rem var(--mono);
+  color: var(--dim);
+}
+
+.sheet-nav ~ .cat {
+  display: block;
+  clear: both;
+}
+
 /* ───── Systèmes : orbites, soleils, planètes ───── */
 .sys-hit {
   fill: transparent;

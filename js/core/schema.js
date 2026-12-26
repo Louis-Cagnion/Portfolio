@@ -250,6 +250,8 @@ const LOCALE = record({
     approach: label,
     systemOf: label,
     listLabel: label,
+    previous: label,
+    next: label,
     featured: optional(list(id, { empty: true })),
     illustrations: record({ title: label, show: label, choose: label, zoom: label }),
     systems: list(record({
