@@ -1,4 +1,4 @@
-> Prochaine tâche : illustration du chatbot (capture d'une vraie conversation, modèle `mistral` local), après la réponse de Louis sur les images de webserv, d'inception et de netpractice. Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`. Arbre des illustrations et feuille suivante : `arbre-illustrations.md`.
+> Prochaine tâche : illustration du chatbot (capture d'une vraie conversation, modèle `mistral` local). Attend la réponse de Louis : les images de webserv, d'inception et de netpractice. Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`. Arbre des illustrations et feuille suivante : `arbre-illustrations.md`.
 
 ## Attractivité
 
