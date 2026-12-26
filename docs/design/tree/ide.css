@@ -419,6 +419,56 @@ main {
     color: #179fff;
 }
 
+.panel {
+    flex: none;
+    padding-bottom: 8px;
+    border-top: 1px solid #80808059;
+}
+
+.views {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 46px;
+    padding: 0 20px 0 24px;
+    color: #969696;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.view {
+    line-height: 32px;
+}
+
+.views .active {
+    border-bottom: 1px solid #e7e7e7;
+    color: #e7e7e7;
+}
+
+.shell {
+    margin-left: auto;
+    color: #cccccc;
+    font-size: 17px;
+}
+
+.shell-text {
+    padding-left: 24px;
+    font: 400 var(--font)/1.3 "Cascadia Mono", monospace;
+    font-variant-ligatures: none;
+}
+
+.output {
+    display: flex;
+    align-items: center;
+    white-space: pre;
+}
+
+.block {
+    width: 0.55em;
+    height: 1.1em;
+    border: 1px solid #cccccc;
+}
+
 .status {
     grid-column: 1 / -1;
     display: flex;

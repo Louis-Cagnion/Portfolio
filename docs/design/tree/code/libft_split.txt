@@ -1,20 +1,23 @@
-13	#include "libft.h"
-14	
 15+	static int	ft_cnt_words(const char *str, char charset)
 37	
 38+	static int	len_word(const char *str, char charset)
 47	
-48	static char	**ft_free(char **split, int j)
-49	{
-50		while (j >= 0)
-51			free(split[j--]);
-52		free(split);
-53		return (NULL);
-54	}
+48+	static char	**ft_free(char **split, int j)
 55	
-56	static char	**write_split(const char *str, char **split, char charset, int i)
-57+2	{
-69				if (!split[j])
-70+-3					return (ft_free(split, j));
+56+	static char	**write_split(const char *str, char **split, char charset, int i)
 81	
-82+	char	**ft_split(char const *str, char charset)
+82	char	**ft_split(char const *str, char charset)
+83	{
+84		char	**split;
+85		int		i;
+86	
+87		if (!str)
+88			return (NULL);
+89		split = malloc(sizeof(char *) * (ft_cnt_words(str, charset) + 1));
+90		if (!split)
+91			return (NULL);
+92		i = 0;
+93		while (str[i] == charset)
+94			i++;
+95		return (write_split(str, split, charset, i));
+96	}

@@ -1,5 +1,6 @@
 """
-Images « VS Code » des bibliothèques : explorateur à gauche, un extrait réel à droite.
+Images « VS Code » des bibliothèques : explorateur à gauche, un extrait réel à droite et,
+si l'image en a un, le panneau « Terminal » avec la sortie réelle d'un programme.
 
 Les extraits sont dans code/*.txt, recopiés à l'identique des dépôts sources : « numéro de
 ligne, tabulation, ligne » ; « * » après le numéro marque une ligne collante (l'en-tête du
@@ -19,7 +20,8 @@ FONTS = ('https://fonts.googleapis.com/css2?'
          'family=Cascadia+Mono&family=Open+Sans:wght@400;600;700&display=swap')
 # Une image par entrée. `open` : dossiers dépliés en plus de ceux du fichier ouvert ;
 # `crumbs` : symboles du fil d'Ariane, un tableau par éditeur ; `total` : lignes du fichier ;
-# `scroll` : rangées de l'explorateur défilées hors de vue.
+# `scroll` : rangées de l'explorateur défilées hors de vue ;
+# `terminal` : transcription du terminal dans code/, commandes précédées de « $ ».
 SHOTS = [
     {
         'image': 'ultimate_libft/tree-c-1',
@@ -90,13 +92,14 @@ SHOTS = [
         'open': [],
         'scroll': 12,
         'excerpt': 'libft_split.txt',
+        'terminal': 'libft_demo.txt',
         'total': 188,
-        'crumbs': [['ft_free(char **, int)']],
-        'cursor': 51,
+        'crumbs': [['ft_split(char const *, char)']],
+        'cursor': 89,
         'language': 'C',
         'indent': 'Tab Size: 4',
         'eol': 'LF',
-        'font': 28,
+        'font': 23,
     },
     {
         'image': 'ft_printf/tree',
@@ -163,8 +166,9 @@ CHECK = """
 const fonts = ['22px "Cascadia Mono"', '20px "Open Sans"'];
 Promise.all(fonts.map((font) => document.fonts.load(font))).then((faces) => {
     document.fonts.ready.then(() => {
-        const frames = '.code, .side, .crumbs, .tabs, .title-bar, .status';
-        const texts = '.number, .text, .name, .crumbs span, .tab, .menu, .title, .status span';
+        const frames = '.code, .side, .crumbs, .tabs, .panel, .title-bar, .status';
+        const texts = '.number, .text, .name, .crumbs span, .tab, .menu, .title,'
+            + ' .status span, .panel span';
         const cut = [...document.querySelectorAll(texts)].filter((element) => {
             const box = element.getBoundingClientRect();
             const frame = element.closest(frames).getBoundingClientRect();
@@ -183,13 +187,18 @@ Promise.all(fonts.map((font) => document.fonts.load(font))).then((faces) => {
 """
 
 
-def read_excerpt(name):
-    """Éditeurs d'un extrait : listes de (numéro, est collante, ligne, solde replié)."""
+def read_code(name):
+    """Texte d'un fichier de code/, refusé s'il contient un en-tête d'école ou une adresse."""
     text = (HERE / 'code' / name).read_text(encoding='utf-8')
     if PERSONAL.search(text):
         sys.exit(f'code/{name} : en-tête d\'école ou adresse e-mail dans l\'extrait')
+    return text.rstrip('\n')
+
+
+def read_excerpt(name):
+    """Éditeurs d'un extrait : listes de (numéro, est collante, ligne, solde replié)."""
     groups = []
-    for block in text.rstrip('\n').split('\n---\n'):
+    for block in read_code(name).split('\n---\n'):
         rows = [line.split('\t', 1) for line in block.split('\n')]
         group = []
         for mark, code in rows:
@@ -281,6 +290,22 @@ def editor(shot, rows, crumbs, focused):
 </section>"""
 
 
+def terminal(name):
+    """Panneau « Terminal » de VS Code : la transcription, puis une invite en attente."""
+    if not name:
+        return ''
+    lines = ''.join(f'<div class="output"><span>{escape(line)}</span></div>'
+                    for line in read_code(name).split('\n'))
+    views = ''.join(f'<span class="view">{view}</span>'
+                    for view in ('PROBLEMS', 'OUTPUT', 'DEBUG CONSOLE'))
+    return f"""<section class="panel">
+  <div class="views">{views}<span class="view active">TERMINAL</span>
+    <span class="view">PORTS</span><span class="shell">＋ bash ⌄&#8195;···&#8195;×</span></div>
+  <div class="shell-text">{lines}<div class="output"><span>$ </span><i class="block"></i></div>
+  </div>
+</section>"""
+
+
 def cursor_column(groups, number):
     """Colonne de la fin de la ligne du curseur, tabulations comptées sur quatre."""
     source = next(source for row, _, source, _ in groups[-1] if row == number)
@@ -322,7 +347,7 @@ def page_html(shot, tree_rows, open_folders):
     <div class="section fold"><i class="chevron"></i>OUTLINE</div>
     <div class="section fold"><i class="chevron"></i>TIMELINE</div>
   </aside>
-  <main>{editors}</main>
+  <main>{editors}{terminal(shot.get('terminal'))}</main>
   <div class="status">
     <span class="remote">&gt;&lt;</span>
     <span>{outline(ACTIVITY['branch'], 'small')}main</span>

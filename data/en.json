@@ -1235,8 +1235,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/libft/tree.webp",
-                "alt": "The ft_split.c file of libft open in VS Code, mostly folded: every word already copied is freed when an allocation fails",
-                "label": "ft_split.c: failed allocation"
+                "alt": "The ft_split.c file of libft open in VS Code: ft_split counts the words, allocates the array, then fills it; below, the terminal shows a sentence split into five words",
+                "label": "ft_split.c: a sentence split into words"
               }
             ]
           },

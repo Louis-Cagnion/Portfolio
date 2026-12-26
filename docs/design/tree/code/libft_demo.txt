@@ -1,0 +1,7 @@
+$ ./demo "  this string   becomes  five words  "
+words[0] = "this"
+words[1] = "string"
+words[2] = "becomes"
+words[3] = "five"
+words[4] = "words"
+words[5] = NULL
