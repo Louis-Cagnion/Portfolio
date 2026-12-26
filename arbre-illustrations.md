@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 5/12, faites 6)
+# Arbre : illustrations des fiches (feuilles validées 5/13, faites 6)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : N1
@@ -21,6 +21,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - D [machines virtuelles, sur une couche ou une copie]
   - [ ] L1 builder : Little Penguin 1 ; l'original et son `.sha1` intacts ; niveau pressenti : sonnet/high
   - [ ] L2 builder : ft_linux depuis l'archive compressée, sur une copie ; schémas de la publication à recréer ; niveau pressenti : sonnet/high
+- [ ] S1 builder : six fiches de la piscine (scripts, fondations du C, mémoire, structure, récursivité, rushs), sorties au terminal, jamais la solution d'un exercice ; niveau pressenti : sonnet/medium
 - [ ] F1 moniteur : liste des fiches restées sans illustration, pour Louis ; dépend de : toutes les feuilles ci-dessus
 
 ## Faits pour la suite
