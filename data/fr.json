@@ -1346,6 +1346,12 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié, avec la variable statique qui conserve l'état entre deux appels ; en dessous, le terminal montre un fichier de trois lignes rendu appel après appel",
                 "label": "get_next_line.c : une ligne par appel"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree-mem.webp",
+                "alt": "get_next_line.c dans VS Code : les libérations faites quand une allocation échoue ; en dessous, un script lit un fichier en entier sous valgrind en faisant échouer chaque malloc à son tour, avec trois tailles de tampon : tous les passages sont propres",
+                "label": "Version obligatoire : chaque allocation mise en échec, aucune fuite"
               }
             ]
           },

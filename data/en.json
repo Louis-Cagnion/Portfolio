@@ -1343,6 +1343,12 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "get_next_line.c open in VS Code, mostly folded, with the static variable that keeps state between calls; below, the terminal shows a three-line file returned one call at a time",
                 "label": "get_next_line.c: one line per call"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree-mem.webp",
+                "alt": "get_next_line.c in VS Code: what gets freed when an allocation fails; below, a script reads a whole file under valgrind while failing each malloc in turn, with three buffer sizes: every run is clean",
+                "label": "Mandatory part: every allocation made to fail, no leak"
               }
             ]
           },

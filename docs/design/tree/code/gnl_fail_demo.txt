@@ -1,0 +1,14 @@
+$ cat each_failure.sh
+check="valgrind -q --leak-check=full --errors-for-leak-kinds=all --error-exitcode=1"
+for size in 1 42 9999; do
+    cc -D BUFFER_SIZE=$size -Wl,--wrap=malloc *.c -o read_all
+    total=$(./read_all notes.txt count) clean=0
+    for n in $(seq 0 $total); do    # 0: no failure, then the n-th malloc fails
+        $check ./read_all notes.txt $n > /dev/null 2>&1 && clean=$((clean + 1))
+    done
+    echo "BUFFER_SIZE=$size: $total mallocs failed one by one, $clean/$((total + 1)) runs clean"
+done
+$ sh each_failure.sh
+BUFFER_SIZE=1: 86 mallocs failed one by one, 87/87 runs clean
+BUFFER_SIZE=42: 13 mallocs failed one by one, 14/14 runs clean
+BUFFER_SIZE=9999: 12 mallocs failed one by one, 13/13 runs clean
