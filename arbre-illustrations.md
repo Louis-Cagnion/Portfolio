@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 0/13, faites 1)
+# Arbre : illustrations des fiches (feuilles validées 1/13, faites 1)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : M1
@@ -6,7 +6,7 @@ Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
 
 - A [images déjà faites] : publication ; point de contrôle : rendu validé, suite complète verte
-  - [~] A1 moniteur : comparaison publiée ; deux images mémoire à valider
+  - [v] A1 moniteur : trois images publiées
 - B [born2beroot]
   - [x] B1 moniteur : exigences du sujet toutes tenues (26/12/2026)
   - [~] B2 builder : images tirées des sorties réelles ; dépend de : B1 ; niveau pressenti : sonnet/medium
