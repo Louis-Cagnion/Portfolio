@@ -21,6 +21,10 @@ export const textOf = (el) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim(
 
 export const GROUP = 'Contact';
 export const PHONE_MAX = 820; // @media (max-width: 51.25em)
+/** Vrai sur un téléphone debout, d'après la fenêtre `win` (ligne en clair masquée). */
+export const isUprightPhone = (win) => (
+  win.matchMedia('(max-width: 51.25em) and (orientation: portrait)').matches
+);
 export const DISC_PHONE_MAX = 320; // Valeurs de la maquette validée (historique git, a49d2a5).
 export const DISC_WIDE_MAX = 560;
 export const TOLERANCE = 1;

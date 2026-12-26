@@ -332,6 +332,20 @@ n'ont pas de jeton : valeurs de la maquette, notées à leur règle.
   }
 }
 
+/* Téléphone debout : le cœur du disque mène déjà aux contacts, la ligne les doublerait. */
+@media (max-width: 51.25em) and (orientation: portrait) {
+  #contact .record-wrap {
+    grid-template-areas:
+      "disc"
+      "hint"
+      "msg";
+  }
+
+  #contact .contact-line {
+    display: none;
+  }
+}
+
 /* ───── Écran couché et bas (844 x 390 compris, plus large que le point de rupture du
    téléphone) : disque à droite dès la hauteur du titre, liens en tête à gauche ───── */
 @media (max-width: 55em) and (orientation: landscape) and (max-height: 32em) {
