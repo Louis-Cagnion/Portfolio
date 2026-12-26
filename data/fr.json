@@ -1797,7 +1797,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/tree-requests.webp",
+                "alt": "ResponseHandler.cpp dans VS Code : handlePost et handleDelete ; en dessous, le terminal envoie un fichier avec curl (201), tente de le supprimer sans cookie (404) puis avec (200)",
+                "label": "Requêtes : POST et DELETE, un dossier d'upload par visiteur"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/tree-config.webp",
+                "alt": "default.conf dans VS Code : un bloc server et ses routes ; en dessous, le terminal montre trois configurations fautives refusées, chacune avec son message",
+                "label": "Configuration : un message d'erreur par directive mal formée"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/client-autoindex.webp",
+                "alt": "Page générée par le serveur dans le navigateur : la liste des fichiers et dossiers d'un répertoire",
+                "label": "Côté navigateur : l'autoindex"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/client-delete.webp",
+                "alt": "Page du serveur dans le navigateur : le fichier envoyé par le visiteur, à choisir puis supprimer",
+                "label": "Côté navigateur : supprimer un fichier"
+              }
+            ]
           },
           {
             "id": "transcendence",

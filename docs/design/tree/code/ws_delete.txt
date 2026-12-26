@@ -1,0 +1,32 @@
+157				else
+158					buf << end_ifs.rdbuf();
+159				session.current_page = full_path;
+160				return makeResponse(res, 200, buf.str(), getMimeType(req));
+161			}
+162		}
+163	}
+164	
+165+	/**
+175	void ResponseHandler::handlePost(Response &res, const Locations &loc, const Request &req, Session &session, Client *current)
+176	{
+177		if (std::find(loc.methods.begin(), loc.methods.end(), "POST") == loc.methods.end())
+178			return makeResponseFromFile(res, 405, _server.getErrorPage(405, session), req);
+179		if (req.body.size() > _server.getClientMaxBodySize())
+180			return makeResponseFromFile(res, 413, _server.getErrorPage(413, session), req);
+181		return getContentType(res, loc, req, session, current);
+182	}
+185+	/**
+194	void ResponseHandler::handleDelete(Response &res, const Locations &loc, const Request &req, Session &session)
+195	{
+196		if (std::find(loc.methods.begin(), loc.methods.end(), "DELETE") == loc.methods.end())
+197			return makeResponse(res, 405, makeJsonError("DELETE not allowed on this location"), getMimeType(req));
+198		std::string filename = urlDecode(req.query);
+199		std::string::size_type pos = filename.rfind('/');
+200		if (pos != std::string::npos)
+201			filename = filename.substr(pos + 1);
+202		if (filename.empty())
+203			return makeResponse(res, 404, makeJsonError("File not found"), getMimeType(req));
+204		std::string deletePath = cleanPath(_server.getRoot() + "/" + loc.upload_dir + "/" + session.ID + "/" + filename);
+205		std::ifstream file(deletePath.c_str());
+206		if (!file || std::remove(deletePath.c_str()) != 0)
+207			return makeResponse(res, 404, makeJsonError("File not found"), getMimeType(req));

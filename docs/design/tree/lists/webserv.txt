@@ -1,0 +1,53 @@
+Makefile
+README.md
+config/default.conf
+config/www/autoindex.html
+config/www/autoindex/d1/file_1.txt
+config/www/autoindex/d1/file_2.txt
+config/www/autoindex/d1/file_3.txt
+config/www/autoindex/d1/file_4.txt
+config/www/autoindex/joe/joe who/joe mama.jpg
+config/www/autoindex/popi.jpg
+config/www/autoindex/universe/heaviest objects in the universe.jpg
+config/www/autoindex/universe/massive objects.txt
+config/www/autoindex/universe/thanks.jpeg
+config/www/autoindex/universe/you are here.jpeg
+config/www/cgi-bin/boucle.py
+config/www/cgi-bin/nothing.py
+config/www/cgi-bin/print.py
+config/www/cgi-bin/test
+config/www/cgi-bin/test.py
+config/www/cgi_tester.html
+config/www/delete_file.html
+config/www/errors/201.html
+config/www/errors/204.html
+config/www/errors/400.html
+config/www/errors/403.html
+config/www/errors/404.html
+config/www/errors/405.html
+config/www/errors/409.html
+config/www/errors/413.html
+config/www/errors/418.html
+config/www/errors/500.html
+config/www/errors/504.html
+config/www/index.html
+config/www/miniindex.html
+config/www/no_uploads.html
+config/www/upload.html
+includes/Client.hpp
+includes/Config.hpp
+includes/Includes.hpp
+includes/Monitor.hpp
+includes/ResponseHandler.hpp
+includes/Server.hpp
+includes/Socket.hpp
+includes/Webserv.hpp
+includes/utils.hpp
+main.cpp
+srcs/Client.cpp
+srcs/Config.cpp
+srcs/Monitor.cpp
+srcs/ResponseHandler.cpp
+srcs/Server.cpp
+srcs/Socket.cpp
+srcs/utils.cpp

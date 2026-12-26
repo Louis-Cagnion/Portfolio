@@ -217,7 +217,18 @@ ICONS = {
     '.txt': ('purple', '≡'),
     '.md': ('blue', 'ⓘ'),
     '.sh': ('orange', '$'),
+    '.html': ('orange', '<>'),
+    '.conf': ('purple', '⚙'),
+    '.cnf': ('purple', '⚙'),
+    '.yml': ('purple', '!'),
+    '.jpg': ('purple', '▣'),
+    '.jpeg': ('purple', '▣'),
+    '.svg': ('purple', '▣'),
+    '.css': ('blue', '#'),
+    '.json': ('yellow', '{}'),
     'Makefile': ('orange', 'M'),
+    'Dockerfile': ('blue', '▤'),
+    'test': ('purple', '≡'),
 }
 # Marque d'une ligne d'extrait : numéro, collante, repliée et solde de blocs caché.
 MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
@@ -229,7 +240,7 @@ PROMPT = ('<b class="prompt-arrow">➜</b>  <b class="prompt-folder">{folder}</b
           '<b class="prompt-git">git:(</b><b class="prompt-branch">main</b>'
           '<b class="prompt-git">)</b> ')
 # En-tête de l'école 42 ou adresse e-mail : jamais dans une image.
-PERSONAL = re.compile(r'\S+@\S+\.\w|\bBy:|\*{10}')
+PERSONAL = re.compile(r'[\w.+-]+@\S+\.\w|\bBy:|\*{10}')
 ACTIVITY = {
     'files': 'M8 3h8l4 4v10H8z M8 7H4v14h11v-4',
     'search': 'M14 4a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M9.8 14.2 4 20',

@@ -1,0 +1,27 @@
+8	server {
+9		# Listen address and port
+10		listen 127.0.0.1:8080;
+11	
+12		# Site root directory
+13		root config/www;
+14	
+15		# Maximum client request body size
+16		client_max_body_size 10M;
+17	
+18		# error directory
+19		error_pages errors;
+20	
+21		# --------------------------
+22		# LOCATION : /
+23		# --------------------------
+24		location / {
+25			methods GET DELETE;
+26			upload_dir /uploads;
+27			index index.html;
+28		}
+29	
+30		# --------------------------
+31		# LOCATION : /uploads
+32		# --------------------------
+33+		location /uploads {
+37		}

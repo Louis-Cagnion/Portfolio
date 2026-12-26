@@ -1,0 +1,6 @@
+$ ./webserv <(sed 's/10M/10X/' config/default.conf)
+[31m[1mError: Invalid number part in size[0m
+$ ./webserv <(sed '/methods GET DELETE;/d' config/default.conf)
+[31m[1mError: No methods allowed on "location /"[0m
+$ ./webserv <(sed '$d' config/default.conf)
+[31m[1mError: Server not closed properly[0m
