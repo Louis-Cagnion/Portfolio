@@ -1778,9 +1778,9 @@
               },
               {
                 "type": "image",
-                "src": "assets/projects/inception/client-static.webp",
-                "alt": "Portfolio home page served by the static website container",
-                "label": "Bonus: a static website, this portfolio, served by its own container"
+                "src": "assets/projects/inception/client-monit.webp",
+                "alt": "Monit page in the browser: MariaDB, WordPress, Nginx, Redis and the FTP server are all OK, each one checked on its port",
+                "label": "Bonus: Monit watches over the other services"
               }
             ]
           },

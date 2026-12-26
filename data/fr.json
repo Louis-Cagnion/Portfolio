@@ -1784,9 +1784,9 @@
               },
               {
                 "type": "image",
-                "src": "assets/projects/inception/client-static.webp",
-                "alt": "Accueil du portfolio servi par le conteneur du site statique",
-                "label": "Bonus : un site statique, ce portfolio, servi par son propre conteneur"
+                "src": "assets/projects/inception/client-monit.webp",
+                "alt": "Page de Monit dans le navigateur : MariaDB, WordPress, Nginx, Redis et le serveur FTP sont tous à l'état OK, chacun testé sur son port",
+                "label": "Bonus : Monit surveille les autres services"
               }
             ]
           },
