@@ -1,0 +1,3 @@
+$ ./client 79755 "Hi there!"
+$ ./client 79755 "Café ☕"
+$ ./client 79755 "Bye 👋"

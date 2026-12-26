@@ -1393,7 +1393,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/pipex/shell.webp",
+                "alt": "Terminal : la même chaîne de commandes jouée par pipex puis par le shell, et diff confirme des fichiers identiques ; à droite, les bonus, quatre commandes enchaînées et le here_doc",
+                "label": "pipex face au shell : mêmes sorties"
+              }
+            ]
           },
           {
             "id": "minitalk",
@@ -1407,7 +1414,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/minitalk/terminals.webp",
+                "alt": "Deux terminaux côte à côte : le serveur affiche son PID puis les trois messages reçus, avec accent et emoji ; le client les envoie un par un à ce PID",
+                "label": "Trois messages, du client au serveur"
+              }
+            ]
           },
           {
             "id": "fract-ol",

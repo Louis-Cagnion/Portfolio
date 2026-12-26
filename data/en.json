@@ -1390,7 +1390,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/pipex/shell.webp",
+                "alt": "Terminal: the same command chain run by pipex then by the shell, and diff confirms identical files; on the right, the bonuses, four chained commands and here_doc",
+                "label": "pipex against the shell: same outputs"
+              }
+            ]
           },
           {
             "id": "minitalk",
@@ -1404,7 +1411,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/minitalk/terminals.webp",
+                "alt": "Two terminals side by side: the server prints its PID then the three messages received, with an accent and emoji; the client sends them one by one to that PID",
+                "label": "Three messages, from client to server"
+              }
+            ]
           },
           {
             "id": "fract-ol",

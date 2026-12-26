@@ -1,0 +1,6 @@
+$ ./server
+PID-> 79755
+Waiting for a message...
+Hi there!
+Café ☕
+Bye 👋

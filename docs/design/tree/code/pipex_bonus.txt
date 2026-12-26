@@ -1,0 +1,24 @@
+# bonus: more commands
+$ ./pipex infile "sort" "uniq -c" "sort -r" "head -n 2" out3
+$ < infile sort | uniq -c | sort -r | head -n 2 > out4
+$ diff -s out3 out4
+Files out3 and out4 are identical
+
+# bonus: here_doc
+$ cat words
+delta
+alpha
+charlie
+END
+$ ./pipex here_doc END "sort" "cat -n" out5 < words
+$ sort << END | cat -n >> out6
+> delta
+> alpha
+> charlie
+> END
+$ cat out5
+     1	alpha
+     2	charlie
+     3	delta
+$ diff -s out5 out6
+Files out5 and out6 are identical

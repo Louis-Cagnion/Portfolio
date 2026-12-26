@@ -1,0 +1,17 @@
+$ cat infile
+pear
+apple
+banana
+apple
+cherry
+banana
+apple
+$ ./pipex infile "sort" "uniq -c" outfile
+$ < infile sort | uniq -c > outfile2
+$ cat outfile
+      3 apple
+      2 banana
+      1 cherry
+      1 pear
+$ diff -s outfile outfile2
+Files outfile and outfile2 are identical
