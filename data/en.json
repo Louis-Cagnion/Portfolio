@@ -1314,7 +1314,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/monitoring.webp",
+                "alt": "The monitoring.sh script open in VS Code, partly folded: it gathers system information and broadcasts it with wall; below, the terminal shows the broadcast received from cron: kernel, processors, memory, disk, network and number of sudo commands",
+                "label": "monitoring.sh: the broadcast received from cron"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/partitions.webp",
+                "alt": "Terminal: lsblk shows an unencrypted /boot and an encrypted volume holding seven logical volumes (root, swap, home, var, srv, tmp, var-log); cryptsetup confirms LUKS2 encryption",
+                "label": "Encrypted partitions under LVM"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/policies.webp",
+                "alt": "Terminal: four rejected passwords (too short, no digit, repeated characters, user name); the expiry and sudo rules, three wrong sudo passwords and a refusal without a terminal",
+                "label": "Passwords and sudo: what gets refused"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/born2beroot/wordpress.webp",
+                "alt": "The home page of the machine's WordPress site, titled Born2beroot, with its first post",
+                "label": "Bonus: the WordPress site"
+              }
+            ]
           },
           {
             "id": "push_swap",
