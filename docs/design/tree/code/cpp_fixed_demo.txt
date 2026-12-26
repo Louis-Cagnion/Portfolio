@@ -1,0 +1,13 @@
+$ ./module_02/ex02/more_float | head -n 12
+Default constructor called
+Int constructor called
+Float constructor called
+Copy constructor called
+Copy constructor called
+
+--- Initial Values ---
+a = 0
+b = 5
+c = 2.5
+d = 5
+e = 2.5

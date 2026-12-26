@@ -1,0 +1,22 @@
+89	void RPN::processExpression(std::string &expr)
+90	{
+91		removeHashtag(expr);
+92		if (expr.empty())
+93			throw std::runtime_error(RED "Error : empty expression." RESET);
+94		std::istringstream iss(expr);
+95		std::string token;
+96		
+97		while (iss >> token)
+98		{
+99			if (token.length() == 1 && std::string("+-*/").find(token[0]) != std::string::npos)
+100+			{
+103			}
+104			else
+105+			{
+116			}
+117		}
+118		if (_stack.size() != 1)
+119			throw std::runtime_error(RED "Error : too much operands => " + expr + RESET);
+120		std::cout	<< CYAN "Result of " RESET << std::setw(15) << std::left << "\"" + expr + "\""
+121					<< CYAN " is : " GREEN << _stack.top() << RESET << std::endl;
+122	}

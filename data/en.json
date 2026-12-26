@@ -1692,7 +1692,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-canonical.webp",
+                "alt": "Module 02 in VS Code: constructors, destructor and assignment operator of the Fixed class, bodies folded; below, the terminal shows the constructors called then the fixed-point values",
+                "label": "Classes: the canonical form of a fixed-point number"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-polymorphism.webp",
+                "alt": "Module 04 in VS Code: the abstract class AAnimal and its virtual methods; below, the terminal shows the types then each animal's own sound",
+                "label": "Polymorphism: an abstract class and its virtual methods"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-stl.webp",
+                "alt": "Module 08 in VS Code: MutantStack, a stack walked with iterators in both directions; below, the terminal shows the top, the size and the values walked through",
+                "label": "Templates and STL: a stack you can iterate over"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-rpn.webp",
+                "alt": "Module 09 in VS Code: the loop reading a reverse Polish notation expression, computation folded; below, the terminal shows two results and two errors",
+                "label": "Module 09: the reverse Polish notation calculator"
+              }
+            ]
           },
           {
             "id": "inception",

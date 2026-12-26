@@ -223,7 +223,7 @@ ICONS = {
 MARK = re.compile(r'(\d+)(\*)?(\+(-?\d+)?)?')
 # Séquence ANSI de style d'un terminal, et couleurs de base du terminal sombre de VS Code.
 ANSI = re.compile(r'\x1b\[([\d;]*)m')
-ANSI_COLORS = {31: '#cd3131', 32: '#0dbc79', 33: '#e5e510', 36: '#11a8cd'}
+ANSI_COLORS = {31: '#cd3131', 32: '#0dbc79', 33: '#e5e510', 35: '#bc3fbc', 36: '#11a8cd'}
 # Invite du thème zsh « robbyrussell », sans nom d'utilisateur ni de machine.
 PROMPT = ('<b class="prompt-arrow">➜</b>  <b class="prompt-folder">{folder}</b> '
           '<b class="prompt-git">git:(</b><b class="prompt-branch">main</b>'

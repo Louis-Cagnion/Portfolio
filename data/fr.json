@@ -1698,7 +1698,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-canonical.webp",
+                "alt": "Module 02 dans VS Code : constructeurs, destructeur et opérateur d'affectation de la classe Fixed, corps repliés ; en dessous, le terminal affiche les constructeurs appelés puis les valeurs à virgule fixe",
+                "label": "Classes : la forme canonique d'un nombre à virgule fixe"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-polymorphism.webp",
+                "alt": "Module 04 dans VS Code : la classe abstraite AAnimal et ses méthodes virtuelles ; en dessous, le terminal affiche les types puis le cri propre à chaque animal",
+                "label": "Polymorphisme : une classe abstraite et ses méthodes virtuelles"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-stl.webp",
+                "alt": "Module 08 dans VS Code : MutantStack, une pile parcourue par itérateurs dans les deux sens ; en dessous, le terminal affiche le sommet, la taille et les valeurs parcourues",
+                "label": "Templates et STL : une pile que l'on peut parcourir"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-rpn.webp",
+                "alt": "Module 09 dans VS Code : la boucle qui lit une expression en notation polonaise inversée, calcul replié ; en dessous, le terminal affiche deux résultats et deux erreurs",
+                "label": "Module 09 : la calculatrice en notation polonaise inversée"
+              }
+            ]
           },
           {
             "id": "inception",

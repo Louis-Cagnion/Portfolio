@@ -1,0 +1,26 @@
+20	int main()
+21	{
+22		std::cout << YELLOW "=== Testing MutantStack<int> ===\n" RESET;
+23	
+24		MutantStack<int> mstack;
+25		mstack.push(5);
+26		mstack.push(17);
+27	
+28		std::cout << CYAN "Top element: " RESET << mstack.top() << "\n";
+29		mstack.pop();
+30		std::cout << CYAN "Size after pop: " RESET << mstack.size() << "\n";
+31	
+32		mstack.push(3);
+33		mstack.push(5);
+34		mstack.push(737);
+35		mstack.push(0);
+36	
+37		// Iteration forward
+38		std::cout << MAGENTA "Iterating forward:\n" RESET;
+39		for (MutantStack<int>::iterator it = mstack.begin(); it != mstack.end(); ++it)
+40			std::cout << *it << "\n";
+41	
+42		// Iteration backward
+43		std::cout << MAGENTA "\nIterating backward:\n" RESET;
+44		for (MutantStack<int>::reverse_iterator rit = mstack.rbegin(); rit != mstack.rend(); ++rit)
+45			std::cout << *rit << "\n";

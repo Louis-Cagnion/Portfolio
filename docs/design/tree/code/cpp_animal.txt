@@ -1,0 +1,23 @@
+13	#ifndef ANIMAL_HPP
+14	# define ANIMAL_HPP
+15	
+16	#include <iostream>
+17	
+18	#define SET_TYPE(CLASS) this->type = #CLASS;
+19	
+20	class AAnimal
+21	{
+22	protected :
+23		std::string type;
+24	public :
+25		AAnimal();
+26		AAnimal(std::string type);
+27		AAnimal(const AAnimal& other);
+28		AAnimal& operator=(AAnimal& other);
+29		virtual ~AAnimal();
+30	
+31		virtual std::string	getType() const ;
+32		virtual void	makeSound() const = 0;
+33	};
+34	
+35	#endif

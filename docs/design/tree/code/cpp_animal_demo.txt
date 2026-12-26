@@ -1,0 +1,10 @@
+$ ./module_04/ex02/PureVirtual | sed -n '/TYPES/,/Roaa/p'
+--- TEST DES TYPES ---
+Dog type: Dog
+Cat type: Cat
+WrongCat type: WrongCat
+
+--- TEST DES SONS (POLYMORPHISME) ---
+Bark ! Bark, bark, bark, bark, bark !
+Meoooooooooooow !
+Roaaaaaaar !

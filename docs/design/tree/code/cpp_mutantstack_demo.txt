@@ -1,0 +1,10 @@
+$ ./module_08/ex02/MutantStack | head -n 9
+[33m=== Testing MutantStack<int> ===
+[0m[36mTop element: [0m17
+[36mSize after pop: [0m1
+[35mIterating forward:
+[0m5
+3
+5
+737
+0

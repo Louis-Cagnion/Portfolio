@@ -1,0 +1,8 @@
+$ ./module_09/ex01/RPN "8 9 * 9 - 9 - 9 - 4 - 1 +"
+[36mResult of [0m"8 9 * 9 - 9 - 9 - 4 - 1 +"[36m is : [32m42[0m
+$ ./module_09/ex01/RPN "7 7 * 7 -"
+[36mResult of [0m"7 7 * 7 -"    [36m is : [32m42[0m
+$ ./module_09/ex01/RPN "1 0 /"
+[31mError : division by zero => 1 0 /[0m
+$ ./module_09/ex01/RPN "(1 + 1)"
+[31mError : invalid character => (1[0m
