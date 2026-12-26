@@ -1,7 +1,7 @@
-# Arbre : illustrations des fiches (feuilles validées 7/14, faites 8)
+# Arbre : illustrations des fiches (feuilles validées 7/14, faites 9)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
-Prochaine feuille prête : H1
+Prochaine feuille prête : G1
 Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Publication : une seule, quand le lot est complet (Louis, 26/12/2026 : « on ne publie pas a moitie »).
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
@@ -16,7 +16,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] C1 builder : six images Codewars, validées (26/12/2026)
   - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
   - [v] W1 moniteur : sept images de webserv et d'inception, validées (26/12/2026) (fait par : sonnet/high)
-  - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
+  - [x] H1 moniteur : une image de conversation, à montrer à Louis (fait par : sonnet/high)
   - [v] N1 moniteur : deux images de netpractice, validées (26/12/2026)
   - [ ] G1 moniteur : image mémoire de get_next_line, version obligatoire ; niveau pressenti : sonnet/medium
 - D [machines virtuelles, sur une couche ou une copie]

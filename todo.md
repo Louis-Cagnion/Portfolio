@@ -1,4 +1,4 @@
-> Prochaine tâche : illustration du chatbot (capture d'une vraie conversation, modèle `mistral` local). Ensuite : image mémoire de get_next_line. Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`. Arbre des illustrations et feuille suivante : `arbre-illustrations.md`.
+> Prochaine tâche : image mémoire de get_next_line. Attend Louis : l'image de la fiche Chatbot à valider, et le lien « ici » de cette fiche, dont la démo publiée ne peut pas répondre (page statique sans serveur : retirer le lien, ou le faire pointer vers le dépôt). Ordre de Louis du 25/12/2026 : terminer toute cette todo, puis la vider (une ligne ne sort que faite et vérifiée, ou abandonnée par lui) ; `main` ne reçoit rien qu'il n'ait vu. Contexte des agents : `~/.claude/references/projects/portfolio/contexte.md`. Arbre des illustrations et feuille suivante : `arbre-illustrations.md`.
 
 ## Attractivité
 
