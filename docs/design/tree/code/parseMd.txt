@@ -1,0 +1,23 @@
+687*	function parseAppendText(pageDiv, fileName, fileText) {
+825*	    for(let i = 0; i < textLength; i++) {
+826	        ctx.i = i;
+827	        ctx.line = textLines[ctx.i];
+828	        /* ignore empty lines */
+829	        if (ctx.line.trim() === '')
+830	            continue;
+831	        /* replace md inline synthaxe to html equivalent */
+832	        ctx.line = mdToHtmlFormatting(ctx.line);
+833	        /* identify a forced return */
+834	        if (endSpaceRegex.test(ctx.line)) {
+835	            ctx.line = ctx.line.replace(endSpaceRegex, '');
+836	            forcedReturn = true;
+837	        }
+838	        let rule;
+839	        //apply rule
+840	        if ((rule = rules.find(r => r.test(ctx)))){
+841	            rule.run(ctx);
+842	            i = ctx.i;
+843	        }
+844	        //else add paragraph
+845	        else
+846	            addParagraph(pageDiv, fileName, ctx.line);

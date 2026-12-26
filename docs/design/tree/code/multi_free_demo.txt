@@ -1,0 +1,8 @@
+$ grep multi_free demo.c
+    multi_free("1, 2", name, words, NULL);
+$ valgrind ./demo 2>&1 | grep -A4 HEAP
+==307615== HEAP SUMMARY:
+==307615==     in use at exit: 0 bytes in 0 blocks
+==307615==   total heap usage: 7 allocs, 7 frees, 77 bytes allocated
+==307615== 
+==307615== All heap blocks were freed -- no leaks are possible

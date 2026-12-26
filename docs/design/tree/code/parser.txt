@@ -1,0 +1,25 @@
+13	#include "ft_printf.h"
+14	
+15	void	parser(int i, int *count, t_struct v, va_list args)
+16	{
+17		if (v.str[i] == 'c')
+18			ft_print_char((char)va_arg(args, int), v, count);
+19		else if (v.str[i] == 's')
+20			ft_print_str(va_arg(args, char *), v, count);
+21		else if (v.str[i] == 'p')
+22			ft_print_ptr((size_t)va_arg(args, void *), v, count);
+23		else if (v.str[i] == 'd' || v.str[i] == 'i')
+24			ft_print_int(va_arg(args, int), v, count);
+25		else if (v.str[i] == 'u')
+26			ft_print_uns_int(va_arg(args, int), v, count);
+27		else if (v.str[i] == 'x' || v.str[i] == 'X')
+28			ft_print_hexa(va_arg(args, int), v, i, count);
+29		else if (v.str[i] == '%')
+30			ft_print_percent('%', count);
+31	}
+32	
+33+	int	parse_nd_flags(int i, int *count, t_struct v, va_list args)
+55	
+56+	int	print_this_bs(va_list args, t_struct v)
+76	
+77+	int	ft_printf(const char *str, ...)

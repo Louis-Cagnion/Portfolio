@@ -1,0 +1,25 @@
+3	std::string getGradientColor(double n, double min, double max)
+4	{
+5		if (max <= min)
+6			return "\033[38;2;255;0;0m";
+7	
+8		double ratio = (n - min) / (max - min);
+9		int r, g, b;
+10	
+11		if (ratio < 0.5)
+12		{
+13			r = 255;
+14			g = static_cast<int>(ratio * 2 * 255);
+15			b = 0;
+16		}
+17		else
+18		{
+19			r = static_cast<int>((1 - (ratio - 0.5) * 2) * 255);
+20			g = 255;
+21			b = static_cast<int>((ratio - 0.5) * 2 * 255);
+22		}
+23	
+24		std::ostringstream oss;
+25		oss << "\033[38;2;" << r << ";" << g << ";" << b << "m";
+26		return oss.str();
+27	}

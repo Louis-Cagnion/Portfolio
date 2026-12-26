@@ -1,0 +1,6 @@
+$ grep ft_printf demo.c
+    ft_printf("%c %s %p\n", 'A', "text", (void *)0x2a);
+    ft_printf("%d %i %u %x %X %%\n", -42, 7, 42, 255, 255);
+$ ./demo
+A text 0x2a
+-42 7 42 ff FF %

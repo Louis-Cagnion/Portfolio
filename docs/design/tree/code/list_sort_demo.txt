@@ -1,0 +1,3 @@
+$ ./demo pear fig kiwi apple mango
+before: pear -> fig -> kiwi -> apple -> mango
+after:  apple -> fig -> kiwi -> mango -> pear

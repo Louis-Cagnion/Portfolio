@@ -1,0 +1,9 @@
+$ cat notes.md
+### Release notes
+Now with **bold** and *italic* text.
+- lists
+  - even nested ones
+$ node demo.mjs notes.md
+<h3 style="" class="notesh3">Release notes</h3>
+<p class="notesp">Now with <strong>bold</strong> and <em>italic</em> text.</p>
+<ul class="notesul"><li style="">lists<ul class="notessub-ul"><li style="">even nested ones</li></ul></li></ul>

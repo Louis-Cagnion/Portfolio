@@ -1,0 +1,9 @@
+$ cat notes.txt
+Each call returns one line,
+whatever the buffer size,
+until the file ends.
+$ cc -D BUFFER_SIZE=3 *.c -o demo && ./demo notes.txt
+call 1: "Each call returns one line,\n"
+call 2: "whatever the buffer size,\n"
+call 3: "until the file ends.\n"
+call 4: NULL

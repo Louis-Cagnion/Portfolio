@@ -1,0 +1,27 @@
+38	void	multi_free(char *to_free, ...)
+39	{
+40		va_list	args;
+41		void	*ptrn;
+42		int		*tabs_to_free;
+43		int		len_arrint;
+44		int		i;
+45	
+46		tabs_to_free = NULL;
+47		len_arrint = 0;
+48		if (to_free)
+49			tabs_to_free = str_to_arrint(to_free, &len_arrint);
+50		va_start(args, to_free);
+51		ptrn = va_arg(args, void *);
+52		i = 0;
+53		while (ptrn && tabs_to_free && i < len_arrint)
+54		{
+55			if (tabs_to_free[i] == 1 && ptrn)
+56				ft_free((char **)&ptrn);
+57			if (tabs_to_free[i] == 2 && (char **)ptrn)
+58				free_array((char ***)&ptrn);
+59			ptrn = va_arg(args, void *);
+60			i++;
+61		}
+62		free(tabs_to_free);
+63		va_end(args);
+64	}
