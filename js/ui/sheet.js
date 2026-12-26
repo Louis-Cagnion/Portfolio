@@ -8,8 +8,8 @@ view = { category, title, tags, blocks: [{ type: 'text', html } | { type: 'list'
 links: [{ intro, label, href }] }. Les `html` ne passent que par setRich. Balisage et
 styles : index.html, css/projects.css. Avec des `media`, la section « Illustrations »
 (ui/illustrations.js) précède le corps ; elle lit aussi `id`, `illustrations` et `viewer`.
-`view.nav` (facultatif) = { previous, next, position, atStart, atEnd, onStep(±1) } : flèches
-et compteur en tête, touches ← et → ; `onStep` rappelle `open` avec la vue voisine.
+`view.nav` (facultatif) = { previous, next, position, onStep(±1) } : flèches et compteur en
+tête, touches ← et → ; `onStep` rappelle `open` avec la vue voisine, en boucle.
 */
 import { setRich } from '../core/dom.js';
 import { createIllustrations } from './illustrations.js';
@@ -77,7 +77,7 @@ function shapeOf(view) {
 /**
  * @brief Flèches et compteur en tête de fiche, présents seulement si la vue a une suite.
  *
- * Le focus reste sur la flèche activée ; devenue inactive, il passe à l'autre.
+ * Le focus reste sur la flèche activée.
  *
  * @param {HTMLElement} sheet fiche
  * @param {HTMLElement} close bouton de fermeture, devant lequel le bloc se place
@@ -96,8 +96,7 @@ function createNav(sheet, close) {
       const held = sheet.contains(doc.activeElement);
       suite.onStep(delta);
       // Le contenu réécrit a pu emporter l'élément focalisé : le focus reste dans la fiche
-      if (held && !sheet.contains(doc.activeElement))
-        (button.disabled ? arrows.find((each) => each !== button) : button).focus();
+      if (held && !sheet.contains(doc.activeElement)) button.focus();
     });
     return button;
   };
@@ -118,19 +117,15 @@ function createNav(sheet, close) {
       return;
     }
     if (!root.isConnected) close.before(root);
-    const held = arrows.find((each) => each === doc.activeElement);
     const [previous, next] = arrows;
     previous.setAttribute('aria-label', suite.previous);
     next.setAttribute('aria-label', suite.next);
-    previous.disabled = suite.atStart;
-    next.disabled = suite.atEnd;
     count.textContent = suite.position;
-    if (held?.disabled) arrows.find((each) => each !== held).focus();
   };
 
   const press = (delta) => {
     if (!suite) return false;
-    arrows[delta < 0 ? 0 : 1].click(); // sans effet sur une flèche inactive
+    arrows[delta < 0 ? 0 : 1].click();
     return true;
   };
 

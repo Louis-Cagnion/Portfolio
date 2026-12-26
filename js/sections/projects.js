@@ -142,7 +142,7 @@ function sheetView(projects, viewer, { system, project }) {
 }
 
 /**
- * @brief Flèches (contrat de ui/sheet.js) d'un projet dans sa suite, sans boucle.
+ * @brief Flèches (contrat de ui/sheet.js) d'un projet dans sa suite, parcourue en boucle.
  *
  * @param {object} projects données `projects` de la langue
  * @param {object} viewer textes `ui.viewer` de la langue
@@ -159,9 +159,7 @@ function sheetNav(projects, viewer, suite, id, show) {
     previous: projects.previous,
     next: projects.next,
     position: format(viewer.position, { current: rank + 1, total: suite.length }),
-    atStart: rank === 0,
-    atEnd: rank === suite.length - 1,
-    onStep: (delta) => show(suite[rank + delta].id),
+    onStep: (delta) => show(suite[(rank + delta + suite.length) % suite.length].id),
   };
 }
 
