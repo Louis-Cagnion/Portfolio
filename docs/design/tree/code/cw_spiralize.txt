@@ -1,16 +1,4 @@
-1	/**
-2	 * @brief Fills a square matrix with a clockwise spiral of 1s.
-3	 *
-4	 * - Initializes all elements to 0.
-5	 *
-6	 * - Starts from the top-left corner and moves in a clockwise spiral.
-7	 *
-8	 * - Changes direction whenever the next step would go out of bounds
-9	 *   or encounter a previously filled cell.
-10	 *
-11	 * @param n Size of the square matrix.
-12	 * @param spiral The n x n matrix to fill with the spiral pattern.
-13	 */
+1+	/**
 14	void spiralize(int n, int spiral[n][n])
 15	{
 16		for (int i = 0; i < n; i++)
@@ -20,5 +8,24 @@
 20		int dc[] = {0, 1, 0, -1};
 21		int x = 0, y = 0, dir = 0;
 22		for (int steps = 0; steps < (n * n);)
-23+-1		{
+23		{
+24			steps++;
+25			int c = x + dc[dir];
+26			int l = y + dl[dir];
+27			if (c < 0 || c >= n || l < 0 || l >= n
+28				|| ((!dir && l + 1 < n && spiral[c][l + 1] == 1)
+29					|| (dir == 1 && c + 1 < n && spiral[c + 1][l] == 1)
+30					|| (dir == 2 && l - 1 >= 0 && spiral[c][l - 1] == 1)
+31					|| (dir == 3 && c - 1 >= 0 && spiral[c - 1][l] == 1)))
+32			{
+33				dir = (dir + 1) % 4;
+34				c = x + dc[dir];
+35				l = y + dl[dir];
+36			}
+37			if (spiral[c][l] == 1 || c < 0 || c >= n || l < 0 || l >= n)
+38				break;
+39			spiral[x][y] = 1;
+40			x = c;
+41			y = l;
+42		}
 43	}

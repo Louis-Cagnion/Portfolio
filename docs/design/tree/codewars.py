@@ -117,8 +117,8 @@ SHOTS = [
         excerpt='cw_roboscript.txt',
         terminal='cw_roboscript_demo.txt',
         total=106,
-        crumbs=[['execute(code)']],
-        cursor=54,
+        crumbs=[['expand_patterns(code, pattern_dict, call_stack)']],
+        cursor=13,
         font=18,
     ),
     python_shot(
@@ -139,7 +139,7 @@ SHOTS = [
         total=37,
         crumbs=[['range_extraction(args)']],
         cursor=23,
-        font=21,
+        font=19,
     ),
 ]
 

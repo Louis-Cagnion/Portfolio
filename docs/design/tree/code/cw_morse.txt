@@ -1,8 +1,11 @@
-1+-1	MORSE_CODE = {
-15	
-16	from re import findall
-17	
-18+	def split_groups(lengths):
+18*	def split_groups(lengths):
+20		for k, g in enumerate(lengths):
+21			if k == 0 or g == lengths[k-1]+1:
+22				if not groups: groups.append([g])
+23				else: groups[-1].append(g)
+24			else:
+25				groups.append([g])
+26		return  groups
 27	
 28	def decodeBitsAdvanced(bits):
 29		if not set(bits).issubset({'0', '1'}) or not bits.strip('0'):
@@ -11,10 +14,20 @@
 32		lengths_1 = sorted({len(s) for s in seqs if s[0] == '1'})
 33		lengths_0 = sorted({len(s) for s in seqs if s[0] == '0'})
 34		half = max(1, len(lengths_1) // 2)
-35+		groups_1 = [lengths_1[:half], lengths_1[half:]]
-52	
-53+	def decodeMorse(morseCode):
-56	
-57+	def test_and_print(got, expected):
-62	
-63+	def decode_morse_irl(bits):
+35		groups_1 = [lengths_1[:half], lengths_1[half:]]
+36		groups_0 = [g for i, g in enumerate(groups_1 + split_groups(lengths_0))
+37					if i < 2 or not any(j in groups_1[0] + groups_1[1] for j in g)]
+38		for i in range(len(groups_0) - 1, 1, -1):
+39			if any(j in groups_0[i] for j in groups_1[0]) or any(j in groups_0[i] for j in groups_1[1]):
+40				groups_0.pop(i)
+41		if len(groups_0) > 1 and groups_0[-1] and max(groups_0[-1]) < min(groups_0[0]):
+42			groups_0 = [groups_0[-1]] + groups_0[:-1]
+43			if not groups_1[1]:
+44				groups_1 = [groups_1[-1]] + groups_1[:-1]
+45		if len(groups_0) == 3 and not groups_0[1] and 6 > min(groups_0[2]) > max(groups_0[0]):
+46			groups_0.pop(1)
+47		if len(groups_0) > 3:
+48			groups_0 = groups_0[:2] + [sum(groups_0[2:], [])]
+49		return ''.join(('.' if len(s) in groups_1[0] else '-') if s[0] == '1'
+50			else '' if len(s) in groups_0[0] else '   ' if len(groups_0) > 2 and len(s) in groups_0[-1] else ' '
+51			for s in seqs)

@@ -1,5 +1,3 @@
-1	#include "skyscraper.h"
-2	
 3+	/**
 28	int **SolvePuzzle(int *clues)
 29	{
@@ -15,6 +13,8 @@
 39		if (!backtracking_solve(available_nbs, solution, clues, 0))
 40			return NULL;
 41		int **result = init_solution();
-42+		for (int line = 0; line < N; line++)
+42		for (int line = 0; line < N; line++)
+43			for (int col = 0; col < N; col++)
+44				result[line][col] = solution[line][col];
 45		return result;
 46	}

@@ -20,5 +20,13 @@
 20		if not args:
 21			return ""
 22		answer, start = [], 0
-23+		while start < len(args):
+23		while start < len(args):
+24			end = start
+25			while end + 1 < len(args) and args[end + 1] == args[end] + 1:
+26				end += 1
+27			if end - start >= 2:
+28				answer.append(f"{args[start]}-{args[end]}")
+29			else:
+30				answer.extend(map(str, args[start : end + 1]))
+31			start = end + 1
 32		return ",".join(answer)

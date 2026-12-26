@@ -1,20 +1,22 @@
-3	def expand_patterns(code, pattern_dict, call_stack=None):
-4		if call_stack is None:
-5			call_stack = {}
-6+		def replace_match(match):
+3*	def expand_patterns(code, pattern_dict, call_stack=None):
+6		def replace_match(match):
+7			pid = int(match.group(1))
+8			if pid not in pattern_dict:
+9				raise Exception(f"Pattern {pid} not defined")
+10			call_stack[pid] = call_stack.get(pid, 0) + 1
+11			if call_stack[pid] > 2:
+12				raise Exception(f"Infinite recursion detected in pattern {pid}")
+13			expanded = expand_patterns(pattern_dict[pid], pattern_dict, call_stack)
+14			call_stack[pid] -= 1
+15			return expanded
 16		return re.sub( r'P(\d+)', replace_match, code)
 17	
 18	def remove_patterns(code):
 19		pattern_regex  = r'p(\d+)(.*?)q'
 20		pattern_dict = {}
-21+		for id, seq in re.findall(pattern_regex , code):
+21		for id, seq in re.findall(pattern_regex , code):
+22			id = int(id)
+23			if id in pattern_dict:
+24				raise Exception(f"Pattern {id} is defined more than once")
+25			pattern_dict[id] = seq
 26		return expand_patterns(re.sub(pattern_regex, '', code), pattern_dict)
-27	
-28	def full_string(code):
-29		return re.sub(r'(.)\d+', lambda m: m[1] * int(m[0][1:]), code)
-30	
-31+	def find_group(code):
-43	
-44+	def RS2_decode(code):
-53	
-54+	def execute(code):
