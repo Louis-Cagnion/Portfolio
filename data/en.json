@@ -976,7 +976,47 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-1.webp",
+                "alt": "Ultimate libft's multi_free.c open in VS Code: a variadic function that frees strings and string arrays in a single call; below, the terminal shows Valgrind confirming that everything was freed",
+                "label": "multi_free.c: free in one call"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-2.webp",
+                "alt": "Ultimate libft's ft_list_sort.c open in VS Code, partly folded: sorting a linked list; below, the terminal shows five words before and after sorting",
+                "label": "ft_list_sort.c: sorting a linked list"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-cpp.webp",
+                "alt": "Ultimate libft's getGradientColor.cpp open in VS Code: the function that computes a colour between a minimum and a maximum; below, the terminal shows the resulting gradient, from red to cyan",
+                "label": "getGradientColor.cpp: a gradient"
+              }
+            ]
+          },
+          {
+            "id": "libft_javascript",
+            "title": "Libft JavaScript",
+            "summary": "My JavaScript utility library for the browser, in the spirit of the 42 libft, with a Markdown to HTML converter.",
+            "tags": ["JavaScript", "Markdown"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "A JavaScript library for the browser, in the spirit of the 42 libft but tailored to my own needs. Its ES modules expose three functions: create an HTML tag with its attributes, load a file as text or JSON, and turn a Markdown file into HTML (headings, nested lists, quotes, tables, code blocks, links and images)."
+              }
+            ],
+            "links": [],
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft_javascript/tree.webp",
+                "alt": "Libft JavaScript's parseMd.js open in VS Code, on the loop that hands each line to the first rule that matches it; below, the terminal shows a Markdown text and the HTML produced",
+                "label": "parseMd.js: from Markdown to HTML"
+              }
+            ]
           },
           {
             "id": "supermarket_compare",
@@ -1193,7 +1233,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree.webp",
+                "alt": "The ft_split.c file of libft open in VS Code: ft_split counts the words, allocates the array, then fills it; below, the terminal shows a sentence split into five words",
+                "label": "ft_split.c: a sentence split into words"
+              }
+            ]
           },
           {
             "id": "ft_printf",
@@ -1207,7 +1254,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_printf/tree.webp",
+                "alt": "ft_printf's ft_printf.c open in VS Code: the function that picks what to print from the conversion read; below, the terminal shows two real calls going through every conversion",
+                "label": "ft_printf.c: every conversion"
+              }
+            ]
           },
           {
             "id": "get_next_line",
@@ -1221,7 +1275,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree.webp",
+                "alt": "get_next_line.c open in VS Code, mostly folded, with the static variable that keeps state between calls; below, the terminal shows a three-line file returned one call at a time",
+                "label": "get_next_line.c: one line per call"
+              }
+            ]
           },
           {
             "id": "born2beroot",

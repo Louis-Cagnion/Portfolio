@@ -976,7 +976,47 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-1.webp",
+                "alt": "Le fichier multi_free.c d'Ultimate libft ouvert dans VS Code : une fonction variadique qui libère en un seul appel des chaînes et des tableaux de chaînes ; en dessous, le terminal montre Valgrind confirmant que tout a été libéré",
+                "label": "multi_free.c : libérer en un appel"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-c-2.webp",
+                "alt": "Le fichier ft_list_sort.c d'Ultimate libft ouvert dans VS Code, en partie replié : le tri d'une liste chaînée ; en dessous, le terminal montre cinq mots avant et après le tri",
+                "label": "ft_list_sort.c : trier une liste chaînée"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ultimate_libft/tree-cpp.webp",
+                "alt": "Le fichier getGradientColor.cpp d'Ultimate libft ouvert dans VS Code : la fonction qui calcule une couleur entre un minimum et un maximum ; en dessous, le terminal affiche le dégradé obtenu, du rouge au cyan",
+                "label": "getGradientColor.cpp : un dégradé"
+              }
+            ]
+          },
+          {
+            "id": "libft_javascript",
+            "title": "Libft JavaScript",
+            "summary": "Ma bibliothèque d'outils JavaScript pour le navigateur, dans l'esprit de la libft de 42, avec un convertisseur Markdown vers HTML.",
+            "tags": ["JavaScript", "Markdown"],
+            "blocks": [
+              {
+                "type": "text",
+                "html": "Une bibliothèque JavaScript pour le navigateur, dans l'esprit de la libft de 42 mais taillée pour mes propres besoins. Ses modules ES exposent trois fonctions : créer une balise HTML avec ses attributs, charger un fichier en texte ou en JSON, et transformer un fichier Markdown en HTML (titres, listes imbriquées, citations, tableaux, blocs de code, liens et images)."
+              }
+            ],
+            "links": [],
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft_javascript/tree.webp",
+                "alt": "Le fichier parseMd.js de Libft JavaScript ouvert dans VS Code, sur la boucle qui confie chaque ligne à la première règle qui la reconnaît ; en dessous, le terminal montre un texte Markdown et le HTML produit",
+                "label": "parseMd.js : du Markdown au HTML"
+              }
+            ]
           },
           {
             "id": "supermarket_compare",
@@ -1196,7 +1236,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/libft/tree.webp",
+                "alt": "Le fichier ft_split.c de la libft ouvert dans VS Code : ft_split compte les mots, alloue le tableau puis le remplit ; en dessous, le terminal montre une phrase découpée en cinq mots",
+                "label": "ft_split.c : une phrase découpée en mots"
+              }
+            ]
           },
           {
             "id": "ft_printf",
@@ -1210,7 +1257,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_printf/tree.webp",
+                "alt": "Le fichier ft_printf.c de ft_printf ouvert dans VS Code : la fonction qui choisit l'affichage selon la conversion lue ; en dessous, le terminal montre deux appels réels qui passent par toutes les conversions",
+                "label": "ft_printf.c : toutes les conversions"
+              }
+            ]
           },
           {
             "id": "get_next_line",
@@ -1224,7 +1278,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree.webp",
+                "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié, avec la variable statique qui conserve l'état entre deux appels ; en dessous, le terminal montre un fichier de trois lignes rendu appel après appel",
+                "label": "get_next_line.c : une ligne par appel"
+              }
+            ]
           },
           {
             "id": "born2beroot",
