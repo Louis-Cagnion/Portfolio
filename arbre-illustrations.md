@@ -1,18 +1,18 @@
-# Arbre : illustrations des fiches (feuilles validées 1/12, faites 2)
+# Arbre : illustrations des fiches (feuilles validées 3/12, faites 3)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
-Prochaine feuille prête : C1
+Prochaine feuille prête : P1
 Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
 
 - A [images déjà faites] : publication ; point de contrôle : rendu validé, suite complète verte
   - [v] A1 moniteur : trois images publiées
 - B [born2beroot]
-  - [x] B1 moniteur : exigences du sujet toutes tenues (26/12/2026)
-  - [x] B2 builder : quatre images, à valider (fait par sonnet/medium, une relance)
+  - [v] B1 moniteur : exigences du sujet toutes tenues (26/12/2026)
+  - [v] B2 builder : quatre images publiées (fait par sonnet/medium, une relance)
 - C [programmes à lancer]
-  - [~] M1 builder : minitalk (deux terminaux) et pipex (comparé au shell), sur des copies ; sonnet/low
-  - [ ] C1 builder : Codewars, arborescence par langage et sorties de plusieurs exercices (C et Python) ; niveau pressenti : sonnet/medium
+  - [!] M1 builder : deux images faites ; dépend de : décision de Louis sur les défauts de minitalk et pipex
+  - [~] C1 builder : Codewars, arborescence par langage et sorties de plusieurs exercices (C et Python) ; niveau pressenti : sonnet/medium
   - [ ] P1 builder : modules C++, même principe que les bibliothèques ; niveau pressenti : sonnet/medium
   - [ ] W1 builder : webserv et site HTTPS d'inception, côté client dans le navigateur ; niveau pressenti : sonnet/high
   - [ ] H1 builder : chatbot, capture d'une conversation (réseau requis) ; niveau pressenti : sonnet/medium
