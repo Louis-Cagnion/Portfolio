@@ -1,4 +1,4 @@
-# Arbre : illustrations des fiches (feuilles validées 7/14, faites 10)
+# Arbre : illustrations des fiches (feuilles validées 9/14, faites 10)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
 Prochaine feuille prête : L1
@@ -16,11 +16,11 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] C1 builder : six images Codewars, validées (26/12/2026)
   - [v] P1 builder : quatre images des modules C++, validées (26/12/2026)
   - [v] W1 moniteur : sept images de webserv et d'inception, validées (26/12/2026) (fait par : sonnet/high)
-  - [x] H1 moniteur : une image de conversation, à montrer à Louis (fait par : sonnet/high)
+  - [v] H1 moniteur : une image de conversation, validée (27/12/2026) (fait par : sonnet/high)
   - [v] N1 moniteur : deux images de netpractice, validées (26/12/2026)
-  - [x] G1 moniteur : image mémoire de get_next_line refaite et image principale reprise sur le code corrigé, à montrer à Louis (fait par : sonnet/high)
+  - [v] G1 moniteur : deux images de get_next_line sur le code corrigé, validées (27/12/2026) (fait par : sonnet/high)
 - D [machines virtuelles, sur une couche ou une copie]
-  - [ ] L1 builder : Little Penguin 1 ; l'original et son `.sha1` intacts ; niveau pressenti : sonnet/high
+  - [~] L1 moniteur : Little Penguin 1 ; l'original et son `.sha1` intacts ; niveau pressenti : sonnet/high
   - [ ] L2 builder : ft_linux depuis l'archive compressée, sur une copie ; schémas de la publication à recréer ; niveau pressenti : sonnet/high
 - [ ] S1 builder : six fiches de la piscine (scripts, fondations du C, mémoire, structure, récursivité, rushs), sorties au terminal, jamais la solution d'un exercice ; niveau pressenti : sonnet/medium
 - [ ] F1 moniteur : liste des fiches restées sans illustration, pour Louis ; dépend de : toutes les feuilles ci-dessus
