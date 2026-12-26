@@ -834,7 +834,14 @@
                 "href": "https://louis-cagnion.github.io/Chatbot/"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/chatbot/conversation.webp",
+                "alt": "Chatbot interface, in French: three questions (what Git is for, translating \"have a nice day\", naming a cat) and the Mistral model's answers",
+                "label": "A real conversation with the Mistral model run locally"
+              }
+            ]
           },
           {
             "id": "wiki",

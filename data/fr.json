@@ -834,7 +834,14 @@
                 "href": "https://louis-cagnion.github.io/Chatbot/"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/chatbot/conversation.webp",
+                "alt": "Interface du chatbot : trois questions (à quoi sert Git, traduire « bonne journée », nommer un chat) et les réponses du modèle Mistral",
+                "label": "Une vraie conversation avec le modèle Mistral exécuté en local"
+              }
+            ]
           },
           {
             "id": "wiki",
