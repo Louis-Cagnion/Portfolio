@@ -978,8 +978,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-1.webp",
-                "alt": "Explorateur de fichiers d'Ultimate libft en C : les en-têtes, puis les dossiers chain_lists, files, free, maths et memory_allocation dépliés",
-                "label": "Headers, listes, maths et mémoire"
+                "alt": "Le fichier multi_free.c d'Ultimate libft ouvert dans VS Code : une fonction variadique qui libère en un seul appel des chaînes et des tableaux de chaînes, selon les types annoncés par son premier argument",
+                "label": "multi_free.c : libérer en un appel"
               },
               {
                 "type": "image",
@@ -1011,8 +1011,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/libft_javascript/tree.webp",
-                "alt": "Explorateur de fichiers de Libft JavaScript : le dossier srcs déplié, les deux points d'entrée libft.js et libft.esm.js et le README",
-                "label": "Les fichiers de la bibliothèque"
+                "alt": "Le fichier parseMd.js de Libft JavaScript ouvert dans VS Code, sur le convertisseur Markdown : la règle des citations, puis la boucle qui confie chaque ligne à la première règle qui la reconnaît",
+                "label": "parseMd.js : le moteur de règles"
               }
             ]
           },

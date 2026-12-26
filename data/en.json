@@ -978,8 +978,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/ultimate_libft/tree-c-1.webp",
-                "alt": "File explorer of the C Ultimate libft: the headers, then the unfolded chain_lists, files, free, maths and memory_allocation folders",
-                "label": "Headers, lists, maths and memory"
+                "alt": "The multi_free.c file of the C Ultimate libft open in VS Code: a variadic function that frees strings and string arrays in a single call, using the types announced by its first argument",
+                "label": "multi_free.c: one call to free all"
               },
               {
                 "type": "image",
@@ -1011,8 +1011,8 @@
               {
                 "type": "image",
                 "src": "assets/projects/libft_javascript/tree.webp",
-                "alt": "File explorer of Libft JavaScript: the unfolded srcs folder, the two entry points libft.js and libft.esm.js and the README",
-                "label": "The library's files"
+                "alt": "The parseMd.js file of Libft JavaScript open in VS Code, on the Markdown converter: the blockquote rule, then the loop that hands each line to the first rule that recognises it",
+                "label": "parseMd.js: the rule engine"
               }
             ]
           },

@@ -1,0 +1,433 @@
+/*
+Fenêtre de VS Code des images de code (ide.py), 1920 x 1200, thème « Dark+ ».
+--font : taille du code ; --first : nombre de lignes du premier éditeur quand il y en a deux.
+*/
+
+html,
+body {
+    margin: 0;
+    background: #1e1e1e;
+}
+
+body {
+    --line: calc(var(--font) * 1.36);
+    width: 1920px;
+    height: 1200px;
+    overflow: hidden;
+    color: #cccccc;
+    font: 400 19px/1.4 "Open Sans", sans-serif;
+}
+
+i,
+b {
+    font-style: normal;
+    font-weight: 400;
+}
+
+svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+}
+
+.window {
+    display: grid;
+    grid-template: 42px 1fr 32px / 68px 320px 1fr;
+    height: 1200px;
+}
+
+.title-bar {
+    position: relative;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 0 18px;
+    background: #3c3c3c;
+    font-size: 18px;
+}
+
+.logo {
+    width: 20px;
+    height: 20px;
+    background: #2489ca;
+    clip-path: polygon(70% 0, 100% 12%, 100% 88%, 70% 100%, 0 30%, 12% 22%, 70% 70%,
+        70% 30%, 12% 78%, 0 70%);
+}
+
+.title {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+    white-space: nowrap;
+}
+
+.controls {
+    margin-left: auto;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 8px;
+    background: #333333;
+    color: #858585;
+}
+
+nav svg {
+    width: 38px;
+    height: 38px;
+    padding: 15px;
+}
+
+nav .active {
+    border-left: 2px solid #ffffff;
+    padding-left: 13px;
+    color: #ffffff;
+}
+
+.foot {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: #252526;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 16px 10px 26px;
+    color: #bbbbbb;
+    font-size: 16px;
+}
+
+.section {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    min-height: 32px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.repo {
+    text-transform: uppercase;
+}
+
+.fold {
+    border-top: 1px solid #3c3c3c;
+    min-height: 36px;
+}
+
+.tree {
+    flex: 1;
+    min-height: 0;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding-left: 14px;
+    white-space: nowrap;
+}
+
+.selected {
+    background: #37373d;
+    color: #ffffff;
+}
+
+.guide {
+    flex: none;
+    align-self: stretch;
+    width: 17px;
+    margin-left: 8px;
+    border-left: 1px solid #585858;
+    box-sizing: border-box;
+}
+
+.chevron {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin: 0 8px 0 4px;
+    border: solid #cccccc;
+    border-width: 1.5px 1.5px 0 0;
+    rotate: 45deg;
+}
+
+.chevron.down {
+    rotate: 135deg;
+    translate: 0 -2px;
+}
+
+.seti {
+    display: inline-block;
+    flex: none;
+    width: 26px;
+    margin-right: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.blue {
+    color: #519aba;
+}
+
+.purple {
+    color: #a074c4;
+}
+
+.yellow {
+    color: #cbcb41;
+}
+
+.orange {
+    color: #e37933;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.group {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.split-view .group:first-child {
+    flex: none;
+    height: calc(var(--first) * var(--line) + 94px);
+    border-bottom: 1px solid #444444;
+}
+
+.tabs {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    background: #252526;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 16px;
+    background: #1e1e1e;
+    color: #969696;
+    white-space: nowrap;
+}
+
+.focused .tab {
+    color: #ffffff;
+}
+
+.close {
+    margin-left: 18px;
+    font-size: 24px;
+}
+
+.split {
+    width: 18px;
+    height: 16px;
+    margin-left: auto;
+    border: 1.5px solid #cccccc;
+    background: linear-gradient(#cccccc, #cccccc) center / 1.5px 100% no-repeat;
+}
+
+.more {
+    margin: 0 20px;
+}
+
+.crumbs {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 34px;
+    padding-left: 24px;
+    color: #a9a9a9;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.crumbs span {
+    display: flex;
+    align-items: center;
+}
+
+.crumbs .seti {
+    margin-right: 3px;
+}
+
+.sep {
+    color: #777777;
+}
+
+.symbol {
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border: 1.5px solid #b180d7;
+    rotate: 45deg;
+}
+
+.code {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    color: #d4d4d4;
+    font: 400 var(--font)/var(--line) "Cascadia Mono", monospace;
+    font-variant-ligatures: none;
+}
+
+.single .code {
+    padding-top: 6px;
+}
+
+.line {
+    position: relative;
+    display: flex;
+    height: var(--line);
+    white-space: pre;
+    tab-size: 4;
+}
+
+.number {
+    flex: none;
+    width: 92px;
+    margin-right: 26px;
+    color: #858585;
+    text-align: right;
+}
+
+.guides {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 118px;
+    background: repeating-linear-gradient(90deg, #404040 0 1px, transparent 1px 4ch);
+}
+
+.text {
+    position: relative;
+}
+
+.sticky.last {
+    box-shadow: 0 4px 6px -3px #000000;
+}
+
+.current::before {
+    content: "";
+    position: absolute;
+    inset: 0 16px 0 112px;
+    border-block: 2px solid #303030;
+}
+
+.current .number {
+    color: #c6c6c6;
+}
+
+.caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    vertical-align: text-bottom;
+    background: #aeafad;
+}
+
+.thumb {
+    position: absolute;
+    right: 0;
+    width: 14px;
+    background: #79797966;
+}
+
+.comment {
+    color: #6a9955;
+}
+
+.string {
+    color: #ce9178;
+}
+
+.digit {
+    color: #b5cea8;
+}
+
+.control {
+    color: #c586c0;
+}
+
+.storage {
+    color: #569cd6;
+}
+
+.type {
+    color: #4ec9b0;
+}
+
+.function {
+    color: #dcdcaa;
+}
+
+.variable {
+    color: #9cdcfe;
+}
+
+.depth0 {
+    color: #ffd700;
+}
+
+.depth1 {
+    color: #da70d6;
+}
+
+.depth2 {
+    color: #179fff;
+}
+
+.status {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    background: #007acc;
+    color: #ffffff;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+.status span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 13px;
+}
+
+.status .remote {
+    align-self: stretch;
+    background: #16825d;
+}
+
+.status .right {
+    margin-left: auto;
+}
+
+.small {
+    width: 19px;
+    height: 19px;
+}

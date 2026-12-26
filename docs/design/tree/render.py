@@ -1,10 +1,11 @@
 """
-Images « explorateur de fichiers » des bibliothèques C, C++ et JavaScript, au rendu du site.
+Images des bibliothèques C, C++ et JavaScript : explorateur de fichiers au rendu du site
+(tree.css), ou fenêtre de VS Code avec un extrait de code (ide.py).
 
 Les noms viennent de lists/*.txt (un chemin par ligne). Chaque image est une page HTML
-(tree.css) rendue par Chrome sans fenêtre, puis enregistrée en webp 1920 x 1200. Le script
-échoue si un nom gardé manque, si un texte est coupé ou si la police du site n'est pas
-chargée (réseau requis : Google Fonts).
+rendue par Chrome sans fenêtre, puis enregistrée en webp 1920 x 1200. Le script échoue si
+un nom attendu manque, si un texte est coupé ou si une police n'est pas chargée (réseau
+requis : Google Fonts).
 
 Lancer depuis la racine du dépôt, Pillow installé :
 sh ~/claude_custom_commands/tools/lancer-test.sh -m 2G -t 600 \\
@@ -21,6 +22,10 @@ from pathlib import Path
 
 from PIL import Image
 
+# Pas de __pycache__ dans le dépôt pour le module voisin.
+sys.dont_write_bytecode = True
+import ide  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 WIDTH, HEIGHT = 1920, 1200
@@ -28,7 +33,7 @@ WIDTH, HEIGHT = 1920, 1200
 WINDOW_HEIGHT = 1400
 FONTS = ('https://fonts.googleapis.com/css2?'
          'family=IBM+Plex+Sans:wght@400;500;600;700&display=swap')
-# Second lot de l'Ultimate libft C ; le premier prend tout le reste.
+# Dossiers de l'image en arborescence de l'Ultimate libft C (la première montre du code).
 SECOND_HALF = tuple(
     f'srcs/{name}'
     for name in ('printing', 'proto_functions', 'related_to_strings', 'verifications')
@@ -36,7 +41,6 @@ SECOND_HALF = tuple(
 # Par bibliothèque : liste, nom du dépôt, grossissement, puis (image, colonnes, filtre).
 LIBS = [
     ('Ultimate_libft_C.txt', 'Ultimate_libft_C', 0.92, [
-        ('ultimate_libft/tree-c-1', 4, lambda path: not path.startswith(SECOND_HALF)),
         ('ultimate_libft/tree-c-2', 4, lambda path: path.startswith(SECOND_HALF)),
     ]),
     ('Ultimate_libft_CPP.txt', 'Ultimate_libft_CPP', 1.8, [
@@ -46,9 +50,6 @@ LIBS = [
     ('printf.txt', 'printf', 1.9, [('ft_printf/tree', 1, lambda path: True)]),
     ('get_next_line.txt', 'get_next_line', 2.2, [
         ('get_next_line/tree', 1, lambda path: True),
-    ]),
-    ('LibftJavaScript.txt', 'LibftJavaScript', 2.2, [
-        ('libft_javascript/tree', 1, lambda path: True),
     ]),
 ]
 # Ce qui n'est pas du contenu de bibliothèque : (motif reconnu, raison).
@@ -67,7 +68,6 @@ ICONS = {
     '.cpp': ('source', 'C++'),
     '.h': ('header', 'H'),
     '.hpp': ('header', 'H++'),
-    '.js': ('script', 'JS'),
     '.md': ('doc', 'MD'),
     'Makefile': ('make', 'M'),
 }
@@ -284,16 +284,29 @@ def check_coverage(source, kept, drawn):
 
 
 def render_library(folder, source, repo, zoom, images):
-    """Toutes les images d'une bibliothèque, puis le contrôle de sa liste."""
+    """Les arborescences d'une bibliothèque, puis le contrôle de sa liste."""
     kept, dropped = read_list(source)
     rows = list(flatten(build_tree(kept)))
     drawn = []
     for name, count, wanted in images:
         columns = balance([row for row in rows if wanted(row[0])], count)
         drawn += render(folder, name, page_html(repo, zoom, columns))
-    check_coverage(source, kept, drawn)
+    expected = [path for path in kept if any(wanted(path) for _, _, wanted in images)]
+    check_coverage(source, expected, drawn)
     for path, reason in dropped.items():
         print(f'  écarté : {path} ({reason})')
+
+
+def render_shot(folder, shot):
+    """Une image VS Code : explorateur déplié jusqu'au fichier ouvert, puis le code."""
+    kept, _ = read_list(shot['list'])
+    if shot['file'] not in kept:
+        sys.exit(f'{shot["list"]} : {shot["file"]} absent, impossible de l\'ouvrir')
+    open_folders = {*ancestors(shot['file']), *shot['open']}
+    rows = [row for row in flatten(build_tree(kept))
+            if open_folders.issuperset(ancestors(row[0]))]
+    drawn = render(folder, shot['image'], ide.page_html(shot, rows, open_folders))
+    check_coverage(shot['list'], [path for path, _ in rows], drawn)
 
 
 def main():
@@ -301,6 +314,8 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         for library in LIBS:
             render_library(Path(folder), *library)
+        for shot in ide.SHOTS:
+            render_shot(Path(folder), shot)
 
 
 if __name__ == '__main__':
