@@ -1614,7 +1614,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/network.webp",
+                "alt": "Diagram of a two-router network: the Internet, a switch with hosts A and B, hosts C and D on their own subnets; each subnet has its colour, address and mask, and the routing tables are at the bottom",
+                "label": "A practice network designed for this page: five subnets and their routes"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/check.webp",
+                "alt": "Terminal: the five subnets without overlap, the binary calculation of host A's address, then the table of routers crossed between each pair of hosts; all twenty paths reach their target",
+                "label": "The diagram checked by a program written for this page"
+              }
+            ]
           },
           {
             "id": "cub3d",

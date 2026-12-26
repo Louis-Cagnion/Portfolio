@@ -1617,7 +1617,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/network.webp",
+                "alt": "Schéma d'un réseau à deux routeurs : Internet, un commutateur avec les machines A et B, les machines C et D sur leurs propres sous-réseaux ; chaque sous-réseau a sa couleur, son adresse et son masque, et les tables de routage sont en bas",
+                "label": "Un réseau d'exercice conçu pour cette fiche : cinq sous-réseaux et leurs routes"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/check.webp",
+                "alt": "Terminal : les cinq sous-réseaux sans chevauchement, le calcul binaire de l'adresse de la machine A, puis le tableau des routeurs traversés entre chaque paire de machines ; les vingt trajets aboutissent",
+                "label": "Le schéma vérifié par un programme écrit pour cette fiche"
+              }
+            ]
           },
           {
             "id": "cub3d",
