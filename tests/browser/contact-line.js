@@ -1,13 +1,12 @@
-/* Contact : ligne en clair sous le disque d'or (variante A de docs/design/contact/).
+/* Contact : ligne en clair des réseaux (variante A de docs/design/contact/).
 Contrat : `#contact .record-wrap > ul.contact-line`, quatre `li > a` dans l'ordre de
 `contact.channels` (adresse e-mail nue sans `target`, puis les noms en `target="_blank"` et
 `rel="noopener"`) ; la bascule de langue garde la liste et le focus ; survol ou focus d'un
-lien allume le sillon de même rang ; téléphone debout (<= 820 px) : ligne ni affichée ni
-focalisable, disque, invite, message ; couché (<= 820 px) en une colonne : disque, invite,
-ligne, message, adresse seule sur sa rangée, liens de 44 px, ligne masquée disque ouvert ;
-couché à 844 x 390 : ligne à gauche du disque ; à l'arrivée titre et disque au-dessus de la
-barre d'onglets ; aucun défilement horizontal de 320 à 2560 px ni à 200 % ; clavier et anneau
-de focus. */
+lien allume le sillon de même rang ; bouton `.rec-hint` affiché (<= 820 px, debout comme
+couché) : ligne ni affichée ni focalisable ; sinon sous le message, même bord gauche, liens de
+44 px, à 844 x 390 à gauche du disque, à 1280 x 800 entière à l'arrivée ; à l'arrivée titre et
+disque au-dessus de la barre d'onglets ; aucun défilement horizontal de 320 à 2560 px ni à
+200 % ; clavier et anneau de focus. */
 import {
   describe,
   goTo,
@@ -24,7 +23,7 @@ import {
   collect,
   contactData,
   focusOn,
-  isUprightPhone,
+  isPhone,
   mailOf,
   openContact,
   parts,
@@ -32,6 +31,7 @@ import {
   sleep,
   textOf,
   TOLERANCE,
+  underMessageProblems,
 } from './contact-probe.js';
 import { afterFit } from './fit-words.js';
 import { switchTo } from './language.js';
@@ -43,6 +43,7 @@ const LINE = '#contact .record-wrap > ul.contact-line';
 const MAX_WIDTH = 2560;
 const LANDSCAPE = { width: 844, height: 390 };
 const SIDEWAYS = { width: 740, height: 360 }; // téléphone couché, sous le point de rupture
+const DESKTOP = { width: 1280, height: 800 };
 const ARRIVALS = [{ width: 320, height: 800 }, { width: 390, height: 844 }, LANDSCAPE];
 const ZOOM_WIDTHS = [320, 390, 1280];
 const LIGHT_MS = 30; // laisse le site réagir au focus ou au survol
@@ -122,7 +123,7 @@ const labelsOf = (contact) => contact.channels.map(
 
 function structureProblems(site, contact) {
   const [problems, eq] = collect();
-  const hidden = isUprightPhone(site.win);
+  const hidden = isPhone(site.win);
   const list = site.doc.querySelector(LINE);
   eq('éléments de la liste', [...list.children].map((c) => c.localName).join(), 'li,li,li,li');
   const labels = labelsOf(contact);
@@ -134,7 +135,7 @@ function structureProblems(site, contact) {
     if (k && !/\bnoopener\b/.test(link.getAttribute('rel') ?? ''))
       problems.push(`lien ${n} : rel sans noopener`);
     if (isVisible(link) === hidden)
-      problems.push(`lien ${n} ${hidden ? 'visible debout' : 'masqué'}`);
+      problems.push(`lien ${n} ${hidden ? 'visible' : 'masqué'}`);
   });
   return problems;
 }
@@ -310,28 +311,23 @@ async function keyboardCase(ctx, { width, height }) {
 
 // ---------- Téléphone en une colonne ----------
 
-/** Debout : ligne non affichée, liens qui refusent le focus. */
+/** Téléphone : ligne non affichée, liens qui refusent le focus. */
 function hiddenProblems(site) {
   const list = site.doc.querySelector(LINE);
-  const problems = isVisible(list) ? ['ligne visible debout'] : [];
+  const problems = isVisible(list) ? ['ligne visible sur téléphone'] : [];
   linksOf(site).forEach((link, k) => {
     focusOn(site, link);
-    if (site.doc.activeElement === link) problems.push(`lien ${k + 1} focalisable debout`);
+    if (site.doc.activeElement === link)
+      problems.push(`lien ${k + 1} focalisable sur téléphone`);
   });
   return problems;
 }
 
-/**
- * Ordre vertical disque, invite, ligne, message ; adresse seule ; liens de 44 px. Debout :
- * disque, invite, message, sans la ligne.
- */
+/** Une colonne : disque, invite, message, sans la ligne. */
 function phoneProblems(site, p) {
-  const list = site.doc.querySelector(LINE);
-  const upright = isUprightPhone(site.win);
   const order = [
     ['disque', p.disc],
     ['invite', p.hint],
-    ...(upright ? [] : [['ligne', list]]),
     ['message', p.msg],
   ];
   const problems = order.filter(([, el]) => !el || !isVisible(el))
@@ -345,58 +341,94 @@ function phoneProblems(site, p) {
           `(bas ${px(rectOf(previous).bottom)})`,
       );
   });
-  if (upright) return [...problems, ...hiddenProblems(site)];
-  const [mail, ...others] = linksOf(site).map(rectOf);
-  if (others.some((r) => r.top < mail.bottom - TOLERANCE && r.bottom > mail.top + TOLERANCE))
-    problems.push('l\'adresse e-mail partage sa rangée avec un autre lien');
-  [mail, ...others].forEach((r, k) => {
-    if (r.height + TOLERANCE < MIN_TARGET)
-      problems.push(`lien ${k + 1} : ${r.height.toFixed(1)} px de haut`);
-  });
-  return problems;
+  return [...problems, ...hiddenProblems(site)];
 }
 
-/** Disque ouvert puis refermé : ligne masquée ouvert ; refermé, visible sauf debout. */
+/** Disque ouvert puis refermé : bouton affiché, ligne masquée à chaque étape. */
 function toggleProblems(site, p) {
-  const problems = [];
+  const problems = isVisible(p.hint) ? [] : ['.rec-hint masqué'];
   const list = site.doc.querySelector(LINE);
-  const shown = !isUprightPhone(site.win);
   const check = (when) => {
-    if (isVisible(list) !== shown)
-      problems.push(`ligne ${shown ? 'masquée' : 'visible'} ${when}`);
+    if (isVisible(list)) problems.push(`ligne visible ${when}`);
   };
   check('disque fermé');
   click(site, p.disc);
   if (!p.disc.classList.contains('open')) problems.push('disque non ouvert');
-  if (isVisible(list)) problems.push('ligne visible disque ouvert');
+  check('disque ouvert');
   click(site, p.hint);
   check('après la fermeture du disque');
   return problems;
 }
 
-/** Cas en une colonne à `width` x 800 : debout sous 800 px de large, couché au-delà. */
+/** Cas en une colonne à `width` x 800. */
 async function phoneCases(ctx, width) {
   const at = { ...ctx, width };
   const open = () => openNarrow(width);
-  const order = 'une colonne : disque, invite, ligne (cachée debout), message ; liens 44 px';
+  const order = 'une colonne : disque, invite, message, sans la ligne';
   await lineCase(at, order, open, phoneProblems);
-  const hidden = 'une colonne : ligne masquée disque ouvert, et toujours debout';
+  const hidden = 'une colonne : ligne masquée disque fermé et ouvert';
   await lineCase(at, hidden, open, toggleProblems);
 }
 
-// ---------- Couché, arrivée, largeur ----------
+/** Téléphone couché : le bouton est là, la ligne est masquée. */
+async function sidewaysCase(ctx) {
+  const { width, height } = SIDEWAYS;
+  const name = `couché ${width} x ${height} : ligne masquée disque fermé et ouvert`;
+  await lineCase({ ...ctx, width }, name, () => openSized(SIDEWAYS), toggleProblems);
+}
 
-async function landscapeCase(ctx) {
-  const { width, height } = LANDSCAPE;
-  const name = `couché ${width} x ${height} : disque à droite, ligne à gauche`;
-  await lineCase({ ...ctx, width }, name, () => openSized(LANDSCAPE), (site, p) => {
+// ---------- Sans bouton, arrivée, largeur ----------
+
+/** Sans bouton : ligne sous le message, du côté `side` du disque, liens de 44 px. */
+function placeProblems(site, p, side) {
+  const list = site.doc.querySelector(LINE);
+  const problems = underMessageProblems(list, p.msg);
+  if (!p.disc || !isVisible(list)) return [...problems, 'disque absent ou ligne masquée'];
+  if (isVisible(p.hint)) problems.push('.rec-hint affiché avec la ligne');
+  const line = rectOf(list);
+  const disc = rectOf(p.disc);
+  const beside = side === 'gauche'
+    ? line.right <= disc.left + TOLERANCE
+    : line.left >= disc.right - TOLERANCE;
+  if (!beside)
+    problems.push(
+      `ligne de ${px(line.left)} à ${px(line.right)} pas à ${side} du disque ` +
+        `(${px(disc.left)} à ${px(disc.right)})`,
+    );
+  linksOf(site).forEach((link, k) => {
+    const { height } = rectOf(link);
+    if (height + TOLERANCE < MIN_TARGET)
+      problems.push(`lien ${k + 1} : ${height.toFixed(1)} px de haut`);
+  });
+  return problems;
+}
+
+async function placeCase(ctx, size, side) {
+  const { width, height } = size;
+  const name = `${width} x ${height} : ligne sous le message, à ${side} du disque`;
+  await lineCase({ ...ctx, width }, name, () => openSized(size), (site, p) => (
+    placeProblems(site, p, side)
+  ));
+}
+
+async function lineArrivalCase(ctx) {
+  const { width, height } = DESKTOP;
+  const name = `arrivée ${width} x ${height} : ligne entière visible sans défiler`;
+  await lineCase({ ...ctx, width }, name, () => openSized(DESKTOP), (site) => {
+    const bar = site.doc.querySelector('header.bar');
     const list = site.doc.querySelector(LINE);
-    if (!p.disc || !isVisible(list)) return ['disque absent ou ligne masquée'];
+    if (!bar || !isVisible(list)) return ['header.bar absent ou ligne masquée'];
+    const problems = [];
+    if (site.win.scrollY > TOLERANCE) problems.push(`page défilée de ${px(site.win.scrollY)}`);
     const line = rectOf(list);
-    const disc = rectOf(p.disc);
-    return line.right <= disc.left + TOLERANCE ? [] : [
-      `ligne (bord droit ${px(line.right)}) pas à gauche du disque (${px(disc.left)})`,
-    ];
+    const top = rectOf(bar).bottom;
+    const bottom = site.win.innerHeight;
+    if (line.top < top - TOLERANCE || line.bottom > bottom + TOLERANCE)
+      problems.push(
+        `ligne de ${px(line.top)} à ${px(line.bottom)}, place visible de ` +
+          `${px(top)} à ${px(bottom)}`,
+      );
+    return problems;
   });
 }
 
@@ -432,13 +464,13 @@ function insideProblems(site) {
   });
 }
 
-/** Ligne dans la page ; debout, où elle est masquée, rien à y mesurer. */
+/** Ligne dans la page ; sur téléphone, où elle est masquée, rien à y mesurer. */
 const placedProblems = (site) => (
-  isUprightPhone(site.win) ? hiddenProblems(site) : insideProblems(site)
+  isPhone(site.win) ? hiddenProblems(site) : insideProblems(site)
 );
 
 async function widthCase(ctx, width) {
-  const name = 'aucun défilement horizontal, ligne dans la page (masquée debout)';
+  const name = 'aucun défilement horizontal, ligne dans la page (masquée sur téléphone)';
   await lineCase({ ...ctx, width }, name, () => openNarrow(width), (site) => (
     [...overflowProblems(site), ...placedProblems(site)]
   ));
@@ -464,9 +496,9 @@ export async function runContactLine(widths, mainWidth) {
   const phones = widths.filter((w) => w <= PHONE_MAX);
   const wideWidth = widths.find((w) => w > PHONE_MAX) ?? 1280;
   const phoneWidth = phones.includes(mainWidth) ? mainWidth : phones[0] ?? 390;
-  // Debout, les liens sont masqués : leurs gestes se jouent sur téléphone couché.
-  const shown = [SIDEWAYS, { width: wideWidth }];
-  const structured = [{ width: phoneWidth }, ...shown];
+  // Sur téléphone, les liens sont masqués : leurs gestes se jouent au-delà.
+  const shown = [LANDSCAPE, { width: wideWidth }];
+  const structured = [{ width: phoneWidth }, SIDEWAYS, ...shown];
   const columns = [...new Set([...phones, PHONE_MAX])];
   const steps = [
     ...structured.flatMap((size) => ['fr', 'en'].map(
@@ -476,7 +508,10 @@ export async function runContactLine(widths, mainWidth) {
     ...shown.map((size) => () => lightCases(ctx, size)),
     ...shown.map((size) => () => keyboardCase(ctx, size)),
     ...columns.map((width) => () => phoneCases(ctx, width)),
-    () => landscapeCase(ctx),
+    () => sidewaysCase(ctx),
+    () => placeCase(ctx, LANDSCAPE, 'gauche'),
+    () => placeCase(ctx, DESKTOP, 'droite'),
+    () => lineArrivalCase(ctx),
     ...ARRIVALS.map((size) => () => arrivalCase(ctx, size)),
     ...[...widths, MAX_WIDTH].map((width) => () => widthCase(ctx, width)),
     ...ZOOM_WIDTHS.map((width) => () => zoomCase(ctx, width)),

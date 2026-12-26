@@ -3,6 +3,7 @@
 import {
   click,
   goTo,
+  isVisible,
   makeStorage,
   openSite,
   settle,
@@ -21,10 +22,10 @@ export const textOf = (el) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim(
 
 export const GROUP = 'Contact';
 export const PHONE_MAX = 820; // @media (max-width: 51.25em)
-/** Vrai sur un téléphone debout, d'après la fenêtre `win` (ligne en clair masquée). */
-export const isUprightPhone = (win) => (
-  win.matchMedia('(max-width: 51.25em) and (orientation: portrait)').matches
-);
+/** Vrai en mise en page téléphone, d'après `win` (bouton `.rec-hint`, ligne masquée). */
+export const isPhone = (win) => win.matchMedia('(max-width: 51.25em)').matches;
+/** Écart maximal entre le bas du message et la ligne en clair qui le suit, en px. */
+const LINE_GAP = 8;
 export const DISC_PHONE_MAX = 320; // Valeurs de la maquette validée (historique git, a49d2a5).
 export const DISC_WIDE_MAX = 560;
 export const TOLERANCE = 1;
@@ -164,6 +165,24 @@ export function check(ctx, name, site, fn) {
     if (absent.length) return absent;
     return [...(await fn(parts(site))), ...uncaught(site)];
   });
+}
+
+/** Ligne en clair sous le message : visible, à sa suite, même bord gauche. */
+export function underMessageProblems(list, msg) {
+  if (!list || !msg || !isVisible(list)) return ['ligne en clair ou message absent ou masqué'];
+  const line = list.getBoundingClientRect();
+  const text = msg.querySelector('p').getBoundingClientRect();
+  const first = list.querySelector('a').getBoundingClientRect();
+  const gap = line.top - msg.getBoundingClientRect().bottom;
+  const problems = [];
+  if (gap < -TOLERANCE || gap > LINE_GAP)
+    problems.push(`ligne à ${gap.toFixed(1)} px sous le message (0 à ${LINE_GAP} attendus)`);
+  if (Math.abs(first.left - text.left) > TOLERANCE)
+    problems.push(
+      `bord gauche de la ligne (${first.left.toFixed(1)}) différent de celui du message ` +
+        `(${text.left.toFixed(1)})`,
+    );
+  return problems;
 }
 
 /** Clic dont on lit defaultPrevented, puis annulé : aucun lien ne quitte le banc. */

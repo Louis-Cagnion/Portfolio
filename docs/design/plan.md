@@ -52,7 +52,7 @@ Restrictions et secours (interface web) :
 ## Décisions de Louis
 
 - Projets phares et illustrations (25/12/2026) : projet vedette sur ordinateur et trois panneaux sur téléphone ; agrandissement avec zoom à la molette et suite de médias ; les trois projets ci-dessus ; une section d'illustrations dans les fiches, qui montre les projets autant que possible, avec images et vidéos mélangées.
-- Contact en clair (25/12/2026), maquettes `docs/design/contact/` : variante A, une ligne discrète sous le disque d'or avec l'e-mail, LinkedIn, GitHub et Codewars ; le disque reste au premier rôle (cela remplace, pour cette ligne, l'option écartée le 08/10/2026). Sur téléphone tenu debout, la ligne est masquée : le bouton sous le disque dit déjà comment obtenir les contacts (26/12/2026).
+- Contact en clair (25/12/2026), maquettes `docs/design/contact/` : variante A, une ligne discrète avec l'e-mail, LinkedIn, GitHub et Codewars ; le disque reste au premier rôle (cela remplace, pour cette ligne, l'option écartée le 08/10/2026). Au bureau, la ligne est sous le message, alignée à gauche avec lui, et non sous le disque ; sur téléphone, debout comme couché, elle est masquée : le bouton du disque dit déjà comment obtenir les contacts (26/12/2026).
 - Flèches entre fiches de projets (25/12/2026) : « ← » et « → » et compteur en tête de fiche, à gauche de la croix ; ouverte depuis la liste, la fiche parcourt tous les projets, sinon ceux du système ; sans boucle, touches ← et →.
 - Langue par défaut : français, choix du visiteur mémorisé.
 - Le lien Devpedia des compétences et les introductions des catégories de projets sont conservés.

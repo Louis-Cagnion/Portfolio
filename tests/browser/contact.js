@@ -8,11 +8,12 @@
   copyHint puis copied ; copie = writeText(adresse), annonce copiedStatus ou copyFailed
   {mail} dans .rec-status, retour à copyHint, annonce vide après 2200 ms ;
 - Entrée et Espace copient ; focus d'un sillon : piste .lit, nom .on, annonce ;
-- <= 820 px (51,25em, checklist §5, 820 px) : une colonne disque, aide, ligne, message
-  (debout : ligne masquée, disque, aide, message) ;
+- <= 820 px (51,25em, checklist §5, 820 px) : une colonne disque, aide, message, ligne en
+  clair masquée ;
   disque <= 320 px, .locked sans pointeur ; clic = .open, viewBox "-165 -330 330 330" ;
   .rec-hint (44 px) tapHint puis backHint ; Échap referme (checklist §7, Échap) ;
-- > 820 px : deux colonnes, disque <= 560 px, aide masquée ; css/contact.css lié. */
+- > 820 px : deux colonnes, ligne sous le message, disque <= 560 px, aide masquée ;
+  css/contact.css lié. */
 import {
   click,
   isVisible,
@@ -40,7 +41,6 @@ import {
   grooveText,
   HALF,
   hitAt,
-  isUprightPhone,
   mailOf,
   openContact,
   PANEL,
@@ -57,6 +57,7 @@ import {
   sleep,
   textOf,
   TOLERANCE,
+  underMessageProblems,
   viewBoxOf,
   waitAnnounce,
 } from './contact-probe.js';
@@ -611,37 +612,44 @@ async function resizeTests(ctx) {
 
 // ---------- Mise en page, débordement, cibles ----------
 
-/** Une colonne au plus 820 px (ligne masquée debout) ; sinon disque à gauche. */
-function layoutProblems(p, phone) {
-  const problems = [];
+/**
+ * Au-delà de 820 px : disque à gauche, ligne sous le message, bloc message et ligne centré
+ * face au disque.
+ */
+function wideProblems(p, list) {
   const disc = p.disc.getBoundingClientRect();
   const msg = p.msg.getBoundingClientRect();
-  if (phone) {
-    const hint = p.hint.getBoundingClientRect();
-    const list = p.wrap.querySelector('ul.contact-line');
-    if (disc.bottom > hint.top + TOLERANCE)
-      problems.push('une colonne : aide après le disque');
-    if (isUprightPhone(p.wrap.ownerDocument.defaultView)) {
-      if (isVisible(list)) problems.push('debout : ligne visible');
-      if (hint.bottom > msg.top + TOLERANCE)
-        problems.push('une colonne : message après l\'aide');
-    } else {
-      const line = list.getBoundingClientRect();
-      if (hint.bottom > line.top + TOLERANCE)
-        problems.push('une colonne : ligne après l\'aide');
-      if (line.bottom > msg.top + TOLERANCE)
-        problems.push('une colonne : message après la ligne');
-    }
-    if (!p.disc.classList.contains('open') && disc.width > DISC_PHONE_MAX + TOLERANCE)
-      problems.push(`disque de ${disc.width.toFixed(1)} px (> ${DISC_PHONE_MAX})`);
-  } else {
-    if (disc.right > msg.left + TOLERANCE) problems.push('deux colonnes : disque à gauche');
-    if (!(disc.top < msg.bottom && msg.top < disc.bottom))
-      problems.push('deux colonnes : disque et message sur des lignes différentes');
-    if (disc.width > DISC_WIDE_MAX + TOLERANCE)
-      problems.push(`disque de ${disc.width.toFixed(1)} px (> ${DISC_WIDE_MAX})`);
-    if (isVisible(p.hint)) problems.push('.rec-hint visible hors téléphone');
+  const problems = underMessageProblems(list, p.msg);
+  if (disc.right > msg.left + TOLERANCE) problems.push('deux colonnes : disque à gauche');
+  if (!(disc.top < msg.bottom && msg.top < disc.bottom))
+    problems.push('deux colonnes : disque et message sur des lignes différentes');
+  if (list) {
+    const line = list.getBoundingClientRect();
+    if (disc.right > line.left + TOLERANCE)
+      problems.push('deux colonnes : ligne pas à droite du disque');
+    const shift = (msg.top + line.bottom) / 2 - (disc.top + disc.bottom) / 2;
+    if (line.bottom - msg.top <= disc.height && Math.abs(shift) > TOLERANCE)
+      problems.push(`message et ligne décentrés de ${shift.toFixed(1)} px face au disque`);
   }
+  if (disc.width > DISC_WIDE_MAX + TOLERANCE)
+    problems.push(`disque de ${disc.width.toFixed(1)} px (> ${DISC_WIDE_MAX})`);
+  if (isVisible(p.hint)) problems.push('.rec-hint visible hors téléphone');
+  return problems;
+}
+
+/** Une colonne au plus 820 px, ligne masquée ; sinon deux colonnes. */
+function layoutProblems(p, phone) {
+  const list = p.wrap.querySelector('ul.contact-line');
+  if (!phone) return wideProblems(p, list);
+  const problems = [];
+  const disc = p.disc.getBoundingClientRect();
+  const hint = p.hint.getBoundingClientRect();
+  if (disc.bottom > hint.top + TOLERANCE) problems.push('une colonne : aide après le disque');
+  if (hint.bottom > p.msg.getBoundingClientRect().top + TOLERANCE)
+    problems.push('une colonne : message après l\'aide');
+  if (!list || isVisible(list)) problems.push('une colonne : ligne absente ou visible');
+  if (!p.disc.classList.contains('open') && disc.width > DISC_PHONE_MAX + TOLERANCE)
+    problems.push(`disque de ${disc.width.toFixed(1)} px (> ${DISC_PHONE_MAX})`);
   return problems;
 }
 
