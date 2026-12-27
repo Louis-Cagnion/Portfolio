@@ -1,0 +1,67 @@
+/* Image d'aperçu du lien, 1200 x 630 : variantes a, b (captures) et c (composée). */
+html,
+body {
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: var(--void);
+    color: var(--text);
+}
+
+iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1200px;
+    height: 630px;
+    border: 0;
+    transform-origin: 0 0;
+}
+
+.who,
+#stars {
+    display: none;
+}
+
+.c #stars {
+    display: block;
+    width: 1200px;
+    height: 630px;
+}
+
+.b iframe {
+    width: 960px;
+    height: 504px;
+    transform: scale(1.25);
+}
+
+.c #site {
+    width: 1200px;
+    height: 900px;
+}
+
+.c .who {
+    position: absolute;
+    top: 50%;
+    left: 72px;
+    display: block;
+    transform: translateY(-50%);
+}
+
+.c h1 {
+    margin: 0 0 32px;
+    font: 400 82px/1.08 var(--display);
+}
+
+.c .role {
+    margin: 0 0 20px;
+    color: var(--accent);
+    font: 600 40px/1.3 var(--sans);
+}
+
+.c .school {
+    margin: 0;
+    color: var(--dim);
+    font: 400 28px/1.4 var(--sans);
+}

@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 15/17)
+# Arbre : Attractivité (feuilles validées 0/18, faites 18/18 ; Partage en cours)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : M9, puis « Partage » ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : choix de Louis sur les maquettes de partage (`docs/design/share/?variant=a|b|c`) ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -21,15 +21,16 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] M1 moniteur : inventaire des projets publics à montrer et de la façon de les capturer (lot répétitif)
   - [x] M2 builder : 3 maquettes de la section (`docs/design/gallery/?variant=a|b|c`) ; dépend de : - ; niveau pressenti : sonnet/medium ; fait par : sonnet/medium
   - Choix de Louis (25/12/2026) : forme B, placée entre les étiquettes et la description
-  - [~] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
-  - [ ] M4 captures des projets en terminal ; dépend de M1
+  - [x] M3 captures et vidéos des projets web (dont les vidéos de Louis, `~/Bureau/code/Web/portfolio-medias/`) ; dépend de M1
+  - [x] M4 captures des projets en terminal ; dépend de M1
   - [x] M5 captures des projets graphiques en C (Xephyr) ; dépend de M1
   - [x] M6 tester : tests rouges de A3 ; dépend du choix de Louis et de P3
   - [x] M7 builder : section « Illustrations » des fiches ; dépend de M6
   - [x] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
-  - [ ] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8
+  - [x] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8 ; lot publié et validé par Louis le 27/12/2026
 - [x] Accès rapide (contact en clair, liens des dépôts et des publications LinkedIn)
 - Partage (balises d'aperçu du lien)
+  - [~] maquettes de l'image (`docs/design/share/`) et titre de page : choix de Louis attendu ; puis critère dans `docs/design/plan.md`, test rouge, balises
 - Liens directs vers une fiche et une constellation
 - Clarté de l'accueil
 
