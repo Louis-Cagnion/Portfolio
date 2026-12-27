@@ -16,7 +16,7 @@ Points de rupture : BREAKPOINTS de js/core/dom.js.
 html {
   scrollbar-gutter: stable;
   scroll-padding-top: calc(var(--bar-h) + 8px);
-  scroll-padding-bottom: 88px;
+  scroll-padding-bottom: calc(40px + 3rem); /* barre d'onglets, texte agrandi compris */
 }
 
 body {
