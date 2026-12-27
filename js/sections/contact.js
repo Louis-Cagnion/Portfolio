@@ -53,7 +53,7 @@ export function mount(root) {
   const title = el('h2', { tabindex: '-1' });
   const question = el('h3');
   const message = el('p');
-  const status = el('p', { class: 'rec-status', role: 'status' });
+  const status = el('p', { class: 'rec-status', id: 'recStatus', role: 'status' });
   const hint = el('button', { type: 'button', class: 'rec-hint' });
   let art = null;
   let lineLinks = []; // liens en clair, dans l'ordre des sillons
@@ -286,6 +286,7 @@ export function mount(root) {
         arrange();
         disc.classList.remove('open');
       }
+      if (state.armed >= 0) disarm(); // verrouillé, ce sillon ne se toucherait plus
       syncDisc();
     });
   };

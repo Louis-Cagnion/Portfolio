@@ -563,6 +563,7 @@ async function resizeTests(ctx) {
       const closed = () => !p.disc.classList.contains('open');
       await waitFor(closed, 2000, 'fermeture au passage large', () => classesOf(p.disc));
       if (p.disc.classList.contains('locked')) problems.push('.locked sur grand écran');
+      if (p.status.id !== 'recStatus') problems.push('.rec-status sans id recStatus');
       problems.push(...boxProblems('large', p.disc, FULL));
       if (isVisible(p.hint)) problems.push('.rec-hint visible sur grand écran');
       if (p.links.some((a) => a.getBoundingClientRect().width < 1))
@@ -575,6 +576,18 @@ async function resizeTests(ctx) {
       if (p.disc.classList.contains('open')) problems.push('retour étroit : disque rouvert');
       eq('.rec-hint au retour', textOf(p.hint), c.tapHint);
       problems.push(...boxProblems('retour étroit', p.disc, FULL));
+      return problems;
+    });
+    const armed = 'sillon armé au doigt sur grand écran : désarmé quand la fenêtre rétrécit';
+    await check(ctx, armed, site, async (p) => {
+      await frameWidth(site, 1000);
+      const touch = { bubbles: true, pointerType: 'touch' };
+      p.disc.dispatchEvent(new site.win.PointerEvent('pointerdown', touch));
+      probeClick(site, p.links[1]); // premier toucher : le sillon s'arme
+      const problems = p.disc.querySelector('.lit') ? [] : ['sillon non armé au départ'];
+      await frameWidth(site, 500);
+      await sleep(100);
+      if (p.disc.querySelector('.lit')) problems.push('sillon resté armé, disque verrouillé');
       return problems;
     });
     const within = 'redimensionné 500 puis 700 px, disque ouvert : reste ouvert';
