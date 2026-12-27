@@ -146,6 +146,14 @@ describe('projets phares : données', () => {
     });
   }
 
+  test('titres de projets distincts : la fiche rend le focus à la planète par son titre', () => {
+    for (const lang of LANGS) {
+      const titles = projectsOf(lang).map(({ title }) => title);
+      const twice = titles.filter((title, k) => titles.indexOf(title) !== k);
+      assert.deepEqual(twice, [], `data/${lang}.json : titres en double`);
+    }
+  });
+
   test('chaque vidéo a son image d\'attente, sinon sa vignette serait vide', () => {
     const bare = LANGS.flatMap((lang) => projectsOf(lang).flatMap((project) => (
       (project.media ?? [])
