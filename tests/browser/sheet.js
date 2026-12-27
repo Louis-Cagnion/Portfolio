@@ -56,7 +56,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // ---------- Données réelles et module ----------
 
 let viewsCache = null;
-/** Fiche du projet au plus long contenu de chaque langue (data/<lang>.json). */
+/** Fiche au plus long contenu parmi celles qui ont un lien, médias non comptés. */
 export function sheetViews() {
   viewsCache ||= (async () => {
     const views = {};
@@ -65,8 +65,9 @@ export function sheetViews() {
       let best = null;
       for (const system of data.projects.systems)
         for (const project of system.projects) {
-          const size = JSON.stringify(project).length;
-          if (!best || size > best.size) best = { size, system, project };
+          const size = JSON.stringify({ ...project, media: [] }).length;
+          if (project.links.length && (!best || size > best.size))
+            best = { size, system, project };
         }
       const { system, project } = best;
       views[lang] = {
