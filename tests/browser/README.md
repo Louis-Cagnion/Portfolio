@@ -6,7 +6,7 @@ Suite sans dépendance qui charge le site dans des iframes de 320, 390, 430, 768
 
 1. Servir la racine du dépôt : Live Server (port 5500) ou `python -m http.server 5501`.
 2. Ouvrir `http://127.0.0.1:5501/tests/browser/` dans Chrome (ou le port 5500), onglet au premier plan jusqu'à la fin (plusieurs minutes une fois le site en place).
-3. Relance ciblée, paramètres facultatifs : `?widths=320,1280` et `?groups=contrat,setrich,etats,navigation,saut,langue,matrice,accueil,indisponible,contact,contact-ligne,fiche,projets,competences,parcours,etroit,plafonnement,paysage,vitrine,illustrations,fleches`.
+3. Relance ciblée, paramètres facultatifs : `?widths=320,1280` et `?groups=contrat,setrich,etats,navigation,saut,langue,matrice,accueil,indisponible,contact,contact-ligne,fiche,projets,competences,parcours,etroit,plafonnement,paysage,vitrine,illustrations,fleches,liens`.
 
 Sans fenêtre : `node tools/run-browser-suite.mjs http://127.0.0.1:5501/tests/browser/ resultat.json 1300` joue la suite dans un Chrome headless et écrit le bilan en JSON (code 1 si un cas échoue). Un serveur par Chrome : deux Chrome sur un même `http.server` laissent un module en suspens.
 
@@ -57,3 +57,5 @@ Le groupe `vitrine` (`featured.js` : bloc « Projets phares » ; `featured-light
 Le groupe `illustrations` (`illustrations.js` : section des fiches ; `illustrations-media.js` : vidéos, clavier, mouvement réduit, pannes, débordement ; sonde `illustrations-probe.js`) joue les critères A3 et A4 de la même section de `plan.md` sur la fiche, à la largeur principale, le cadrage des images à 320 et 1280 px et le débordement aux largeurs de la suite et à 2560 px. Les médias d'essai, légendés, sont injectés par le même faux `fetch` ; le cas « médias réels » ouvre les fiches des projets phares qui en ont dans les données.
 
 Le groupe `fleches` (`sheet-arrows.js`, sonde `sheet-arrows-probe.js`) joue les flèches entre fiches de projets : suite « liste » ou « système » selon la voie d'ouverture (liste, planète, « Voir la fiche », puce « Projets liés »), boucle aux extrémités, focus, contenu, touches ← et →, fermeture, langue et suite d'un seul projet à la largeur principale ; taille des flèches et débordement, texte à 100 et 200 %, aux largeurs de la suite et à 2560 px.
+
+Le groupe `liens` (`links.js`) joue l'arrivée par `#projects/<id>` et `#skills/<id>`, les identifiants inconnus, `?lang=`, la reprise après un chargement en échec, puis l'adresse et le bouton Retour autour d'une fiche ou d'une constellation ouverte, à 390 et 1280 px quels que soient `widths`.

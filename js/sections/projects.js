@@ -5,6 +5,7 @@ projects-loop.js, zoom sur un système dans projects-zoom.js, fiche dans ui/shee
 dans css/projects.css.
 Structure et mécanique de la maquette.
 */
+import { hideDetail, showDetail } from '../core/address.js';
 import { BREAKPOINTS, el, setRich, svg } from '../core/dom.js';
 import { format } from '../core/i18n.js';
 import { reduced, watchReduced } from '../core/motion.js';
@@ -25,6 +26,7 @@ import { createZoom } from './projects-zoom.js';
 const ARROW = '←';
 const HELD = ':hover, :focus-visible'; // une planète survolée ou focalisée cesse de tourner
 let revealById = null; // ouverture d'un projet lié par la rubrique montée (openProject)
+let closeRevealed = null; // fermeture demandée par l'adresse (closeProject)
 
 /**
  * @brief Projets de tous les systèmes, dans l'ordre d'affichage.
@@ -256,6 +258,7 @@ export function mount(root) {
     way: {}, // voie d'ouverture de la fiche : { fromList, onClose }
     view: restView(1, 1),
   };
+  let closings = 0; // fermetures demandées par l'adresse, pendant le trajet compris
 
   /** Élément d'un projet qui reprend le focus : son entrée de liste, sinon sa planète. */
   const originOf = (id) => {
@@ -290,7 +293,13 @@ export function mount(root) {
     if (!found) throw new Error(`projects : projet « ${id} » absent des données`);
     state.openId = id;
     state.way = way;
-    initSheet(document).open(viewOf(found), origin, { onClose: way.onClose });
+    initSheet(document).open(viewOf(found), origin, {
+      onClose: () => {
+        hideDetail('projects');
+        way.onClose?.();
+      },
+    });
+    showDetail('projects', id);
   };
 
   /** Replace chaque planète selon l'angle et la vue courants, puis écarte les étiquettes. */
@@ -339,13 +348,16 @@ export function mount(root) {
    * @param {Element} origin nœud qui reçoit le focus à la fermeture de la fiche
    */
   const reveal = async (id, origin) => {
+    if (state.openId === id && initSheet(document).isOpen()) return; // déjà montrée
     const planet = state.built?.planets.find((each) => each.id === id);
     if (!planet) {
       open(id, origin); // rubrique pas rendue ou projet inconnu : l'erreur est citée
       return;
     }
+    const before = closings;
     await zoom.toPlanet(planet);
-    open(id, origin, { onClose: () => zoom.release() });
+    if (before !== closings) zoom.release(); // Retour pendant le trajet : aucune fiche
+    else open(id, origin, { onClose: () => zoom.release() });
   };
 
   /**
@@ -443,6 +455,11 @@ export function mount(root) {
 
   root.append(parts.heading, parts.lede, parts.layout, parts.introBox, parts.list);
   revealById = reveal;
+  closeRevealed = () => {
+    closings += 1;
+    const sheet = initSheet(document);
+    if (sheet.isOpen()) sheet.close({ quiet: true });
+  };
   loop.sync();
 
   return ({ projects, ui }) => {
@@ -485,4 +502,12 @@ export function mount(root) {
 export function openProject(id, origin) {
   if (!revealById) throw new Error('openProject : rubrique Projets non montée');
   return revealById(id, origin);
+}
+
+/**
+ * @brief Ferme la fiche d'un projet, ou annule celle que la caméra allait ouvrir (bouton
+ *   Retour) ; sans effet tant que la rubrique n'est pas montée.
+ */
+export function closeProject() {
+  closeRevealed?.();
 }

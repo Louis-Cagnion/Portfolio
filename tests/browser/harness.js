@@ -189,6 +189,7 @@ export async function openSite(options) {
     fetch: fakeFetch = realDataFetch(),
     timeoutMs,
     hash,
+    search,
     boot = true,
     prepare,
   } = options;
@@ -227,7 +228,7 @@ export async function openSite(options) {
     shimHistory(site.win);
     if (hash) site.win.history.replaceState(null, '', `#${hash}`);
     if (prepare) await prepare(site);
-    if (boot) await bootSite(site, { fetch: fakeFetch, storage, timeoutMs });
+    if (boot) await bootSite(site, { fetch: fakeFetch, storage, timeoutMs, search });
   } catch (error) {
     frame.remove();
     throw error;
@@ -271,7 +272,8 @@ async function bootSite(site, env) {
     throw new Error(`import de js/main.js impossible : ${errorText(win.__suiteMainError)}`);
   if (typeof win.__suiteMain.boot !== 'function')
     throw new Error('js/main.js n\'exporte pas de fonction boot');
-  if (env.timeoutMs === undefined) delete env.timeoutMs;
+  for (const key of ['timeoutMs', 'search'])
+    if (env[key] === undefined) delete env[key];
   let result;
   try {
     result = win.__suiteMain.boot(env);
@@ -333,14 +335,14 @@ const nextFrame = (win) => bounded(
 
 /**
  * Attend la fin de la transition vers `id` : une seule `.view.on`, la bonne, hash `#id`
- * (si `checkHash`), animations CSS finies (au plus 3 s), polices prêtes, deux images peintes.
+ * ou `#id/détail` (si `checkHash`), animations CSS finies (au plus 3 s), polices prêtes, deux images peintes.
  */
 export async function settle(site, id, { checkHash = true, ms = 6000 } = {}) {
   await waitFor(
     () => {
       const views = activeViews(site);
       return views.length === 1 && views[0].id === id &&
-        (!checkHash || site.win.location.hash === `#${id}`);
+        (!checkHash || site.win.location.hash.split('/')[0] === `#${id}`);
     },
     ms,
     `transition vers #${id}`,

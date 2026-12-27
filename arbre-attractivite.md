@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/18, faites 18/18 ; Partage en cours)
+# Arbre : Attractivité (chantier « Liens directs » : L1 à L3 faites, L4 en cours)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : découper « Liens directs » ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : L4, reste le rendu à montrer à Louis puis la publication ; Louis a choisi le 27/12/2026 « Retour ferme » et `?lang=` dans les liens
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -30,7 +30,11 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8 ; lot publié et validé par Louis le 27/12/2026
 - [x] Accès rapide (contact en clair, liens des dépôts et des publications LinkedIn)
 - [x] Partage : image composée tenue à jour par un hook (`tools/share-image/`), titre « développeur tech », publié sur `main` le 27/12/2026 et carte vérifiée avec « Post Inspector »
-- Liens directs vers une fiche et une constellation
+- Liens directs vers une fiche et une constellation (`#projects/<id>`, `#skills/<id>`)
+  - [x] L1 tests rouges (Node et groupe navigateur `liens`) ; fait par : sonnet/high
+  - [x] L2 adresse et historique, fiches de projet ; fait par : sonnet/high
+  - [x] L3 constellations ; fait par : sonnet/high
+  - [~] L4 : relecture et suite complète faites (3144 réussis, 6 échecs niches connus) ; restent le rendu à montrer à Louis et la publication sur `main`
 - Clarté de l'accueil
 
 ## Faits pour la suite
@@ -67,3 +71,23 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
 - [x] Images façon VS Code : sept images avec invite zsh et fiche « Libft JavaScript », publiées le 26/12/2026 (`43eb8d0`) ; captures mémoire et supplémentaires à suivre (`todo.md`).
 - [x] Ligne de contact : validée et publiée le 26/12/2026 (`5a15a13`). À 844 x 390 la ligne tombe sous la barre d'onglets et le disque de 200 px a une gravure très petite.
 - Suite complète du 26/12 : 3118 réussis, 6 échecs niches connus.
+
+## Liens directs : restrictions et secours
+
+À ne pas voir :
+
+- Adresse qui ne dit pas ce qui est ouvert ; constat : ouvrir, passer à la fiche voisine, fermer par « × » puis Échap, changer de langue : l'adresse suit à chaque fois.
+- Fiche ou constellation restée ouverte derrière une autre rubrique ; constat : Retour fiche ouverte.
+- Fermeture qui fait quitter le site après une arrivée par un lien direct ; constat : ouvrir `#projects/<id>` dans un onglet neuf, fermer : la rubrique Projets reste.
+- Erreur en console sur un lien valide ; constat : console ouverte sur les deux formes de lien.
+
+Cas particuliers :
+
+- Identifiant inconnu ou séquence `%` invalide : rubrique au repos, adresse ramenée à la rubrique, `console.error` qui nomme la valeur ; constat : `#projects/inconnu`, `#skills/%zz`.
+- Arrivée directe sur téléphone (390 px), ordinateur et en mouvement réduit : la fiche ou la constellation demandée s'ouvre.
+- Rechargement, puis Retour et Suivant : même écran retrouvé.
+- Retour pendant une animation : l'écran final correspond à l'adresse.
+
+Secours :
+
+- Données non chargées : le lien reste dans l'adresse et « Réessayer » ouvre la fiche demandée ; constat : bloquer `data/fr.json`, puis débloquer.

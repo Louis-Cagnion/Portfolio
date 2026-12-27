@@ -211,14 +211,15 @@ const stepOf = (a, b) => Math.max(
   Math.abs(b.w - a.w),
 );
 
-/** Saut vers Projets : arrivée sur #projects, hash. */
+/** Saut vers Projets : arrivée sur #projects, adresse du projet ouvert. */
 function jumpProblems(kit, run) {
   const { site } = kit;
   const arrived = run.frames.find((f) => f.view === 'projects' && !f.warp);
+  const address = `#projects/${run.project.id}`;
   return need(
     need([], !!arrived, 'aucune image sur #projects une fois html[data-warp] retiré'),
-    site.win.location.hash === '#projects',
-    `location.hash ${site.win.location.hash} au lieu de #projects`,
+    site.win.location.hash === address,
+    `location.hash ${site.win.location.hash} au lieu de ${address}`,
   );
 }
 

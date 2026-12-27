@@ -28,6 +28,8 @@ const FLAT = `${BREAKPOINTS.narrow} and (orientation: landscape) and (max-height
 const FIT_GAP = 8; // px entre la première rangée et la barre d'onglets
 /* À partir de 700 px de large, les 4 colonnes du paysage bas occupent toute la largeur. */
 const WIDE = '(min-width: 43.75em)';
+let enterById = null; // déploiement demandé par son adresse (openConstellation)
+let leaveDeployed = null; // retour demandé par l'adresse (closeConstellation)
 
 /**
  * @brief Empreinte de la structure des données : identifiants des groupes et des étoiles.
@@ -313,6 +315,20 @@ export function mount(root) {
   root.append(parts.heading, parts.lede, parts.link.node, parts.layout, parts.legend.node);
   order();
 
+  enterById = async (id) => {
+    const index = state.built?.groups.findIndex((group) => group.id === id) ?? -1;
+    if (index < 0) throw new Error(`skills : constellation « ${id} » absente des données`);
+    if (state.selection.group === id) return;
+    await focus.leave();
+    await focus.idle(); // un retour encore animé finit avant le déploiement
+    // À l'arrivée directe, les polices décalent encore la page, vue d'ensemble pas cadrée
+    await document.fonts?.ready;
+    state.width = parts.plan.clientWidth;
+    fit();
+    await focus.enter(index, { arriving: true });
+  };
+  leaveDeployed = () => focus.leave();
+
   return ({ skills, projects }) => {
     const same = state.built && idsOf(skills.groups) === state.signature;
     Object.assign(state, { skills, projects });
@@ -326,4 +342,28 @@ export function mount(root) {
       build();
     }
   };
+}
+
+/**
+ * @brief Déploie une constellation par son identifiant (lien direct `#skills/<id>`).
+ *
+ * @param {string} id identifiant d'un groupe de `skills.groups[]`
+ *
+ * @returns {Promise<void>} résolue à la fin de la plongée sur sa première étoile
+ *
+ * @throws {Error} Rubrique pas montée (levée aussitôt) ; identifiant inconnu (citée, par la
+ *   Promise rejetée).
+ */
+export function openConstellation(id) {
+  if (!enterById) throw new Error('openConstellation : rubrique Compétences non montée');
+  return enterById(id);
+}
+
+/**
+ * @brief Revient à la vue d'ensemble (bouton Retour) ; sans effet si rien n'est déployé.
+ *
+ * @returns {Promise<void>} résolue à la fin du retour
+ */
+export function closeConstellation() {
+  return leaveDeployed?.() ?? Promise.resolve();
 }

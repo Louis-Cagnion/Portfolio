@@ -49,6 +49,14 @@ Restrictions et secours (interface web) :
 | Cas particuliers | Clavier seul et mouvement réduit | Ouvrir, changer de média et fermer au clavier ; préférence activée : aucun mouvement |
 | Secours | Média introuvable ou illisible | Renommer le fichier : « Image indisponible » ou « Vidéo indisponible », le reste de la fiche utilisable |
 
+### Liens directs (27/12/2026)
+
+- L1, adresse : une fiche projet a `#projects/<id>`, une constellation `#skills/<id>` ; l'adresse suit ce qui est ouvert, flèches entre fiches comprises.
+- L2, arrivée : un lien ouvre la fiche (la caméra rejoint la planète, comme « Voir la fiche ») ou déploie la constellation, plan amené à l'écran.
+- L3, Retour (choix de Louis, maquette jouable) : il ferme la fiche ou la constellation et reste sur la rubrique ; « × » et Échap ne laissent aucune entrée d'historique. Écartée : Retour qui quitte la rubrique.
+- L4, langue (choix de Louis) : `?lang=en` ou `?lang=fr` avant le `#` passe devant la langue mémorisée.
+- L5, lien inconnu : rubrique au repos, adresse ramenée à la rubrique, erreur en console.
+
 ### Aperçu du lien partagé (27/12/2026)
 
 - P1, balises : l'en-tête d'`index.html` porte le titre et la description de `data/fr.json` (`meta`), leurs copies `og:title`, `og:description` et `og:image:alt`, `og:type`, `og:url` et `link rel="canonical"` à l'adresse publiée, `og:image` en adresse absolue avec sa largeur et sa hauteur, et `twitter:card` en `summary_large_image`.

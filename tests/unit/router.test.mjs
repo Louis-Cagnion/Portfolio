@@ -14,6 +14,27 @@ const load = () => importModule('js/core/router.js');
 const IDS = deepFreeze(['home', 'journey', 'skills', 'projects', 'contact']);
 const call = (from, to) => `jumpDirection(${JSON.stringify(from)}, ${JSON.stringify(to)})`;
 
+describe('parseHash', () => {
+  const cases = [
+    ['#projects', { id: 'projects', detail: null }],
+    ['#projects/', { id: 'projects', detail: null }],
+    ['#projects/wiki', { id: 'projects', detail: 'wiki' }],
+    ['#skills/systems', { id: 'skills', detail: 'systems' }],
+    ['#projects/a/b', { id: 'projects', detail: 'a/b' }],
+    ['#projects/%C3%A9', { id: 'projects', detail: 'é' }],
+    ['#skills/%zz', { id: 'skills', detail: '%zz' }],
+    ['#%zz', null],
+    ['#', null],
+    ['', null],
+  ];
+
+  for (const [hash, expected] of cases)
+    test(`${JSON.stringify(hash)} -> ${JSON.stringify(expected)}`, async () => {
+      const { parseHash } = await load();
+      assert.deepEqual(parseHash(hash), expected);
+    });
+});
+
 describe('jumpDirection', () => {
   test('exportée sous forme de fonction', async () => {
     const router = await load();

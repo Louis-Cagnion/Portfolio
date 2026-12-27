@@ -1,9 +1,10 @@
 /*
 Navigation entre rubriques : hash de l'adresse (clics [data-go], retour arrière, ancre comme
 #dossier) et saut en hyperespace en deux temps : la rubrique de départ part, puis celle
-d'arrivée vient du centre, courbée par le filtre #fov. Les rubriques ne quittent jamais main,
+d'arrivée vient du centre, courbée par le filtre #fov. `#rubrique/detail` désigne une fiche ou
+une constellation, ouverte par `onDetail` à l'arrivée. Les rubriques ne quittent jamais main,
 qui sert de scène le temps du saut (html[data-warp], css/layout.css). Le DOM n'est lu qu'à
-l'appel de createRouter ou de listViews : jumpDirection se teste sous Node.
+l'appel de createRouter ou de listViews : jumpDirection et parseHash se testent sous Node.
 */
 import { reduced, watchReduced } from './motion.js';
 
@@ -141,24 +142,49 @@ function warpTiming() {
   }
 }
 
+/** Partie d'un hash sans ses séquences %xx ; null si l'une d'elles est invalide. */
+function decode(part) {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * @brief Découpe un hash en identifiant de rubrique ou d'ancre, et détail après le `/`.
+ *
+ * parseHash('#projects/wiki') -> { id: 'projects', detail: 'wiki' }
+ *
+ * @param {string} hash valeur de location.hash
+ *
+ * @returns {{ id: string, detail: string | null } | null} null sans identifiant lisible ;
+ *   un détail illisible est rendu tel quel, pour que l'erreur puisse le citer
+ */
+export function parseHash(hash) {
+  const [first, ...rest] = hash.slice(1).split('/');
+  const id = decode(first);
+  if (!id) return null;
+  const detail = rest.join('/');
+  return { id, detail: detail ? decode(detail) ?? detail : null };
+}
+
 /**
  * @brief Rubrique et ancre désignées par un hash (`#skills`, `#dossier` dans #home...).
  *
  * @param {string} hash valeur de location.hash
  *
- * @returns {{ view: HTMLElement, anchor: HTMLElement | null } | null} rubrique qui contient
- *   la cible, ancre si la cible est intérieure ; null si le hash ne désigne aucune rubrique
+ * @returns {{ view: HTMLElement, anchor: HTMLElement | null, detail: string | null } | null}
+ *   rubrique qui contient la cible, ancre si la cible est intérieure, détail d'une rubrique ;
+ *   null si le hash ne désigne aucune rubrique
  */
 function resolve(hash) {
-  let target = null;
-  try {
-    const id = hash.length > 1 ? decodeURIComponent(hash.slice(1)) : '';
-    target = id ? document.getElementById(id) : null;
-  } catch {
-    return null; // séquence %xx invalide : hash inconnu
-  }
+  const parsed = parseHash(hash);
+  const target = parsed ? document.getElementById(parsed.id) : null;
   const view = target?.closest(VIEWS);
-  return view ? { view, anchor: target === view ? null : target } : null;
+  if (!view) return null;
+  const anchor = target === view ? null : target;
+  return { view, anchor, detail: anchor ? null : parsed.detail };
 }
 
 /**
@@ -194,12 +220,12 @@ function focusTitle(found) {
  * de l'ancre (sauf au premier affichage), dès que main est utilisable ; il n'est pas repris
  * si l'utilisateur l'a déplacé pendant le saut.
  *
- * @param {{ onView: (id: string) => void, sky?: { warp: Function, calm: Function } | null }}
- *   options rappel de la rubrique affichée (barre), ciel accéléré pendant le saut
+ * @param {{ onView: Function, onDetail: Function, sky?: object | null }} options rappels de
+ *   la rubrique affichée (barre) et du détail atteint ou quitté (null), ciel du saut
  *
  * @returns {object} { start(), focusCurrent() }
  */
-export function createRouter({ onView, sky = null }) {
+export function createRouter({ onView, onDetail, sky = null }) {
   const root = document.documentElement;
   const main = document.querySelector('main');
   const views = listViews();
@@ -246,6 +272,7 @@ export function createRouter({ onView, sky = null }) {
     if (focus && !waiting) focusTitle(found);
     if (found.anchor) found.anchor.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' });
     else scrollTo(0, 0);
+    if (found.detail) onDetail(found.view.id, found.detail);
   };
 
   /**
@@ -329,17 +356,27 @@ export function createRouter({ onView, sky = null }) {
    *
    * Un hash inconnu est remplacé, sans nouvelle entrée d'historique, par la première rubrique.
    *
-   * @param {{ initial?: boolean }} [options] initial : premier affichage, sans focus
+   * @param {{ initial?: boolean, from?: object | null }} [options] initial : premier
+   *   affichage, sans focus ; from : hash quitté (parseHash)
    */
-  const route = ({ initial = false } = {}) => {
+  const route = ({ initial = false, from = null } = {}) => {
     const found = resolve(location.hash);
     if (!found) {
       history.replaceState(null, '', `#${ids[0]}`);
       route({ initial });
       return;
     }
-    if (jump?.found.view === found.view && jump.found.anchor === found.anchor) return;
+    if (jump?.found.view === found.view && jump.found.anchor === found.anchor) {
+      jump.found = found;
+      return;
+    }
     finishJump();
+    // Détail ouvert ou quitté dans la rubrique affichée : la page ne remonte pas
+    const inside = found.view === current && !found.anchor;
+    if (inside && (found.detail || (from?.id === current.id && from.detail))) {
+      onDetail(current.id, found.detail);
+      return;
+    }
     const animated = timing && !initial && !reduced() && !main.inert;
     const direction = animated ? jumpDirection(current?.id, found.view.id, ids) : null;
     if (!direction) {
@@ -383,7 +420,11 @@ export function createRouter({ onView, sky = null }) {
     /** @brief Affiche la rubrique du hash, puis suit clics, hash, réglage et main inerte. */
     start() {
       document.addEventListener('click', onClick);
-      addEventListener('hashchange', () => route());
+      // Retour qui ferme un détail : la page reste où elle est, land() pose le reste
+      history.scrollRestoration = 'manual';
+      addEventListener('hashchange', (event) => {
+        route({ from: parseHash(new URL(event.oldURL).hash) });
+      });
       watchReduced((still) => {
         if (still) finishJump();
       });

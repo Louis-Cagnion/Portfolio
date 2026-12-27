@@ -22,6 +22,36 @@ describe('SUPPORTED', () => {
   });
 });
 
+describe('langue portée par l\'adresse', () => {
+  const initial = [
+    ['fr', '?lang=en', 'en'],
+    ['en', '?lang=fr', 'fr'],
+    [null, '?lang=en&x=1', 'en'],
+    ['en', '?lang=de', 'en'],
+    [null, '?x=1', 'fr'],
+    ['en', '', 'en'],
+  ];
+
+  for (const [stored, search, expected] of initial)
+    test(`mémorisée ${stored}, adresse "${search}" -> ${expected}`, async () => {
+      const { initialLang } = await load();
+      assert.equal(initialLang(stored, search), expected);
+    });
+
+  const followed = [
+    ['?lang=en', 'fr', '?lang=fr'],
+    ['?x=1&lang=fr', 'en', '?x=1&lang=en'],
+    ['', 'en', ''],
+    ['?x=1', 'en', '?x=1'],
+  ];
+
+  for (const [search, lang, expected] of followed)
+    test(`followLang("${search}", "${lang}") -> "${expected}"`, async () => {
+      const { followLang } = await load();
+      assert.equal(followLang(search, lang), expected);
+    });
+});
+
 describe('initialLang', () => {
   for (const lang of ['fr', 'en'])
     test(`la langue mémorisée supportée "${lang}" est conservée`, async () => {

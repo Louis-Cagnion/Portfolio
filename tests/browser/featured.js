@@ -132,7 +132,7 @@ async function openSheetProblems(site, id) {
   button.click();
   await waitFor(() => sheetOpen(site), 6000, `fiche de « ${name} » ouverte`);
   const problems = [];
-  expectEqual(problems, 'location.hash', site.win.location.hash, '#projects');
+  expectEqual(problems, 'location.hash', site.win.location.hash, `#projects/${id}`);
   expectEqual(problems, '#sTitle', textOf(site.doc.getElementById('sTitle')), name);
   const category = textOf(site.doc.getElementById('sCat'));
   expectEqual(problems, '#sCat', category, categoryOf(data.projects, system));

@@ -10,6 +10,7 @@ Calculs d'image : skills-pose.js ; règles : css/skills.css.
 Une seule boucle `requestAnimationFrame`, qui lit `performance.now()` à chaque image : la
 progression ne dépend jamais de l'argument du rappel (origine différente dans une iframe).
 */
+import { hideDetail, showDetail } from '../core/address.js';
 import { LEVELS } from '../core/levels.js';
 import { ease, lerp, reduced, scrollBehavior, watchReduced } from '../core/motion.js';
 import { initSheet } from '../ui/sheet.js';
@@ -101,7 +102,7 @@ function scrollToPlan(layout) {
  *   `attach(built)` (câble les étoiles d'une vue d'ensemble neuve), `reset()` (repos sans
  *   animation), `relabel()` (bascule de langue), `recentre()` (redimensionnement),
  *   `relayout()` (grille changée), `moving()` (vrai de l'entrée à la fin de la dernière
- *   animation)
+ *   animation), `idle()` (résolue à cette fin), `leave()` (retour demandé par l'adresse)
  */
 export function createFocus({ root, parts, state, camera, onRelated, limit }) {
   const { plan, layout, panel: host } = parts;
@@ -112,6 +113,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
   let step = null; // image en cours : { finish, abort }
   let scale = 0; // échelle courante des astres (`--bs`)
   let last = { width: 1, height: 1, ratio: 1 }; // dernière mesure du plan affiché
+  let waiting = []; // rappels de `idle`, appelés à la fin de la séquence
 
   const phone = () => state.phone;
   /** Unités du dessin par pixel affiché, posées par la caméra (`--u`). */
@@ -197,7 +199,12 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
   const settle = () => {
     busy = false;
     hurry = false;
+    waiting.splice(0).forEach((resolve) => resolve());
   };
+
+  /** Résolue quand plus aucune séquence ne tourne. */
+  const idle = () => (busy ? new Promise((resolve) => waiting.push(resolve))
+    : Promise.resolve());
 
   /** Déplace la caméra de `from` vers `to` à la progression adoucie `e`. */
   const travel = (from, to, e) => camera.set({
@@ -317,6 +324,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     const quiet = options?.quiet === true;
     const { built } = deck;
     state.selection = { group: null };
+    hideDetail('skills');
     if (phone()) startFold();
     layout.classList.remove('focus');
     plan.classList.remove('focused');
@@ -358,6 +366,14 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     focusIfShown(built.node, quiet);
   };
 
+  /** Retour demandé par l'adresse : la séquence en cours se termine d'abord. */
+  const leave = async () => {
+    if (!state.selection.group) return;
+    hurryUp();
+    await idle();
+    await exit({ quiet: true });
+  };
+
   /** Saut à l'étoile de rang `to` : puce, flèche, clic ou touche sur une étoile. */
   const go = async (to) => {
     if (busy || !deck || to === deck.rank || to < 0 || to >= deck.built.stars.length) return;
@@ -375,14 +391,18 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     settle();
   };
 
-  /** Déploie la constellation de rang `index` puis plonge sur sa première étoile. */
-  const enter = async (index) => {
+  /**
+   * Déploie la constellation de rang `index` puis plonge sur sa première étoile ;
+   * `arriving` (lien direct) amène aussi le plan à l'écran au bureau.
+   */
+  const enter = async (index, { arriving = false } = {}) => {
     const built = state.built?.groups[index];
     if (busy || deck || !built) return;
     busy = true;
     const token = epoch;
     const spots = spreadOf(built.stars, built.center, { phone: phone() });
     state.selection = { group: built.id };
+    showDetail('skills', built.id);
     mark(index, true);
     arm(built, true);
     plan.classList.add('focused');
@@ -395,8 +415,8 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     if (phone()) {
       Object.assign(deck, { frame: phoneFrame(plan, host), boxes: nameBoxes(built.stars) });
       setHeight(plan, deck.frame.height);
-      scrollToPlan(layout);
     }
+    if (phone() || arriving) scrollToPlan(layout);
     const [begin, scale0] = [cameraPose(), scale];
     const full = bodyScale({ phone: phone(), focused: true });
     await play(ENTER_MS, (k) => {
@@ -431,6 +451,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
 
   /** Remet le repos sans animation (vue d'ensemble reconstruite). */
   const reset = () => {
+    if (deck) hideDetail('skills');
     epoch += 1;
     step?.abort();
     settle();
@@ -485,11 +506,13 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
   });
   new MutationObserver(() => {
     if (!root.classList.contains('on')) hurryUp();
+    else if (state.selection.group) // revenue déployée : l'adresse le dit
+      showDetail('skills', state.selection.group, { replace: true });
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
   watchReduced((still) => {
     if (still) hurryUp();
   });
 
   const moving = () => busy;
-  return { enter, go, exit, attach, reset, relabel, recentre, relayout, moving };
+  return { enter, go, exit, attach, reset, relabel, recentre, relayout, moving, idle, leave };
 }

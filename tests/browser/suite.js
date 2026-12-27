@@ -50,6 +50,7 @@ import { runSheet } from './sheet.js';
 import { runSheetFocus } from './sheet-focus.js';
 import { runSheetBody } from './sheet-body.js';
 import { runSheetArrows } from './sheet-arrows.js';
+import { runLinks } from './links.js';
 import { runEscapeProjects, runEscapeSheet, runEscapeSkills } from './escape-focus.js';
 import { runProjects } from './projects.js';
 import { runSkills } from './skills.js';
@@ -89,6 +90,7 @@ const GROUPS = [
   'vitrine',
   'illustrations',
   'fleches',
+  'liens',
 ];
 const PILL_WIDTH = 1280; // saut rejoué aussi par la pilule
 
@@ -506,6 +508,7 @@ async function main() {
     }
     if (groups.includes('fleches'))
       await scenario('flèches', () => runSheetArrows(widths, mainWidth));
+    if (groups.includes('liens')) await scenario('liens directs', runLinks);
   } catch (error) {
     skip({ group: 'Suite', section: null }, ['suite'], `erreur interne : ${errorText(error)}`);
   } finally {
