@@ -6,13 +6,15 @@ boot(env) est injectable (tests/browser/README.md) ; le module s'amorce seul, sa
 */
 import { cachedLocale, loadLocale, LocaleError } from './core/data.js';
 import { startFitWords } from './core/fit-words.js';
-import { initialLang, otherLang } from './core/i18n.js';
+import { followLang, initialLang, otherLang } from './core/i18n.js';
 import { createRouter, listViews } from './core/router.js';
 import { mount as mountContact } from './sections/contact.js';
 import { mount as mountHome } from './sections/home.js';
 import { mount as mountJourney } from './sections/journey.js';
-import { mount as mountProjects } from './sections/projects.js';
-import { mount as mountSkills } from './sections/skills.js';
+import { closeProject, mount as mountProjects, openProject }
+  from './sections/projects.js';
+import { closeConstellation, mount as mountSkills, openConstellation }
+  from './sections/skills.js';
 import { createNav } from './ui/nav.js';
 import { createSky } from './ui/starfield.js';
 import { createStatus } from './ui/status.js';
@@ -79,6 +81,32 @@ const MOUNTS = {
   contact: mountContact,
 };
 
+/* Ce qu'ouvre et ferme une adresse `#rubrique/detail`, par rubrique. */
+const DETAILS = {
+  projects: { open: (id) => openProject(id, null), close: closeProject },
+  skills: { open: openConstellation, close: closeConstellation },
+};
+
+/**
+ * @brief Ouvre la fiche ou la constellation d'une adresse, ou la ferme quand l'adresse l'a
+ *   quittée ; un détail inconnu est signalé en console.error et l'adresse revient à la
+ *   rubrique.
+ *
+ * @param {string} view identifiant de la rubrique affichée
+ * @param {string | null} detail identifiant du projet ou de la constellation
+ */
+async function openDetail(view, detail) {
+  try {
+    if (!Object.hasOwn(DETAILS, view))
+      throw new Error(`rubrique #${view} sans détail`);
+    if (detail) await DETAILS[view].open(detail);
+    else await DETAILS[view].close();
+  } catch (error) {
+    console.error(`main : adresse #${view}/${detail ?? ''} non suivie`, error);
+    history.replaceState(history.state, '', `#${view}`);
+  }
+}
+
 /**
  * @brief Amorce le site : ciel, langue initiale, chargement, rendu, navigation, bascule de
  *   langue.
@@ -88,15 +116,20 @@ const MOUNTS = {
  * rendu. Toute exception levée après la création du panneau #status aboutit à son écran
  * d'erreur ; l'échec de cette création part seul en console.error.
  *
- * @param {{ fetch?: Function, storage?: object | null, timeoutMs?: number }} [env] fetch
- *   (celui de la page par défaut), stockage du choix (localStorage par défaut), délai de
- *   chargement en ms (10 000 par défaut)
+ * @param {{ fetch?: Function, storage?: object, timeoutMs?: number, search?: string }} [env]
+ *   fetch (celui de la page par défaut), stockage du choix (localStorage), délai de
+ *   chargement en ms (10 000), paramètres de l'adresse (location.search)
  *
  * @returns {Promise<void>} jamais rejetée ; résolue quand le premier chargement aboutit ou
  *   s'affiche en erreur
  */
 export function boot(env = {}) {
-  const { fetch = (...args) => window.fetch(...args), storage = pageStorage, timeoutMs } = env;
+  const {
+    fetch = (...args) => window.fetch(...args),
+    storage = pageStorage,
+    timeoutMs,
+    search = window.location.search,
+  } = env;
   const memory = languageMemory(storage);
   const app = {
     shown: null,
@@ -149,6 +182,10 @@ export function boot(env = {}) {
       app.shown = lang;
     }
     document.documentElement.lang = lang;
+    const query = window.location.search;
+    const followed = followLang(query, lang);
+    if (followed !== query)
+      history.replaceState(history.state, '', `${followed}${window.location.hash}`);
     document.title = content.meta.title;
     document.querySelector('meta[name="description"]').content = content.meta.description;
     document.getElementById('close').setAttribute('aria-label', content.ui.close);
@@ -200,7 +237,11 @@ export function boot(env = {}) {
     app.wanted = lang;
     try {
       nav ??= createNav({ onLanguage });
-      router ??= createRouter({ onView: (id) => nav.markCurrent(id), sky });
+      router ??= createRouter({
+        onView: (id) => nav.markCurrent(id),
+        onDetail: openDetail,
+        sky,
+      });
       nav.pressLanguage(lang);
       const cached = reload ? null : cachedLocale(lang);
       if (!cached) status.loading(lang);
@@ -236,7 +277,7 @@ export function boot(env = {}) {
   }
   const sky = startSky();
   startFitWords();
-  return request(initialLang(memory.read()));
+  return request(initialLang(memory.read(), search));
 }
 
 if (!document.documentElement.hasAttribute('data-noboot')) {

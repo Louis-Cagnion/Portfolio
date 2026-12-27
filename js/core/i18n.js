@@ -5,14 +5,31 @@ const DEFAULT_LANG = SUPPORTED[0];
 const PLACEHOLDER = /\{(\w+)\}/;
 
 /**
- * @brief Langue à afficher au chargement, d'après la valeur mémorisée.
+ * @brief Langue à afficher au chargement : celle de l'adresse (`?lang=`), sinon la mémorisée.
  *
  * @param {unknown} stored valeur lue dans le stockage (texte, null, ou n'importe quoi)
+ * @param {string} [search] valeur de location.search
  *
- * @returns {'fr' | 'en'} la valeur si elle est dans SUPPORTED, sinon 'fr'
+ * @returns {'fr' | 'en'} première des deux qui est dans SUPPORTED, sinon 'fr'
  */
-export function initialLang(stored) {
-  return SUPPORTED.includes(stored) ? stored : DEFAULT_LANG;
+export function initialLang(stored, search = '') {
+  const asked = new URLSearchParams(search).get('lang');
+  return [asked, stored].find((lang) => SUPPORTED.includes(lang)) ?? DEFAULT_LANG;
+}
+
+/**
+ * @brief Accorde le `?lang=` d'une adresse à la langue affichée.
+ *
+ * @param {string} search valeur de location.search
+ * @param {'fr' | 'en'} lang langue de SUPPORTED
+ *
+ * @returns {string} `search` inchangé s'il ne porte pas de langue
+ */
+export function followLang(search, lang) {
+  const params = new URLSearchParams(search);
+  if (!params.has('lang')) return search;
+  params.set('lang', lang);
+  return `?${params}`;
 }
 
 /**
