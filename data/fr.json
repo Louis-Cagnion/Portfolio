@@ -834,7 +834,14 @@
                 "href": "https://github.com/Louis-Cagnion/Chatbot"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/chatbot/conversation.webp",
+                "alt": "Interface du chatbot : trois questions (à quoi sert Git, traduire « bonne journée », nommer un chat) et les réponses du modèle Mistral",
+                "label": "Une vraie conversation avec le modèle Mistral exécuté en local"
+              }
+            ]
           },
           {
             "id": "wiki",
@@ -917,19 +924,19 @@
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia.webp",
-                "alt": "Accueil de Devpédia : les douze catégories à gauche, la présentation du site et un tableau « Par où commencer ? »",
+                "alt": "Accueil de Devpédia en entier : recherche et catégories à gauche, présentation du site, accès rapide, puis les 12 catégories et leurs 490 chapitres",
                 "label": "L'accueil du site"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-chapter.webp",
-                "alt": "Chapitre « Qu'est-ce qu'un ordinateur exécute ? » : arborescence des chapitres à gauche, texte et exemple au centre, sommaire de la page à droite",
+                "alt": "Chapitre « Les pointeurs » : arborescence des chapitres à gauche, texte et code au centre, sommaire de la page à droite",
                 "label": "Un chapitre et son sommaire"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-graph.webp",
-                "alt": "Graphe des connaissances : la liste des 490 chapitres par catégorie et leurs points reliés, regroupés par couleur",
+                "alt": "Graphe des connaissances : les 490 chapitres reliés entre eux, regroupés par couleur selon leurs 12 catégories",
                 "label": "Le graphe des connaissances"
               }
             ]
@@ -946,7 +953,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-1.webp",
+                "alt": "Skyscraper (kyu 1) en C dans VS Code : SolvePuzzle initialise les possibilités, déduit les tours à partir des indices puis lance le retour sur trace ; en dessous, le terminal affiche une grille 7×7 résolue avec ses indices",
+                "label": "Skyscraper (kyu 1) : une grille 7×7 résolue"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-2.webp",
+                "alt": "L'interpréteur d'assembleur écrit en C, ouvert dans VS Code : la boucle qui exécute les instructions, avec le traitement de end, ret, msg, call et des étiquettes ; en dessous, le terminal montre un programme puis les résultats de cinq programmes",
+                "label": "Interpréteur d'assembleur : cinq programmes exécutés"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-3.webp",
+                "alt": "La fonction spiralize en C dans VS Code, avec la boucle qui avance et change de direction ; en dessous, le terminal affiche une spirale de 1 dans une matrice 5×5",
+                "label": "Spiralize : une spirale dans une matrice"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-1.webp",
+                "alt": "RoboScript en Python dans VS Code : les fonctions qui enregistrent et développent les motifs ; en dessous, le terminal montre les tracés obtenus pour deux programmes",
+                "label": "RoboScript : des programmes qui dessinent"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-2.webp",
+                "alt": "Un décodeur de morse en Python dans VS Code, avec la fonction qui déduit points, traits et pauses du signal ; en dessous, le terminal montre un signal binaire, le morse reconnu puis la phrase en anglais",
+                "label": "Morse : d'un signal binaire à une phrase"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-3.webp",
+                "alt": "La fonction range_extraction en Python dans VS Code, en entier ; en dessous, le terminal montre deux listes d'entiers résumées en intervalles",
+                "label": "Des listes d'entiers résumées en intervalles"
+              }
+            ]
           },
           {
             "id": "ultimate_libft",
@@ -1109,7 +1153,7 @@
       {
         "id": "rncp6",
         "name": "RNCP6",
-        "intro": "Les projets du titre « Concepteur développeur de solutions informatiques » (RNCP6) de l'école 42 que j'ai terminés : un moteur de rendu 3D en C et deux projets autour du noyau Linux.",
+        "intro": "Les projets du titre « Concepteur développeur de solutions informatiques » (RNCP6) de l'école 42 que j'ai terminés : un moteur de rendu 3D en C et deux projets autour du noyau Linux. Leur code est volontairement masqué en partie, pour ne pas servir de réponse complète à copier par d'autres étudiants.",
         "projects": [
           {
             "id": "scop",
@@ -1187,7 +1231,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/steps.webp",
+                "alt": "Schéma en huit étapes : disque et machine virtuelle, chaîne d'outils temporaire, système en chroot, configuration, noyau, GRUB, premier démarrage et interface graphique en bonus",
+                "label": "Les huit étapes de la construction"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/requirements.webp",
+                "alt": "Schéma des quatre partitions du disque et des exigences du sujet tenues : nom du noyau, emplacement des sources, nom de machine, SysV, udev et GRUB, accès à Internet et installation d'un paquet",
+                "label": "Ce que le sujet impose"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/grub.webp",
+                "alt": "Menu GRUB de la distribution, avec sa seule entrée « GNU/Linux, Linux 6.16.1-student »",
+                "label": "Le menu de démarrage"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/boot.webp",
+                "alt": "Messages de démarrage : init SysV monte les systèmes de fichiers, configure le réseau, lance SSH, puis affiche l'invite de connexion « student login »",
+                "label": "Le démarrage jusqu'à la connexion"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/proofs.webp",
+                "alt": "Terminal : version du noyau, partitions, contenu de /boot et de /usr/src, entrée GRUB, puis sed compilé et installé depuis ses sources et version d'OpenSSH",
+                "label": "Les preuves au terminal"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/desktop.webp",
+                "alt": "Bureau Fluxbox avec fond d'écran et deux terminaux : partitions et noyau dans l'un, OpenSSH, archives de sources et accès à Internet dans l'autre",
+                "label": "Le bureau Fluxbox, en bonus"
+              }
+            ]
           },
           {
             "id": "little_penguin_1",
@@ -1221,14 +1302,39 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/usb.webp",
+                "alt": "VS Code : un module aux fonctions repliées, sa règle udev visible dans l'explorateur ; dans le terminal, connecté en SSH, le module est d'abord absent, puis dmesg montre le clavier USB branché et « Hello world! », et lsmod le module chargé",
+                "label": "Module chargé au branchement d'un clavier"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/misc.webp",
+                "alt": "VS Code : la déclaration d'un périphérique misc et de ses opérations, corps des fonctions repliés ; dans le terminal, /dev/fortytwo renvoie l'identifiant « student », accepte la bonne valeur, refuse la mauvaise et disparaît au retrait du module",
+                "label": "Périphérique /dev/fortytwo"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/debugfs.webp",
+                "alt": "VS Code : la lecture d'un fichier debugfs sous mutex ; dans le terminal, trois fichiers aux droits différents, le compteur jiffies qui avance, un texte écrit par root et relu par l'utilisateur nobody, à qui l'écriture est refusée",
+                "label": "Fichiers debugfs protégés par un verrou"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/mymounts.webp",
+                "alt": "VS Code : la création du fichier /proc/mymounts et le chargement du module, le reste replié ; dans le terminal, sa lecture donne une ligne par montage, avec sa source et son point de montage",
+                "label": "La liste des montages dans /proc/mymounts"
+              }
+            ]
           }
         ]
       },
       {
         "id": "school",
         "name": "42 Perpignan",
-        "intro": "Durant mon cursus, j'ai eu l'occasion de réaliser plusieurs projets solo et de groupe particulièrement intéressants.",
+        "intro": "Durant mon cursus, j'ai eu l'occasion de réaliser plusieurs projets solo et de groupe particulièrement intéressants. Leur code est volontairement masqué en partie, pour ne pas servir de réponse complète à copier par d'autres étudiants.",
         "projects": [
           {
             "id": "libft",
@@ -1302,6 +1408,12 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "Le fichier get_next_line.c ouvert dans VS Code, en grande partie replié, avec la variable statique qui conserve l'état entre deux appels ; en dessous, le terminal montre un fichier de trois lignes rendu appel après appel",
                 "label": "get_next_line.c : une ligne par appel"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree-mem.webp",
+                "alt": "get_next_line.c dans VS Code : les libérations faites quand une allocation échoue ; en dessous, un script lit un fichier en entier sous valgrind en faisant échouer chaque malloc à son tour, avec trois tailles de tampon : tous les passages sont propres",
+                "label": "Version obligatoire : chaque allocation mise en échec, aucune fuite"
               }
             ]
           },
@@ -1376,7 +1488,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/push_swap/run.webp",
-                "alt": "Terminal : push_swap trie sept nombres, ses premières instructions (pb, rb, rra, pa) puis le checker qui répond « OK »",
+                "alt": "VS Code : l'en-tête de push_swap, avec la liste chaînée et les prototypes des mouvements ; au terminal, push_swap trie sept nombres (pb, rb, rra, pa), en 14 instructions, et le checker répond « OK »",
                 "label": "Un tri vérifié par le checker"
               }
             ]
@@ -1393,7 +1505,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/pipex/shell.webp",
+                "alt": "Terminal : la même chaîne de commandes jouée par pipex puis par le shell, et diff confirme des fichiers identiques ; à droite, les bonus, quatre commandes enchaînées et le here_doc",
+                "label": "pipex face au shell : mêmes sorties"
+              }
+            ]
           },
           {
             "id": "minitalk",
@@ -1407,7 +1526,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/minitalk/terminals.webp",
+                "alt": "Deux terminaux côte à côte : le serveur affiche son PID puis les trois messages reçus, avec accent et emoji ; le client les envoie un par un à ce PID",
+                "label": "Trois messages, du client au serveur"
+              }
+            ]
           },
           {
             "id": "fract-ol",
@@ -1566,7 +1692,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/network.webp",
+                "alt": "Schéma d'un réseau à deux routeurs : Internet, un commutateur avec les machines A et B, les machines C et D sur leurs propres sous-réseaux ; chaque sous-réseau a sa couleur, son adresse et son masque, et les tables de routage sont en bas",
+                "label": "Un réseau d'exercice conçu pour cette fiche : cinq sous-réseaux et leurs routes"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/check.webp",
+                "alt": "Terminal : les cinq sous-réseaux sans chevauchement, le calcul binaire de l'adresse de la machine A, puis le tableau des routeurs traversés entre chaque paire de machines ; les vingt trajets aboutissent",
+                "label": "Le schéma vérifié par un programme écrit pour cette fiche"
+              }
+            ]
           },
           {
             "id": "cub3d",
@@ -1647,7 +1786,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-canonical.webp",
+                "alt": "Module 02 dans VS Code : constructeurs, destructeur et opérateur d'affectation de la classe Fixed, corps repliés ; en dessous, le terminal affiche les constructeurs appelés puis les valeurs à virgule fixe",
+                "label": "Classes : la forme canonique d'un nombre à virgule fixe"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-polymorphism.webp",
+                "alt": "Module 04 dans VS Code : la classe abstraite AAnimal et ses méthodes virtuelles ; en dessous, le terminal affiche les types puis le cri propre à chaque animal",
+                "label": "Polymorphisme : une classe abstraite et ses méthodes virtuelles"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-stl.webp",
+                "alt": "Module 08 dans VS Code : MutantStack, une pile parcourue par itérateurs dans les deux sens ; en dessous, le terminal affiche le sommet, la taille et les valeurs parcourues",
+                "label": "Templates et STL : une pile que l'on peut parcourir"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-rpn.webp",
+                "alt": "Module 09 dans VS Code : la boucle qui lit une expression en notation polonaise inversée, calcul replié ; en dessous, le terminal affiche deux résultats et deux erreurs",
+                "label": "Module 09 : la calculatrice en notation polonaise inversée"
+              }
+            ]
           },
           {
             "id": "inception",
@@ -1680,7 +1844,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/inception/tree-compose.webp",
+                "alt": "docker-compose.yml dans VS Code, le service nginx déplié ; en dessous, le terminal liste les huit services en marche puis une connexion TLSv1.3 au site, réponse 200",
+                "label": "Huit services Docker, avec Nginx en HTTPS sur le port 443"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/inception/client-wordpress.webp",
+                "alt": "Page d'accueil du site WordPress « Inception » dans le navigateur",
+                "label": "Côté navigateur : WordPress servi en HTTPS"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/inception/client-monit.webp",
+                "alt": "Page de Monit dans le navigateur : MariaDB, WordPress, Nginx, Redis et le serveur FTP sont tous à l'état OK, chacun testé sur son port",
+                "label": "Bonus : Monit surveille les autres services"
+              }
+            ]
           },
           {
             "id": "webserv",
@@ -1721,7 +1904,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/tree-requests.webp",
+                "alt": "ResponseHandler.cpp dans VS Code : handlePost et handleDelete ; en dessous, le terminal envoie un fichier avec curl (201), tente de le supprimer sans cookie (404) puis avec (200)",
+                "label": "Requêtes : POST et DELETE, un dossier d'upload par visiteur"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/tree-config.webp",
+                "alt": "default.conf dans VS Code : un bloc server et ses routes ; en dessous, le terminal montre trois configurations fautives refusées, chacune avec son message",
+                "label": "Configuration : un message d'erreur par directive mal formée"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/client-autoindex.webp",
+                "alt": "Page générée par le serveur dans le navigateur : la liste des fichiers et dossiers d'un répertoire",
+                "label": "Côté navigateur : l'autoindex"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/client-delete.webp",
+                "alt": "Page du serveur dans le navigateur : le fichier envoyé par le visiteur, à choisir puis supprimer",
+                "label": "Côté navigateur : supprimer un fichier"
+              }
+            ]
           },
           {
             "id": "transcendence",
@@ -1802,7 +2010,7 @@
       {
         "id": "piscine",
         "name": "Piscine 42",
-        "intro": "La Piscine est le mois de sélection de 42, avant le cursus : chaque planète de ce système regroupe des modules. J'en ai validé une partie pendant la Piscine, et terminé le reste après, pour le plaisir, jusqu'à 100 %.",
+        "intro": "La Piscine est le mois de sélection de 42, avant le cursus : chaque planète de ce système regroupe des modules. J'en ai validé une partie pendant la Piscine, et terminé le reste après, pour le plaisir, jusqu'à 100 %. Leur code est volontairement masqué en partie, pour ne pas servir de réponse complète à copier par d'autres étudiants.",
         "projects": [
           {
             "id": "terminal-scripts",
@@ -1823,7 +2031,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/terminal-scripts/terminal.webp",
+                "alt": "Terminal : quatre scripts shell lancés sur quelques fichiers d'essai, chacun annoncé par une ligne : les scripts trouvés, leur nombre, le contenu du dossier sur une ligne, et l'addition de deux nombres en bases inventées, qui donne « Salut »",
+                "label": "Les premiers scripts shell"
+              }
+            ]
           },
           {
             "id": "c-foundations",
@@ -1847,7 +2062,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/display.webp",
+                "alt": "VS Code : les combinaisons de 2 et de 8 chiffres, puis le plus petit entier ; les résultats au terminal",
+                "label": "Affichage avec write"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/strings.webp",
+                "alt": "VS Code : copie, majuscules, capitales, comparaison et concaténation d'une chaîne ; les résultats au terminal",
+                "label": "Chaînes de caractères"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/conversion.webp",
+                "alt": "VS Code : des textes lus comme des entiers, dans les bases 2, 8, 16 et une base inventée ; les résultats au terminal",
+                "label": "Conversions de base"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/memory.webp",
+                "alt": "VS Code : une chaîne affichée octet par octet en hexadécimal, puis ses caractères non imprimables ; les résultats au terminal",
+                "label": "Affichage de la mémoire"
+              }
+            ]
           },
           {
             "id": "memory-pointers",
@@ -1869,7 +2109,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/pointers.webp",
+                "alt": "VS Code : échange de deux valeurs, division avec reste et tableau inversé, par leurs adresses ; les résultats au terminal",
+                "label": "Pointeurs"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/sort.webp",
+                "alt": "VS Code : des entiers et des mots triés, puis retriés dans l'ordre inverse par une fonction passée en argument ; les résultats au terminal",
+                "label": "Tri"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/alloc.webp",
+                "alt": "VS Code : une suite d'entiers allouée, des mots réunis et une chaîne découpée ; les résultats au terminal",
+                "label": "Allocation dynamique"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/callbacks.webp",
+                "alt": "VS Code : des fonctions passées à d'autres fonctions pour transformer, compter et vérifier un tableau ; les résultats au terminal",
+                "label": "Pointeurs sur fonctions"
+              }
+            ]
           },
           {
             "id": "program-structure",
@@ -1891,7 +2156,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/structure.webp",
+                "alt": "VS Code : les macros d'un en-tête et un tableau de structures affiché ; les résultats au terminal",
+                "label": "En-têtes et structures"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/files.webp",
+                "alt": "VS Code : en haut le main du programme d'affichage, au milieu le fichier à lire ; en dessous, au terminal, le même texte affiché",
+                "label": "Lecture d'un fichier"
+              }
+            ]
           },
           {
             "id": "recursion-data",
@@ -1913,7 +2191,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/maths.webp",
+                "alt": "VS Code : factorielle, puissance, racine carrée, suite de Fibonacci et nombres premiers ; les résultats au terminal",
+                "label": "Récursivité et nombres"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/queens.webp",
+                "alt": "VS Code : les solutions du problème des dix dames et leur total, 724 ; les résultats au terminal",
+                "label": "Le problème des dix dames"
+              }
+            ]
           },
           {
             "id": "rushes",
@@ -1936,7 +2227,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/rect.webp",
+                "alt": "VS Code : des rectangles dessinés en caractères à trois tailles ; les résultats au terminal",
+                "label": "Rush00 : rectangles"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/bsq.webp",
+                "alt": "VS Code : à gauche la boucle principale de BSQ ; à droite, la carte de départ puis, au terminal, la même carte avec son plus grand carré libre marqué de x",
+                "label": "BSQ : le plus grand carré"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/skyscraper.webp",
+                "alt": "VS Code : une grille Skyscraper 7×7 résolue avec ses indices ; les résultats au terminal",
+                "label": "Skyscraper 7×7 résolu"
+              }
+            ]
           }
         ]
       }

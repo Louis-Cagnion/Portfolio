@@ -834,7 +834,14 @@
                 "href": "https://github.com/Louis-Cagnion/Chatbot"
               }
             ],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/chatbot/conversation.webp",
+                "alt": "Chatbot interface, in French: three questions (what Git is for, translating \"have a nice day\", naming a cat) and the Mistral model's answers",
+                "label": "A real conversation with the Mistral model run locally"
+              }
+            ]
           },
           {
             "id": "wiki",
@@ -917,19 +924,19 @@
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia.webp",
-                "alt": "Devpedia home page: the twelve categories on the left, the introduction of the site and a \"Where to start?\" table",
+                "alt": "The whole Devpedia home page: search and categories on the left, the site presentation, quick access, then the 12 categories and their 490 chapters",
                 "label": "The home page"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-chapter.webp",
-                "alt": "Chapter \"What does a computer execute?\": chapter tree on the left, text and example in the middle, page outline on the right",
+                "alt": "Chapter on pointers: the chapter tree on the left, text and code in the middle, the page outline on the right",
                 "label": "A chapter and its outline"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-graph.webp",
-                "alt": "Knowledge graph: the list of the 490 chapters by category and their linked dots, grouped by colour",
+                "alt": "Knowledge graph: the 490 chapters linked together, grouped by colour into their 12 categories",
                 "label": "The knowledge graph"
               }
             ]
@@ -946,7 +953,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-1.webp",
+                "alt": "Skyscraper (kyu 1) in C in VS Code: SolvePuzzle initialises the candidates, deduces towers from the clues, then runs the backtracking; below, the terminal shows a solved 7×7 grid with its clues",
+                "label": "Skyscraper (kyu 1): a solved 7×7 grid"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-2.webp",
+                "alt": "The assembler interpreter written in C, open in VS Code: the loop that runs the instructions, handling end, ret, msg, call and labels; below, the terminal shows one program, then the results of five programs",
+                "label": "Assembler interpreter: five programs run"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-c-3.webp",
+                "alt": "The spiralize function in C in VS Code, with the loop that moves forward and turns; below, the terminal shows a spiral of 1s in a 5×5 matrix",
+                "label": "Spiralize: a spiral in a matrix"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-1.webp",
+                "alt": "RoboScript in Python in VS Code: the functions that record and expand patterns; below, the terminal shows the paths drawn by two programs",
+                "label": "RoboScript: programs that draw"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-2.webp",
+                "alt": "A Morse code decoder in Python in VS Code, with the function that infers dots, dashes and pauses from the signal; below, the terminal shows a binary signal, the recognised Morse code, then the English sentence",
+                "label": "Morse: from a binary signal to a sentence"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/codewars/tree-python-3.webp",
+                "alt": "The whole range_extraction function in Python in VS Code; below, the terminal shows two lists of integers summarised as ranges",
+                "label": "Lists of integers summarised as ranges"
+              }
+            ]
           },
           {
             "id": "ultimate_libft",
@@ -1109,7 +1153,7 @@
       {
         "id": "rncp6",
         "name": "RNCP6",
-        "intro": "The projects I have finished for 42's « Concepteur développeur de solutions informatiques » title (RNCP6): a 3D rendering engine in C and two Linux kernel projects.",
+        "intro": "The projects I have finished for 42's « Concepteur développeur de solutions informatiques » title (RNCP6): a 3D rendering engine in C and two Linux kernel projects. Their code is deliberately partly hidden, so that it cannot serve as a complete answer for other students to copy.",
         "projects": [
           {
             "id": "scop",
@@ -1184,7 +1228,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/steps.webp",
+                "alt": "Eight-step diagram: disk and virtual machine, temporary toolchain, system built in a chroot, configuration, kernel, GRUB, first boot and graphical interface as a bonus",
+                "label": "The eight build steps"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/requirements.webp",
+                "alt": "Diagram of the four disk partitions and of the subject requirements met: kernel name, source location, hostname, SysV, udev and GRUB, Internet access and package installation",
+                "label": "What the subject requires"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/grub.webp",
+                "alt": "GRUB menu of the distribution, with its single entry \"GNU/Linux, Linux 6.16.1-student\"",
+                "label": "The boot menu"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/boot.webp",
+                "alt": "Boot messages: SysV init mounts the file systems, sets up the network, starts SSH, then shows the \"student login\" prompt",
+                "label": "Booting up to the login prompt"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/proofs.webp",
+                "alt": "Terminal: kernel version, partitions, contents of /boot and /usr/src, GRUB entry, then sed built and installed from its sources and the OpenSSH version",
+                "label": "Proof in the terminal"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/desktop.webp",
+                "alt": "Fluxbox desktop with a wallpaper and two terminals: partitions and kernel in one, OpenSSH, source archives and Internet access in the other",
+                "label": "The Fluxbox desktop, as a bonus"
+              }
+            ]
           },
           {
             "id": "little_penguin_1",
@@ -1218,14 +1299,39 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/usb.webp",
+                "alt": "VS Code: a module with folded functions, its udev rule listed in the explorer; in the terminal, over SSH, the module is first absent, then dmesg shows the USB keyboard being plugged in and \"Hello world!\", and lsmod the loaded module",
+                "label": "Module loaded when a keyboard is plugged in"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/misc.webp",
+                "alt": "VS Code: the declaration of a misc device and its operations, function bodies folded; in the terminal, /dev/fortytwo returns the identifier \"student\", accepts the right value, rejects the wrong one and disappears when the module is removed",
+                "label": "The /dev/fortytwo device"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/debugfs.webp",
+                "alt": "VS Code: reading a debugfs file under a mutex; in the terminal, three files with different permissions, the jiffies counter moving, a text written by root and read back by the nobody user, who is refused write access",
+                "label": "debugfs files protected by a lock"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/little_penguin_1/mymounts.webp",
+                "alt": "VS Code: the creation of the /proc/mymounts file and the module loading, the rest folded; in the terminal, reading it gives one line per mount, with its source and mount point",
+                "label": "The mount list in /proc/mymounts"
+              }
+            ]
           }
         ]
       },
       {
         "id": "school",
         "name": "42 Perpignan",
-        "intro": "During my studies, I had the opportunity to work on several particularly interesting solo and group projects.",
+        "intro": "During my studies, I had the opportunity to work on several particularly interesting solo and group projects. Their code is deliberately partly hidden, so that it cannot serve as a complete answer for other students to copy.",
         "projects": [
           {
             "id": "libft",
@@ -1299,6 +1405,12 @@
                 "src": "assets/projects/get_next_line/tree.webp",
                 "alt": "get_next_line.c open in VS Code, mostly folded, with the static variable that keeps state between calls; below, the terminal shows a three-line file returned one call at a time",
                 "label": "get_next_line.c: one line per call"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/get_next_line/tree-mem.webp",
+                "alt": "get_next_line.c in VS Code: what gets freed when an allocation fails; below, a script reads a whole file under valgrind while failing each malloc in turn, with three buffer sizes: every run is clean",
+                "label": "Mandatory part: every allocation made to fail, no leak"
               }
             ]
           },
@@ -1373,7 +1485,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/push_swap/run.webp",
-                "alt": "Terminal: push_swap sorts seven numbers, its first instructions (pb, rb, rra, pa), then the checker answers \"OK\"",
+                "alt": "VS Code: the push_swap header, with the linked list and the move prototypes; in the terminal, push_swap sorts seven numbers (pb, rb, rra, pa) in 14 instructions and the checker answers \"OK\"",
                 "label": "A sort verified by the checker"
               }
             ]
@@ -1390,7 +1502,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/pipex/shell.webp",
+                "alt": "Terminal: the same command chain run by pipex then by the shell, and diff confirms identical files; on the right, the bonuses, four chained commands and here_doc",
+                "label": "pipex against the shell: same outputs"
+              }
+            ]
           },
           {
             "id": "minitalk",
@@ -1404,7 +1523,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/minitalk/terminals.webp",
+                "alt": "Two terminals side by side: the server prints its PID then the three messages received, with an accent and emoji; the client sends them one by one to that PID",
+                "label": "Three messages, from client to server"
+              }
+            ]
           },
           {
             "id": "fract-ol",
@@ -1563,7 +1689,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/network.webp",
+                "alt": "Diagram of a two-router network: the Internet, a switch with hosts A and B, hosts C and D on their own subnets; each subnet has its colour, address and mask, and the routing tables are at the bottom",
+                "label": "A practice network designed for this page: five subnets and their routes"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/netpractice/check.webp",
+                "alt": "Terminal: the five subnets without overlap, the binary calculation of host A's address, then the table of routers crossed between each pair of hosts; all twenty paths reach their target",
+                "label": "The diagram checked by a program written for this page"
+              }
+            ]
           },
           {
             "id": "cub3d",
@@ -1641,7 +1780,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-canonical.webp",
+                "alt": "Module 02 in VS Code: constructors, destructor and assignment operator of the Fixed class, bodies folded; below, the terminal shows the constructors called then the fixed-point values",
+                "label": "Classes: the canonical form of a fixed-point number"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-polymorphism.webp",
+                "alt": "Module 04 in VS Code: the abstract class AAnimal and its virtual methods; below, the terminal shows the types then each animal's own sound",
+                "label": "Polymorphism: an abstract class and its virtual methods"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-stl.webp",
+                "alt": "Module 08 in VS Code: MutantStack, a stack walked with iterators in both directions; below, the terminal shows the top, the size and the values walked through",
+                "label": "Templates and STL: a stack you can iterate over"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/cpp_modules/tree-rpn.webp",
+                "alt": "Module 09 in VS Code: the loop reading a reverse Polish notation expression, computation folded; below, the terminal shows two results and two errors",
+                "label": "Module 09: the reverse Polish notation calculator"
+              }
+            ]
           },
           {
             "id": "inception",
@@ -1674,7 +1838,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/inception/tree-compose.webp",
+                "alt": "docker-compose.yml in VS Code, the nginx service expanded; below, the terminal lists the eight running services then a TLSv1.3 connection to the site, response 200",
+                "label": "Eight Docker services, with Nginx serving HTTPS on port 443"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/inception/client-wordpress.webp",
+                "alt": "Home page of the \"Inception\" WordPress site in the browser",
+                "label": "In the browser: WordPress served over HTTPS"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/inception/client-monit.webp",
+                "alt": "Monit page in the browser: MariaDB, WordPress, Nginx, Redis and the FTP server are all OK, each one checked on its port",
+                "label": "Bonus: Monit watches over the other services"
+              }
+            ]
           },
           {
             "id": "webserv",
@@ -1715,7 +1898,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/tree-requests.webp",
+                "alt": "ResponseHandler.cpp in VS Code: handlePost and handleDelete; below, the terminal uploads a file with curl (201), tries to delete it without the cookie (404) then with it (200)",
+                "label": "Requests: POST and DELETE, one upload folder per visitor"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/tree-config.webp",
+                "alt": "default.conf in VS Code: a server block and its routes; below, the terminal shows three faulty configurations rejected, each with its message",
+                "label": "Configuration: an error message for each malformed directive"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/client-autoindex.webp",
+                "alt": "Page generated by the server in the browser: the list of files and folders of a directory",
+                "label": "In the browser: the autoindex"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/webserv/client-delete.webp",
+                "alt": "Server page in the browser: the file uploaded by the visitor, to select then delete",
+                "label": "In the browser: deleting a file"
+              }
+            ]
           },
           {
             "id": "transcendence",
@@ -1793,7 +2001,7 @@
       {
         "id": "piscine",
         "name": "Piscine 42",
-        "intro": "The Piscine is 42's month-long selection, before the curriculum: each planet in this system groups several modules. I validated some of them during the Piscine and completed the rest afterwards, for fun, up to 100%.",
+        "intro": "The Piscine is 42's month-long selection, before the curriculum: each planet in this system groups several modules. I validated some of them during the Piscine and completed the rest afterwards, for fun, up to 100%. Their code is deliberately partly hidden, so that it cannot serve as a complete answer for other students to copy.",
         "projects": [
           {
             "id": "terminal-scripts",
@@ -1814,7 +2022,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/terminal-scripts/terminal.webp",
+                "alt": "Terminal: four shell scripts run on a few sample files, each announced by one line: the scripts found, the file count, the folder listed on one line, and the sum of two numbers in made-up bases, which gives \"Salut\"",
+                "label": "The first shell scripts"
+              }
+            ]
           },
           {
             "id": "c-foundations",
@@ -1838,7 +2053,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/display.webp",
+                "alt": "VS Code: all combinations of 2 and of 8 digits, then the smallest integer; results in the terminal",
+                "label": "Display with write"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/strings.webp",
+                "alt": "VS Code: copy, upper case, capitalisation, comparison and concatenation of a string; results in the terminal",
+                "label": "Strings"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/conversion.webp",
+                "alt": "VS Code: texts read as integers, in bases 2, 8, 16 and a made-up base; results in the terminal",
+                "label": "Base conversions"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/memory.webp",
+                "alt": "VS Code: a string printed byte by byte in hexadecimal, then its non-printable characters; results in the terminal",
+                "label": "Memory display"
+              }
+            ]
           },
           {
             "id": "memory-pointers",
@@ -1860,7 +2100,32 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/pointers.webp",
+                "alt": "VS Code: swapping two values, division with remainder and a reversed array, through their addresses; results in the terminal",
+                "label": "Pointers"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/sort.webp",
+                "alt": "VS Code: integers and words sorted, then sorted in reverse by a function passed as an argument; results in the terminal",
+                "label": "Sorting"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/alloc.webp",
+                "alt": "VS Code: an allocated range of integers, joined words and a split string; results in the terminal",
+                "label": "Dynamic allocation"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/callbacks.webp",
+                "alt": "VS Code: functions passed to other functions to transform, count and check an array; results in the terminal",
+                "label": "Function pointers"
+              }
+            ]
           },
           {
             "id": "program-structure",
@@ -1882,7 +2147,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/structure.webp",
+                "alt": "VS Code: the macros of a header and a printed array of structures; results in the terminal",
+                "label": "Headers and structures"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/files.webp",
+                "alt": "VS Code: the main of the display program on top, the file to read in the middle; below, in the terminal, the same text printed",
+                "label": "Reading a file"
+              }
+            ]
           },
           {
             "id": "recursion-data",
@@ -1904,7 +2182,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/maths.webp",
+                "alt": "VS Code: factorial, power, square root, Fibonacci sequence and prime numbers; results in the terminal",
+                "label": "Recursion and numbers"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/queens.webp",
+                "alt": "VS Code: the solutions of the ten queens puzzle and their total, 724; results in the terminal",
+                "label": "The ten queens puzzle"
+              }
+            ]
           },
           {
             "id": "rushes",
@@ -1927,7 +2218,26 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/rect.webp",
+                "alt": "VS Code: rectangles drawn with characters at three sizes; results in the terminal",
+                "label": "Rush00: rectangles"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/bsq.webp",
+                "alt": "VS Code: the BSQ main loop on the left; on the right, the starting map then, in the terminal, the same map with its largest free square marked with x",
+                "label": "BSQ: the largest square"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/skyscraper.webp",
+                "alt": "VS Code: a solved 7×7 Skyscraper grid with its clues; results in the terminal",
+                "label": "A solved 7×7 Skyscraper"
+              }
+            ]
           }
         ]
       }
