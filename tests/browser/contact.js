@@ -433,6 +433,11 @@ async function lockedTests(ctx, site, c) {
       problems.push('la copie a déverrouillé le disque');
     return problems;
   });
+  await check(ctx, 'verrouillé : Entrée sur un sillon n\'ouvre pas le disque', site, (p) => {
+    press(site, p.links[1], 'Enter');
+    probeClick(site, p.links[1]); // le clic qu'Entrée déclenche sur un lien
+    return p.disc.classList.contains('open') ? ['disque ouvert par le lien'] : [];
+  });
   await check(ctx, 'déverrouillage : clic sur le disque, moitié haute, aide', site, (p) => {
     const problems = [];
     click(site, p.disc);

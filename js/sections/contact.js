@@ -265,8 +265,9 @@ export function mount(root) {
     disc.addEventListener('keydown', () => {
       state.pointer = 'keyboard';
     });
-    disc.addEventListener('click', () => {
-      if (disc.classList.contains('locked')) openDisc();
+    disc.addEventListener('click', (event) => {
+      // Verrouillé, le pointeur n'atteint aucun sillon : un clic venu d'un lien est au clavier.
+      if (disc.classList.contains('locked') && !event.target.closest('a')) openDisc();
     });
     hint.addEventListener('click', () => (state.open ? closeDisc() : openDisc()));
     document.addEventListener('pointerdown', (event) => {
