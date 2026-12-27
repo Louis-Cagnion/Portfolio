@@ -49,7 +49,9 @@ image entière : porthole.css), sa légende, puis les vignettes qui choisissent 
 
 .illus .thumbs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Quatre colonnes ; trois sous 72 px de large, où une vignette 16/10 n'atteindrait
+  pas les 44 px de haut d'une cible tactile. */
+  grid-template-columns: repeat(auto-fill, minmax(max(72px, (100% - 25px) / 4), 1fr));
   gap: 8px;
   margin-top: 12px;
 }
