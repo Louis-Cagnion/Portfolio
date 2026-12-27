@@ -11,6 +11,7 @@ const HIDDEN = {
         + ' #sky, .bar, .sun-sub, .sun-label { display: none !important; }',
 };
 const SKY_ONLY = '.bar, main { visibility: hidden !important; }';
+const NO_SCROLLBAR = 'html { scrollbar-width: none; }';
 
 /* Cadre les cinq systèmes du plan dans la moitié droite de l'image. */
 const PANEL = { left: 540, top: 55, width: 620, height: 520 };
@@ -39,13 +40,13 @@ const cropSystems = () => {
 };
 
 frame.addEventListener('load', () => {
-    inject(frame, HIDDEN[variant]);
+    inject(frame, NO_SCROLLBAR + HIDDEN[variant]);
     if (variant === 'c') cropSystems();
 });
 frame.src = variant === 'c' ? '../../../#projects' : '../../../';
 
 if (variant === 'c') {
     const stars = document.querySelector('#stars');
-    stars.addEventListener('load', () => inject(stars, SKY_ONLY));
+    stars.addEventListener('load', () => inject(stars, NO_SCROLLBAR + SKY_ONLY));
     stars.src = '../../../';
 }
