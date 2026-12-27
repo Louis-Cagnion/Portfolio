@@ -1778,13 +1778,7 @@
                 ]
               }
             ],
-            "links": [
-              {
-                "intro": "For more details on how our team was organised, feel free to check out",
-                "label": "the README",
-                "href": "https://github.com/Louis-Cagnion/Transcendence125/blob/main/README.MD"
-              }
-            ],
+            "links": [],
             "media": [
               {
                 "type": "image",
