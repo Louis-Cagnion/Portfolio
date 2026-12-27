@@ -15,6 +15,7 @@ import { onActivate } from '../core/dom.js';
 import { LEVELS } from '../core/levels.js';
 import { ease, lerp, reduced, scrollBehavior, watchReduced } from '../core/motion.js';
 import { initSheet } from '../ui/sheet.js';
+import { createLowering } from './skills-lower.js';
 import { createPanel } from './skills-panel.js';
 import { relatedOf } from './skills-related.js';
 import {
@@ -93,6 +94,7 @@ function scrollToPlan(layout) {
  */
 export function createFocus({ root, parts, state, camera, onRelated, limit }) {
   const { plan, layout, panel: host } = parts;
+  const lowering = createLowering(host);
   let deck = null; // constellation déployée : { built, spots, rank, panel, frame, boxes }
   let busy = false; // une séquence tourne : entrée, saut ou retour (recentrage bloqué)
   let hurry = false; // la séquence en cours se termine sans animation
@@ -277,6 +279,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     });
     state.selection = { group: built.id };
     host.querySelector('#skill').classList.remove('traveling');
+    lowering.raise();
   };
 
   /**
@@ -314,6 +317,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     const { built } = deck;
     state.selection = { group: null };
     hideDetail('skills');
+    lowering.reset();
     if (phone()) startFold();
     layout.classList.remove('focus');
     plan.classList.remove('focused');
@@ -373,6 +377,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     const { links } = deck.built;
     links.forEach((link) => link.classList.remove('walk'));
     if (Math.abs(to - from) === 1) links[Math.min(to, from)].classList.add('walk');
+    if (!reduced()) lowering.lower(); // mouvement réduit : pas de saut à dégager
     host.querySelector('#skill').classList.add('traveling');
     await dive(to, from);
     if (token !== epoch) return;
@@ -449,6 +454,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     plan.classList.remove('focused');
     plan.style.removeProperty('height');
     host.inert = true;
+    lowering.reset();
     host.replaceChildren();
     deck = null;
   };
@@ -459,6 +465,7 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
     for (const { element, name } of deck.built.stars)
       element.setAttribute('aria-label', name);
     deck.panel.update(textsOf());
+    lowering.refresh();
   };
 
   /** Recadre l'étoile courante après un redimensionnement (jamais pendant une séquence). */
