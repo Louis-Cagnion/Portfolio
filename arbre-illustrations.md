@@ -1,7 +1,7 @@
 # Arbre : illustrations des fiches (feuilles validées 10/14, faites 11)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
-Prochaine feuille prête : L2
+Prochaine feuille prête : L2 (en cours)
 Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Publication : une seule, quand le lot est complet (Louis, 26/12/2026 : « on ne publie pas a moitie »).
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
@@ -21,7 +21,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
   - [v] G1 moniteur : deux images de get_next_line sur le code corrigé, validées (27/12/2026) (fait par : sonnet/high)
 - D [machines virtuelles, sur une couche ou une copie]
   - [v] L1 moniteur : quatre images de Little Penguin 1, validées (27/12/2026) (fait par : sonnet/high)
-  - [ ] L2 builder : ft_linux depuis l'archive compressée, sur une copie ; schémas de la publication à recréer ; niveau pressenti : sonnet/high
+  - [~] L2 moniteur : ft_linux depuis l'archive compressée, sur une copie ; schémas de la publication à recréer ; niveau pressenti : sonnet/high
 - [ ] S1 builder : six fiches de la piscine (scripts, fondations du C, mémoire, structure, récursivité, rushs), sorties au terminal, jamais la solution d'un exercice ; niveau pressenti : sonnet/medium
 - [ ] F1 moniteur : liste des fiches restées sans illustration, pour Louis ; dépend de : toutes les feuilles ci-dessus
 
@@ -35,3 +35,4 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - `main` ne reçoit que des images que Louis a vues.
 - W1 : relire chaque image à la recherche d'un défaut du code avant de la garder ; inception se rejoue sur une copie (`docker compose -p`, images déjà construites, mots de passe jetables), arrêtée par `down -v`.
 - N1 : `docs/design/tree/netpractice.py` rend les deux images depuis le réseau de `netpractice_check.py` ; les légendes disent que ce programme est écrit pour la fiche.
+- L2 (27/12/2026), choix de Louis : bureau Fluxbox, démarrage (menu GRUB et messages), preuves du sujet au terminal (partitions, noyau, paquet compilé depuis ses sources), et les deux schémas de sa publication (`docs/design/tree/ft_linux.py` ; la capture de la note est écartée). Disque restauré dans `~/vm/ft_linux/`, pilotage par `vm.py` au même endroit ; identifiant remplacé par `student` sur la couche, noyau recompilé ; clé SSH à ajouter en démarrant avec `init=/bin/bash`.
