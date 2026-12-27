@@ -1,7 +1,7 @@
-# Arbre : illustrations des fiches (feuilles validées 11/14, faites 14/14)
+# Arbre : illustrations des fiches (feuilles validées 12/14, faites 14/14)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
-Prochaine feuille prête : aucune, images à valider par Louis, puis publication
+Prochaine feuille prête : aucune ; reste le choix de l'accueil de Devpedia (actuel ou page entière à 1632 x 1020), puis la publication
 Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Publication : une seule, quand le lot est complet (Louis, 26/12/2026 : « on ne publie pas a moitie »).
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
@@ -22,7 +22,7 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - D [machines virtuelles, sur une couche ou une copie]
   - [v] L1 moniteur : quatre images de Little Penguin 1, validées (27/12/2026) (fait par : sonnet/high)
   - [v] L2 moniteur : six images de ft_linux, validées (27/12/2026) (fait par : sonnet/high)
-- [x] S1 moniteur : seize images de la piscine, une par thème, push_swap en vue IDE et couleurs de l'éditeur corrigées, à faire valider par Louis (27/12/2026) (fait par : sonnet/high)
+- [v] S1 moniteur : seize images de la piscine, une par thème, push_swap en vue IDE et couleurs de l'éditeur corrigées, validées (27/12/2026) (fait par : sonnet/high)
 - [x] F1 moniteur : restent sans image les huit fiches de Tressol-Chabrier, et elles seules (27/12/2026) ; minitalk et pipex sont à refaire après correction
 
 ## Faits pour la suite
