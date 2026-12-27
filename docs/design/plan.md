@@ -30,6 +30,10 @@ Chaque rubrique (S5 à S9) se termine par sa chasse aux cas limites et une véri
 
 S1 à S4 et S10 n'ont plus de critère propre : `docs/design-checklist.md` (§1 à §9), `tests/data.test.mjs`, `tests/texts.test.mjs`, `README.md` et les groupes `etats`, `langue`, `navigation` et `saut` de la suite navigateur (`tests/browser/`) les couvrent.
 
+### Compétences : panneau pendant un saut (Louis, 18/10/2026, maquette validée le 27/12/2026)
+
+- là où la barre d'onglets du bas est affichée, passer à une autre étoile abaisse le panneau de compétence au-dessus d'elle en 0,35 s, coupé sous la deuxième rangée de puces, et le remonte dès l'arrivée ; rien au bureau ni sous mouvement réduit.
+
 ### Projets phares et illustrations (25/12/2026)
 
 - A1, bloc « Projets phares » : sous le premier écran, avant « Dossier du pilote » ; trois projets (Devpedia, Wiki Heartopia, Transcendence), avec leur résumé, leurs technologies et l'accès à leur fiche ; au-dessus de 55em un projet vedette à gauche (Devpedia) et deux petits panneaux empilés à droite ; à 55em et moins trois panneaux empilés ; un projet sans média montre « Illustrations à venir » ; le repère du premier écran nomme le bloc et y mène (il ne vise le dossier que sans projet phare), comme la maquette.

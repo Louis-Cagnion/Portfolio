@@ -55,6 +55,7 @@ import { runEscapeProjects, runEscapeSheet, runEscapeSkills } from './escape-foc
 import { runProjects } from './projects.js';
 import { runSkills } from './skills.js';
 import { runSkillsLandscape } from './skills-landscape.js';
+import { runSkillsLower } from './skills-lower.js';
 import { runProjectsLandscape } from './projects-landscape.js';
 import { runContactLandscape } from './contact-landscape.js';
 import { runJourney } from './journey.js';
@@ -83,6 +84,7 @@ const GROUPS = [
   'fiche',
   'projets',
   'competences',
+  'abaissement',
   'parcours',
   'etroit',
   'plafonnement',
@@ -482,6 +484,8 @@ async function main() {
         await scenario(`competences ${width}`, () => runSkills([width], mainWidth));
       await scenario('competences (retour par Échap et clic)', () => runEscapeSkills(widths));
     }
+    if (groups.includes('abaissement'))
+      await scenario('abaissement', () => runSkillsLower(widths, mainWidth));
     if (groups.includes('parcours'))
       await scenario('parcours', () => runJourney(widths, mainWidth));
     if (groups.includes('etroit')) await scenario('barres étroites', runNarrow);

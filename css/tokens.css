@@ -85,6 +85,7 @@ règles d'usage : docs/design-checklist.md, §1.
   --dur-sheet: 0.45s;
   --dur-scrim: 0.35s;
   --dur-height: 0.7s;
+  --dur-lower: 0.35s;
   --dur-warp-in: 0.55s;
   --dur-warp-out: 0.45s;
   --dur-sweep: 1.4s;

@@ -118,6 +118,18 @@ mouvement réduit est déjà coupé pour toutes les animations par css/layout.cs
   .skills-layout.focus .focus-panel {
     transform: none;
   }
+
+  /* Saut d'étoile (js/sections/skills-lower.js) : le panneau descend au-dessus de la barre
+     d'onglets, coupé sous la deuxième rangée de puces ; les -2px gardent ses coins. */
+  .skills-layout.focus .focus-panel.can-lower {
+    clip-path: inset(-2px);
+    transition: transform var(--dur-lower), clip-path var(--dur-lower);
+  }
+
+  .skills-layout.focus .focus-panel.can-lower.lowered {
+    transform: translateY(var(--panel-shift));
+    clip-path: inset(-2px -2px var(--panel-hidden) -2px);
+  }
 }
 
 /* ───── Panneau de compétence (js/sections/skills-panel.js) ───── */
