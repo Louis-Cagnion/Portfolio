@@ -146,6 +146,15 @@ describe('projets phares : données', () => {
     });
   }
 
+  test('chaque vidéo a son image d\'attente, sinon sa vignette serait vide', () => {
+    const bare = LANGS.flatMap((lang) => projectsOf(lang).flatMap((project) => (
+      (project.media ?? [])
+        .filter(({ type, poster }) => type === 'video' && !poster)
+        .map(({ src }) => `${lang} : ${src}`)
+    )));
+    assert.deepEqual(bare, []);
+  });
+
   test('type, src et poster des médias égaux en français et en anglais', () => {
     needFeatured('fr');
     const files = (lang) => projectsOf(lang).map((project) => ({

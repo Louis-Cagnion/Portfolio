@@ -178,7 +178,10 @@ async function fallbackProblems(site, media, message) {
     () => `hublot : « ${textOf(bigShot(site))} »`,
   );
   await wait();
+  const described = site.doc.querySelector('.illus .shot').getAttribute('aria-describedby');
+  const unheard = !textOf(site.doc.getElementById(described)).includes(message);
   const problems = await choose(site, media, 1);
+  if (unheard) problems.push(`« ${message} » non lu : le bouton ne s'y réfère pas`);
   if (shows()) problems.push(`« ${message} » resté sur le média sain`);
   click(site, thumb(site, 0));
   await wait();
