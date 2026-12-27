@@ -1,7 +1,3 @@
-1	Une piscine de 42 commence par le terminal,
-2	puis le C, fonction apres fonction.
-3	On lit, on essaie, on se trompe, on recommence.
----
 16	int	main(int ac, char **av)
 17	{
 18		int		fd;
@@ -24,3 +20,7 @@
 41		}
 42		return (0);
 43	}
+---
+1	Une piscine de 42 commence par le terminal,
+2	puis le C, fonction apres fonction.
+3	On lit, on essaie, on se trompe, on recommence.

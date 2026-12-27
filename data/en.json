@@ -2157,7 +2157,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/program-structure/files.webp",
-                "alt": "VS Code: the file to read on top, the main of the program that prints it below; in the terminal, the text of the file",
+                "alt": "VS Code: the main of the display program on top, the file to read in the middle; below, in the terminal, the same text printed",
                 "label": "Reading a file"
               }
             ]

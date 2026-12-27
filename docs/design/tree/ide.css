@@ -570,7 +570,8 @@ main {
 .panel-corner main {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 720px;
-    grid-template-rows: calc(var(--second) * var(--line) + 94px) minmax(0, 1fr);
+    /* Deux moitiés : le vide se partage entre le fichier et le terminal. */
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .panel-corner .group:first-child {
@@ -602,4 +603,18 @@ main {
 .panel-corner .output span {
     min-width: 0;
     overflow-wrap: anywhere;
+}
+
+/* Deux éditeurs empilés et le terminal : chacun reçoit une part égale du vide. */
+.panel-spread .group:first-child {
+    flex: 1 0 calc(var(--first) * var(--line) + 94px);
+    height: auto;
+}
+
+.panel-spread .group:nth-child(2) {
+    flex: 1 0 calc(var(--second) * var(--line) + 94px);
+}
+
+.panel-spread .panel {
+    flex: 1 0 auto;
 }

@@ -82,16 +82,18 @@ DEMOS = {
 }
 SHOTS = [
     *(demo_shot(name, project) for name, project in DEMOS.items()),
-    # Fichier lu au-dessus, programme qui l'affiche au-dessous (demande de Louis).
+    # Programme au-dessus, fichier lu contre la sortie du terminal (demande de Louis).
     piscine_shot(
         'files',
         'program-structure/files',
         'C10/ex00/ft_display_file.c',
         open=['demo'],
-        files=['demo/notes.txt', 'C10/ex00/ft_display_file.c'],
-        paints=[plain, highlight.highlight],
-        totals=[3, 43],
-        crumbs=[[], ['main(int, char **)']],
+        files=['C10/ex00/ft_display_file.c', 'demo/notes.txt'],
+        paints=[highlight.highlight, plain],
+        totals=[43, 3],
+        crumbs=[['main(int, char **)'], []],
+        focus=0,
+        panel='spread',
         cursor=43,
         font=19,
     ),

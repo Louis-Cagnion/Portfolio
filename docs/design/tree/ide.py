@@ -27,7 +27,8 @@ FONTS = ('https://fonts.googleapis.com/css2?'
 # `paint` : coloration d'un autre langage que ceux de highlight.py ;
 # `side` : largeur de l'explorateur en pixels, pour des noms longs (320 sinon).
 # `panel` : « right » place le terminal à droite de l'éditeur, « corner » le place en bas
-# à droite, sous le second éditeur (sous les éditeurs sinon).
+# à droite, sous le second éditeur, « spread » répartit le vide entre deux éditeurs
+# empilés et le terminal (terminal sous les éditeurs sinon).
 # `files`, `paints`, `totals` : fichier, coloration et lignes de chaque éditeur quand ils
 # diffèrent ; `focus` : rang de l'éditeur actif (le dernier sinon) ; `maximum` : lignes
 # d'extrait admises (35 sinon).
