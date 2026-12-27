@@ -1,7 +1,7 @@
-# Arbre : Attractivité (feuilles validées 0/17, faites 14/17)
+# Arbre : Attractivité (feuilles validées 0/17, faites 15/17)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : flèches (construction), puis M9 ; plan validé par Louis le 25/12/2026
+Prochaine feuille prête : M9, puis « Partage » ; plan validé par Louis le 25/12/2026
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -28,7 +28,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] M7 builder : section « Illustrations » des fiches ; dépend de M6
   - [x] M8 analyst : revue des illustrations ; dépend de M3, M4, M5, M7
   - [ ] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8
-- Accès rapide (contact en clair, liens des dépôts)
+- [x] Accès rapide (contact en clair, liens des dépôts et des publications LinkedIn)
 - Partage (balises d'aperçu du lien)
 - Liens directs vers une fiche et une constellation
 - Clarté de l'accueil
