@@ -49,7 +49,7 @@ index.html      page shell: header, the five sections, status screen, project sh
 css/            one stylesheet per concern
 js/             ES modules
 data/           texts of the site, one JSON file per language
-assets/         favicon
+assets/         favicon, project media and link preview image
 ```
 
 - `css/`: `tokens.css` holds the design tokens (colors, fonts, durations); `layout.css` and `panel.css` style the shell and shared panels; `home.css`, `journey.css`, `skills.css`, `projects.css` and `contact.css` style each section.
@@ -59,6 +59,7 @@ assets/         favicon
 - `js/sections/`: one `mount` per section (`home.js`, `journey.js`, `skills.js`, `projects.js`, `contact.js`), split into helpers for drawing (`*-art.js`), placement (`*-layout.js`) and behavior (for example `skills-focus.js`, `projects-zoom.js`, `journey-ship.js`).
 - `js/ui/`: `nav.js` (section bar and tab bar), `starfield.js` (canvas sky), `sheet.js` (project sheet), `status.js` (loading and error screen).
 - `data/`: `fr.json` and `en.json` contain all displayed text, with the same structure in both languages.
+- `assets/share.png`, the picture shown when the link is shared, is built from the site and its data by `tools/share-image/`. On the `redesign/space` branch, a Git hook rebuilds it when a commit adds a project or a system (`git config core.hooksPath tools/git-hooks`, once per clone).
 - Development notes, design documents and the unit and browser test suites live on the `redesign/space` branch, not on `main`.
 
 ## Technologies
