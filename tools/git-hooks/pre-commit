@@ -1,0 +1,7 @@
+#!/bin/sh
+# Regénère l'image d'aperçu du lien quand un commit change le titre, un système ou un projet.
+# Activation, une fois par clone : git config core.hooksPath tools/git-hooks
+set -e
+git diff --cached --quiet -- data && exit 0
+node tools/share-image/generate.mjs --if-stale
+git add assets/share.png tools/share-image/signature.txt

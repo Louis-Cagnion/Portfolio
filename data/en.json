@@ -1,7 +1,7 @@
 {
   "meta": {
     "lang": "en",
-    "title": "Louis Cagnion Portfolio",
+    "title": "Louis Cagnion, tech developer",
     "description": "Portfolio of Louis Cagnion, developer within the Tressol-Chabrier Group, trained at 42 Perpignan: journey, skills, projects and contact."
   },
   "ui": {
@@ -48,7 +48,7 @@
   "home": {
     "mission": "Mission: from the 42 piscine to artificial intelligence",
     "name": "Louis Cagnion",
-    "pitch": "Tech & Data Engineering Apprentice at Groupe Tressol-Chabrier, trained at 42 Perpignan. Starting from scratch in 2024, I develop applications, dashboards and data pipelines, from design to production.",
+    "pitch": "Apprentice Tech Developer at Groupe Tressol-Chabrier, trained at 42 Perpignan. Starting from scratch in 2024, I develop applications, dashboards and data pipelines, from design to production.",
     "ctas": { "projects": "See my projects", "contact": "Contact me" },
     "telemetry": {
       "title": "Telemetry",

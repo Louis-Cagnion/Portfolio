@@ -49,8 +49,23 @@ Restrictions et secours (interface web) :
 | Cas particuliers | Clavier seul et mouvement réduit | Ouvrir, changer de média et fermer au clavier ; préférence activée : aucun mouvement |
 | Secours | Média introuvable ou illisible | Renommer le fichier : « Image indisponible » ou « Vidéo indisponible », le reste de la fiche utilisable |
 
+### Aperçu du lien partagé (27/12/2026)
+
+- P1, balises : l'en-tête d'`index.html` porte le titre et la description de `data/fr.json` (`meta`), leurs copies `og:title`, `og:description` et `og:image:alt`, `og:type`, `og:url` et `link rel="canonical"` à l'adresse publiée, `og:image` en adresse absolue avec sa largeur et sa hauteur, et `twitter:card` en `summary_large_image`.
+- P2, image : `assets/share.png`, 1200 x 630, 5 Mo au plus : le nom et le métier (coupés au premier « , » de `meta.title`), « Formé à 42 Perpignan » et tous les systèmes de projets avec une planète par projet.
+- P3, image à jour : un commit qui change le titre, les systèmes ou les projets regénère l'image (hook `tools/git-hooks/pre-commit`, activé une fois par clone : `git config core.hooksPath tools/git-hooks`) ; `tools/share-image/signature.txt` dit de quelles données elle vient, et le test échoue quand elle est périmée.
+
+Restrictions et secours :
+
+| Famille | État attendu | Constat |
+|---|---|---|
+| Ne doit pas apparaître | Aucune image périmée après l'ajout d'un projet | Ajouter un projet à `data/fr.json` sans regénérer : `node --test tests/share.test.mjs` échoue |
+| Cas particuliers | Plus de systèmes qu'aujourd'hui : tous restent dans le cadre | Générer avec un système de plus : aucun astre rogné |
+| Secours | Chrome absent au moment du commit : commit refusé avec la cause | Générer avec `CHROME` vers un chemin absent : message qui le nomme, code non nul, image inchangée |
+
 ## Décisions de Louis
 
+- Aperçu du lien (Louis, 27/12/2026), maquettes rendues dans Chrome : image composée (nom, métier, systèmes de projets), qui s'actualise quand un projet ou un système s'ajoute ; titre « Louis Cagnion, développeur tech » (sans « apprenti », pour ne pas le changer avec l'ancienneté) ; l'accueil dit « Apprenti développeur tech » au lieu de « Alternant Ingénieur Tech & Data ».
 - Projets phares et illustrations (25/12/2026) : projet vedette sur ordinateur et trois panneaux sur téléphone ; agrandissement avec zoom à la molette et suite de médias ; les trois projets ci-dessus ; une section d'illustrations dans les fiches, qui montre les projets autant que possible, avec images et vidéos mélangées.
 - Contact en clair (25/12/2026), maquettes `docs/design/contact/` : variante A, une ligne discrète avec l'e-mail, LinkedIn, GitHub et Codewars ; le disque reste au premier rôle (cela remplace, pour cette ligne, l'option écartée le 08/10/2026). Là où le bouton du disque n'apparaît pas (bureau, grand téléphone couché), la ligne est sous le message, alignée à gauche avec lui ; là où il apparaît, elle est masquée : il dit déjà comment obtenir les contacts (26/12/2026).
 - Flèches entre fiches de projets (25/12/2026) : « ← » et « → » et compteur en tête de fiche, à gauche de la croix ; ouverte depuis la liste, la fiche parcourt tous les projets, sinon ceux du système ; en boucle (26/12/2026), touches ← et →.

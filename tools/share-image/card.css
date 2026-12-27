@@ -1,4 +1,4 @@
-/* Image d'aperçu du lien, 1200 x 630 : variantes a, b (captures) et c (composée). */
+/* Image d'aperçu du lien, 1200 x 630 : nom et métier à gauche, systèmes à droite. */
 html,
 body {
     width: 1200px;
@@ -14,53 +14,42 @@ iframe {
     top: 0;
     left: 0;
     width: 1200px;
-    height: 630px;
     border: 0;
     transform-origin: 0 0;
 }
 
-.who,
 #stars {
-    display: none;
-}
-
-.c #stars {
-    display: block;
-    width: 1200px;
     height: 630px;
 }
 
-.b iframe {
-    width: 960px;
-    height: 504px;
-    transform: scale(1.25);
-}
-
-.c #site {
-    width: 1200px;
+#site {
     height: 900px;
 }
 
-.c .who {
+.who {
     position: absolute;
     top: 50%;
     left: 72px;
-    display: block;
+    width: 460px;
     transform: translateY(-50%);
 }
 
-.c h1 {
+h1 {
     margin: 0 0 32px;
     font: 400 82px/1.08 var(--display);
 }
 
-.c .role {
+.role {
     margin: 0 0 20px;
     color: var(--accent);
     font: 600 40px/1.3 var(--sans);
 }
 
-.c .school {
+.role::first-letter {
+    text-transform: uppercase;
+}
+
+.school {
     margin: 0;
     color: var(--dim);
     font: 400 28px/1.4 var(--sans);
