@@ -17,7 +17,6 @@ Constats de l'évaluation du site publié (15/11/2026) : aucune image, 4 fiches 
 - Après correction de minitalk et pipex (séance globale ; rendu de minitalk à vérifier à l'école) : refaire leurs images pour montrer leur robustesse.
 - Illustrations par projet (consignes de Louis du 26/12/2026, règle de `docs/design/plan.md`) : minitalk, deux terminaux qui communiquent ; Codewars, arborescence par langage et sorties de plusieurs exercices de chacun (C et Python), le projet qui aura le plus d'images ; modules C++, même principe que les bibliothèques ; ft_linux : propositions à lui soumettre.
 - Suite validée par Louis (26/12/2026) : ft_linux, partir de l'archive compressée de la machine Linux, sur une copie ; Little Penguin 1, machine virtuelle présente, sur une copie.
-- Little Penguin 1 (demande de Louis du 26/12/2026, projet déjà rendu) : une fois ses illustrations validées, compresser le disque de la machine et vérifier que la version décompressée a la même signature que l'original (fichier `.sha1` posé à côté avant tout travail ; travailler sur une couche par-dessus, jamais sur l'original) ; ne supprimer l'original qu'à sa demande.
 
 ## Piscine
 
