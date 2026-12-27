@@ -1,7 +1,7 @@
 # Arbre : illustrations des fiches (feuilles validées 12/14, faites 14/14)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée par Louis, [!] bloquée
-Prochaine feuille prête : aucune ; reste le choix de l'accueil de Devpedia (actuel ou page entière à 1632 x 1020), puis la publication
+Prochaine feuille prête : aucune ; lot publié sur `main` le 27/12/2026, restent les images de minitalk et pipex après leurs corrections
 Moniteur : claude-sonnet-5-6, effort high (26/12/2026)
 Publication : une seule, quand le lot est complet (Louis, 26/12/2026 : « on ne publie pas a moitie »).
 Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les commandes longues locales tournent en tâche de fond ; un agent coupé ne se relance que sur ordre de Louis.
