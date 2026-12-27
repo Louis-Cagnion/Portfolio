@@ -5,13 +5,14 @@ isOpen() }. `options.onClose` (facultatif, sans argument) est appelé une fois �
 focus déjà rendu ; un `open` sans `onClose` l'efface. `options.quiet` de close (fermeture
 par Échap) rend le focus sans anneau de focus clavier.
 view = { category, title, tags, blocks: [{ type: 'text', html } | { type: 'list', items }],
-links: [{ intro, label, href }] }. Les `html` ne passent que par setRich. Balisage et
-styles : index.html, css/projects.css. Avec des `media`, la section « Illustrations »
-(ui/illustrations.js) précède le corps ; elle lit aussi `id`, `illustrations` et `viewer`.
+links: [{ intro, label, href }] }, `intro` sur le premier seulement. Les `html` ne passent
+que par setRich. Balisage et styles : index.html, css/projects.css. Avec des `media`, la
+section « Illustrations » (ui/illustrations.js) précède le corps ; elle lit aussi `id`,
+`illustrations` et `viewer`.
 `view.nav` (facultatif) = { previous, next, position, onStep(±1) } : flèches et compteur en
 tête, touches ← et → ; `onStep` rappelle `open` avec la vue voisine, en boucle.
 */
-import { setRich } from '../core/dom.js';
+import { linkAttributes, setRich } from '../core/dom.js';
 import { createIllustrations } from './illustrations.js';
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -37,19 +38,6 @@ function make(doc, tag, children = []) {
 }
 
 /**
- * @brief Écrit un texte riche, et protège ses liens https (rel="noopener").
- *
- * @param {HTMLElement} target élément à remplir
- * @param {string} html texte de data/*.json
- * @param {string} field chemin du champ (diagnostic de setRich)
- */
-function writeRich(target, html, field) {
-  setRich(target, html, field);
-  for (const anchor of target.querySelectorAll('a[href^="https:"]'))
-    anchor.rel = 'noopener';
-}
-
-/**
  * @brief Règle un lien de la fiche.
  *
  * @param {HTMLAnchorElement} anchor lien
@@ -57,13 +45,39 @@ function writeRich(target, html, field) {
  */
 function writeLink(anchor, link) {
   anchor.textContent = link.label;
-  anchor.href = link.href;
-  if (link.href.startsWith('https:')) anchor.rel = 'noopener';
-  else anchor.removeAttribute('rel');
+  // Le même lien sert à une autre fiche : rien de l'adresse précédente ne reste
+  for (const name of ['target', 'rel']) anchor.removeAttribute(name);
+  for (const [name, value] of Object.entries(linkAttributes(link.href)))
+    anchor.setAttribute(name, value);
 }
 
 /**
- * @brief Textes à rendre dans #sBody, dans l'ordre : un par paragraphe, item ou lien.
+ * @brief Paragraphe des liens : texte d'introduction, puis les liens séparés par une puce.
+ *
+ * @param {Document} doc document porteur
+ * @param {number} count nombre de liens
+ *
+ * @returns {HTMLElement[]} le paragraphe, liens et introduction vides ; rien sans lien
+ */
+function linkLine(doc, count) {
+  if (!count) return [];
+  const parts = [doc.createTextNode('')];
+  for (let i = 0; i < count; i++) {
+    if (i) {
+      const dot = make(doc, 'span', ['•']);
+      dot.setAttribute('aria-hidden', 'true');
+      // Espace insécable avant la puce : elle ne commence jamais une ligne
+      parts.push(doc.createTextNode('\u00A0'), dot, doc.createTextNode(' '));
+    }
+    const anchor = make(doc, 'a');
+    anchor.dataset.link = '';
+    parts.push(anchor);
+  }
+  return [make(doc, 'p', parts)];
+}
+
+/**
+ * @brief Textes à rendre dans #sBody, dans l'ordre : paragraphes, items, puis les liens.
  *
  * @param {object} view fiche
  *
@@ -182,12 +196,10 @@ export function initSheet(doc) {
     });
     const texts = [...parts.body.querySelectorAll('[data-rich]')];
     const rich = view.blocks.flatMap((b) => (b.type === 'list' ? b.items : [b.html]));
-    texts.forEach((node, i) => writeRich(node, rich[i], `fiche ${view.title}`));
+    texts.forEach((node, i) => setRich(node, rich[i], `fiche ${view.title}`));
     const anchors = [...parts.body.querySelectorAll('[data-link]')];
-    view.links.forEach((link, i) => {
-      anchors[i].previousSibling.textContent = `${link.intro} `;
-      writeLink(anchors[i], link);
-    });
+    view.links.forEach((link, i) => writeLink(anchors[i], link));
+    if (anchors.length) anchors[0].previousSibling.textContent = `${view.links[0].intro} `;
     nav.render(view.nav);
     state.title = view.title;
   };
@@ -200,12 +212,7 @@ export function initSheet(doc) {
     for (const node of nodes)
       for (const item of node.localName === 'ul' ? node.children : [node])
         item.dataset.rich = '';
-    const links = view.links.map(() => {
-      const anchor = make(doc, 'a');
-      anchor.dataset.link = '';
-      return make(doc, 'p', [doc.createTextNode(''), anchor]);
-    });
-    parts.body.replaceChildren(...nodes, ...links);
+    parts.body.replaceChildren(...nodes, ...linkLine(doc, view.links.length));
     state.shape = shapeOf(view);
   };
 

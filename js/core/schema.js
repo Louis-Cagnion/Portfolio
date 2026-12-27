@@ -107,6 +107,8 @@ const html = text();
 const label = text();
 const id = text();
 const link = record({ intro: label, label, href: text(HREF) });
+// Liens d'une fiche : une seule phrase, introduite par le premier
+const sheetLink = record({ intro: optional(label), label, href: text(HREF) });
 const image = { type: id, src: id, alt: label, label: optional(label), poster: optional(id) };
 const media = tagged({ image, video: image });
 const byLevel = record(Object.fromEntries(LEVELS.map((name) => [name, label])));
@@ -267,7 +269,7 @@ const LOCALE = record({
           text: { type: id, html },
           list: { type: id, items: list(html) },
         })),
-        links: optional(list(link, { empty: true })),
+        links: optional(list(sheetLink, { empty: true })),
         media: optional(list(media, { empty: true })),
       })),
     })),

@@ -62,6 +62,7 @@ const OPTIONAL_SHAPES = new Set([
   'projects.systems[].projects[].media',
   'projects.systems[].projects[].tags',
   'projects.systems[].projects[].links',
+  'projects.systems[].projects[].links[].intro', // sur le premier lien seulement
   'skills.groups[].items[].projects',
 ]);
 // Listes qui doivent contenir au moins un élément.

@@ -67,6 +67,8 @@ Restrictions et secours (interface web) :
   - aucune capture qui montre ce portfolio lui-même, même quand un projet le sert : le visiteur y voit une erreur (Louis, 26/12/2026).
 - Langue par défaut : français, choix du visiteur mémorisé.
 - Le lien Devpedia des compétences et les introductions des catégories de projets sont conservés.
+- Liens d'une fiche (Louis, 27/12/2026) : une seule phrase, l'introduction puis les liens qui existent (site, « sur GitHub », « sur LinkedIn ») séparés par « • ».
+- Tout lien vers un autre site s'ouvre dans un nouvel onglet (Louis, 27/12/2026) ; un `mailto:` reste sans cible.
 - Les contenus (textes proposés le 08/10/2026 d'après ses dépôts, dates, ouverture de « Je me présente », photo) ont été reportés dans `data/*.json` après validation de Louis.
 - `css/home.css` se charge par un `<link>` dans `index.html`, après `css/layout.css`, et non par une injection depuis `home.js` (10/10/2026).
 - Les modules de rubrique suivent la forme de `MOUNTS` (`mount(root)` qui rend `update(content)`), et chacun remplace dans `js/main.js` le montage minimal de sa rubrique (10/10/2026).

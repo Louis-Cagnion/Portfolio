@@ -3,6 +3,7 @@ https: ou mailto: ; tout le reste en texte, avec console.error qui nomme le cham
 import { ROOT } from './harness.js';
 import { test } from './runner.js';
 
+const NEW_TAB = { target: '_blank', rel: 'noopener' };
 const FIELD = 'projects.systems[1].projects[2].blocks[0].html';
 const ALLOWED_TAGS = new Set(['STRONG', 'EM', 'A']);
 
@@ -17,7 +18,10 @@ function leaks(el) {
     for (const attr of node.attributes) {
       const okHref = node.tagName === 'A' && attr.name === 'href' &&
         /^(https:|mailto:)/.test(attr.value);
-      if (!okHref) problems.push(`<${node.localName} ${attr.name}="${attr.value}"> rendu`);
+      const okTab = node.tagName === 'A' && NEW_TAB[attr.name] === attr.value &&
+        node.getAttribute('href')?.startsWith('https:');
+      if (!okHref && !okTab)
+        problems.push(`<${node.localName} ${attr.name}="${attr.value}"> rendu`);
     }
     if (node.tagName === 'A' && !node.hasAttribute('href'))
       problems.push('<a> sans href rendu');
@@ -132,6 +136,12 @@ export async function runRich() {
           problems.push(
             `href « ${link.getAttribute('href')} » au lieu de « ${expected.href} »`,
           );
+        // Un autre site s'ouvre dans un nouvel onglet ; un mailto: reste sans cible
+        for (const [name, value] of Object.entries(NEW_TAB)) {
+          const wanted = expected.href.startsWith('https:') ? value : null;
+          const found = link?.getAttribute(name);
+          if (link && found !== wanted) problems.push(`${name} « ${found} »`);
+        }
       }
       if (errors.length)
         problems.push(`console.error appelée à tort : ${errors[0].join(' ')}`);

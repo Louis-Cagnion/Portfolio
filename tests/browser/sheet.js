@@ -291,12 +291,12 @@ function renderedProblems(site, view) {
     }
     const block = anchor.closest('p, li');
     if (!block) problems.push(`lien « ${link.label} » hors d'un p ou d'un li`);
-    else if (!normalize(block.textContent).includes(normalize(link.intro)))
-      problems.push(`lien « ${link.label} » : intro « ${link.intro.slice(0, 40)} » absente`);
+    else if (!normalize(block.textContent).includes(normalize(view.links[0].intro)))
+      problems.push(`lien « ${link.label} » : hors de la phrase d'introduction`);
     if (normalize(anchor.textContent) !== normalize(link.label))
       problems.push(`lien href="${link.href}" : texte « ${anchor.textContent} »`);
-    if (/^https:/.test(link.href) && !/\bnoopener\b/.test(anchor.getAttribute('rel') ?? ''))
-      problems.push(`lien « ${link.label} » : rel sans noopener`);
+    if (/^https:/.test(link.href) && `${anchor.target} ${anchor.rel}` !== '_blank noopener')
+      problems.push(`lien « ${link.label} » : pas ouvert dans un nouvel onglet`);
   }
   return problems;
 }

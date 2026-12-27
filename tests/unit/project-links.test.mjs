@@ -1,6 +1,7 @@
 /*
 Liens des fiches projet (todo.md, « Accès rapide ») : site en ligne, dépôt public et
-publication LinkedIn, dans cet ordre, les mêmes en français et en anglais. Une fiche absente
+publication LinkedIn, dans cet ordre, les mêmes en français et en anglais, réunis en une
+phrase. Une fiche absente
 de la table n'a aucun lien. Les dépôts des projets d'école sont privés : jamais liés.
 Lancer : node --test (depuis la racine du dépôt).
 */
@@ -48,6 +49,15 @@ for (const lang of LANGS) {
         assert.deepEqual(hrefsOf(project), LINKS[project.id] ?? [], project.id);
       for (const id of Object.keys(LINKS))
         assert.ok(projects.some((p) => p.id === id), `fiche absente : ${id}`);
+    });
+
+    test('une seule phrase : l\'introduction est sur le premier lien seulement', () => {
+      for (const project of projectsOf(lang))
+        (project.links ?? []).forEach((link, i) => assert.equal(
+          Boolean(link.intro),
+          i === 0,
+          `${project.id}, lien ${i + 1}`,
+        ));
     });
 
     test('aucun dépôt privé n\'est lié', () => {
