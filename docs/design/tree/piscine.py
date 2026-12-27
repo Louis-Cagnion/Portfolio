@@ -18,6 +18,7 @@ from pathlib import Path
 # Pas de __pycache__ dans le dépôt pour les modules voisins.
 sys.dont_write_bytecode = True
 import born2beroot  # noqa: E402
+import highlight  # noqa: E402
 import render  # noqa: E402
 
 
@@ -81,24 +82,34 @@ DEMOS = {
 }
 SHOTS = [
     *(demo_shot(name, project) for name, project in DEMOS.items()),
+    # Fichier lu au-dessus, programme qui l'affiche au-dessous (demande de Louis).
     piscine_shot(
         'files',
         'program-structure/files',
-        'demo/notes.txt',
-        crumbs=[[]],
-        language='Plain Text',
-        paint=plain,
+        'C10/ex00/ft_display_file.c',
+        open=['demo'],
+        files=['demo/notes.txt', 'C10/ex00/ft_display_file.c'],
+        paints=[plain, highlight.highlight],
+        totals=[3, 43],
+        crumbs=[[], ['main(int, char **)']],
+        cursor=43,
+        font=19,
     ),
-    # BSQ (demande de Louis) : sa boucle principale à gauche, le carré trouvé à droite.
+    # BSQ (demande de Louis) : boucle principale à gauche, carte de départ puis carré trouvé
+    # à droite.
     piscine_shot(
         'bsq',
         'rushes/bsq',
         'BSQ_final/BSQ/srcs/bsq.c',
-        crumbs=[['loop_main(char *, int)']],
-        total=114,
+        crumbs=[['loop_main(char *, int)'], []],
+        files=['BSQ_final/BSQ/srcs/bsq.c', 'demo/plan.map'],
+        paints=[highlight.highlight, plain],
+        totals=[114, 13],
+        focus=0,
+        maximum=50,
         cursor=80,
         side=300,
-        panel='right',
+        panel='corner',
         font=18,
     ),
     piscine_shot(

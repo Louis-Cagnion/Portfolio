@@ -128,7 +128,7 @@ def monitoring_html():
                      for line in ide.read_code(shot['broadcast']).split('\n'))
     views = ''.join(f'<span class="view">{view}</span>'
                     for view in ('PROBLEMS', 'OUTPUT', 'DEBUG CONSOLE'))
-    column = ide.cursor_column(groups, shot['cursor'])
+    column = ide.cursor_column(groups[-1], shot['cursor'])
     return f"""<!doctype html>
 <html lang="en">
 <head>

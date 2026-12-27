@@ -2166,7 +2166,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/program-structure/files.webp",
-                "alt": "VS Code : un fichier texte relu par le programme d'affichage ; les résultats au terminal",
+                "alt": "VS Code : en haut le fichier à lire, au-dessous le main du programme qui l'affiche ; au terminal, le texte du fichier",
                 "label": "Lecture d'un fichier"
               }
             ]
@@ -2237,7 +2237,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/rushes/bsq.webp",
-                "alt": "VS Code : à gauche la boucle principale de BSQ ; à droite, au terminal, la carte avec son plus grand carré libre marqué de x",
+                "alt": "VS Code : à gauche la boucle principale de BSQ ; à droite, la carte de départ puis, au terminal, la même carte avec son plus grand carré libre marqué de x",
                 "label": "BSQ : le plus grand carré"
               },
               {

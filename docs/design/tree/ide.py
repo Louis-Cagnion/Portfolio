@@ -26,7 +26,11 @@ FONTS = ('https://fonts.googleapis.com/css2?'
 # rendu remplace par l'invite zsh.
 # `paint` : coloration d'un autre langage que ceux de highlight.py ;
 # `side` : largeur de l'explorateur en pixels, pour des noms longs (320 sinon).
-# `panel` : « right » place le terminal à droite de l'éditeur (sous lui sinon).
+# `panel` : « right » place le terminal à droite de l'éditeur, « corner » le place en bas
+# à droite, sous le second éditeur (sous les éditeurs sinon).
+# `files`, `paints`, `totals` : fichier, coloration et lignes de chaque éditeur quand ils
+# diffèrent ; `focus` : rang de l'éditeur actif (le dernier sinon) ; `maximum` : lignes
+# d'extrait admises (35 sinon).
 # `minimum` : lignes de code exigées, pour un fichier court (20 sinon).
 SHOTS = [
     {
@@ -365,7 +369,7 @@ def read_code(name):
     return text.rstrip('\n')
 
 
-def read_excerpt(name, minimum=20):
+def read_excerpt(name, minimum=20, maximum=35):
     """Éditeurs d'un extrait : listes de (numéro, est collante, ligne, solde replié)."""
     groups = []
     for block in read_code(name).split('\n---\n'):
@@ -377,8 +381,8 @@ def read_excerpt(name, minimum=20):
             group.append((int(number), bool(sticky), code, delta))
         groups.append(group)
     shown = sum(len(group) for group in groups)
-    if not minimum <= shown <= 35:
-        sys.exit(f'code/{name} : {shown} lignes de code, {minimum} à 35 attendues')
+    if not minimum <= shown <= maximum:
+        sys.exit(f'code/{name} : {shown} lignes de code, {minimum} à {maximum} attendues')
     return groups
 
 
@@ -521,27 +525,35 @@ def terminal(name, folder):
 </section>"""
 
 
-def cursor_column(groups, number):
+def cursor_column(group, number):
     """Colonne de la fin de la ligne du curseur, tabulations comptées sur quatre."""
-    source = next(source for row, _, source, _ in groups[-1] if row == number)
+    source = next(source for row, _, source, _ in group if row == number)
     return len(source.expandtabs(4)) + 1
 
 
 def page_html(shot, tree_rows, open_folders):
     """Page d'une image : la fenêtre entière de VS Code."""
-    groups = read_excerpt(shot['excerpt'], shot.get('minimum', 20))
+    groups = read_excerpt(shot['excerpt'], shot.get('minimum', 20), shot.get('maximum', 35))
     name = shot['file'].rsplit('/', 1)[-1]
+    focus = shot.get('focus', len(groups) - 1)
+    views = [
+        {**shot,
+         'file': shot.get('files', [shot['file']] * len(groups))[index],
+         'total': shot.get('totals', [shot['total']] * len(groups))[index],
+         'paint': shot.get('paints', [shot.get('paint', highlight)] * len(groups))[index]}
+        for index in range(len(groups))
+    ]
     menus = ''.join(f'<span class="menu">{menu}</span>'
                     for menu in 'File Edit Selection View Go Run Terminal Help'.split())
     tree = ''.join(tree_row(*row, shot, open_folders) for row in tree_rows)
     editors = ''.join(
-        editor(shot, rows, shot['crumbs'][index], index == len(groups) - 1)
+        editor(views[index], rows, shot['crumbs'][index], index == focus)
         for index, rows in enumerate(groups)
     )
     activity = outline(ACTIVITY['files'], 'active') + ''.join(
         outline(paths, key) for key, paths in ACTIVITY.items() if key != 'files')
     foot = ''.join(outline(paths, key) for key, paths in FOOT.items())
-    column = cursor_column(groups, shot['cursor'])
+    column = cursor_column(groups[focus], shot['cursor'])
     columns = f"grid-template-columns: 68px {shot.get('side', 320)}px 1fr"
     layout = 'split-view' if len(groups) > 1 else 'single'
     layout += f" panel-{shot.get('panel', 'bottom')}"
@@ -552,7 +564,7 @@ def page_html(shot, tree_rows, open_folders):
 <link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}">
 <link rel="stylesheet" href="{(HERE / 'ide.css').as_uri()}">
 </head>
-<body style="--font: {shot['font']}px; --first: {len(groups[0])}">
+<body style="--font: {shot['font']}px; --first: {len(groups[0])}; --second: {len(groups[-1])}">
 <div class="window {layout}" style="{columns}">
   <div class="title-bar"><i class="logo"></i>{menus}
     <span class="title">{escape(name)} - {escape(shot['repo'])} - Visual Studio Code</span>

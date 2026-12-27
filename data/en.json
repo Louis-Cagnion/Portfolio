@@ -2157,7 +2157,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/program-structure/files.webp",
-                "alt": "VS Code: a text file read back by the display program; results in the terminal",
+                "alt": "VS Code: the file to read on top, the main of the program that prints it below; in the terminal, the text of the file",
                 "label": "Reading a file"
               }
             ]
@@ -2228,7 +2228,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/rushes/bsq.webp",
-                "alt": "VS Code: on the left the BSQ main loop; on the right, in the terminal, the map with its largest free square marked with x",
+                "alt": "VS Code: the BSQ main loop on the left; on the right, the starting map then, in the terminal, the same map with its largest free square marked with x",
                 "label": "BSQ: the largest square"
               },
               {
