@@ -924,19 +924,19 @@
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia.webp",
-                "alt": "Accueil de Devpédia : les douze catégories à gauche, la présentation du site et un tableau « Par où commencer ? »",
+                "alt": "Accueil de Devpédia : recherche et catégories à gauche, présentation du site, accès rapide, puis les 12 catégories et leurs 490 chapitres",
                 "label": "L'accueil du site"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-chapter.webp",
-                "alt": "Chapitre « Qu'est-ce qu'un ordinateur exécute ? » : arborescence des chapitres à gauche, texte et exemple au centre, sommaire de la page à droite",
+                "alt": "Chapitre « Les pointeurs » : arborescence des chapitres à gauche, texte et code au centre, sommaire de la page à droite",
                 "label": "Un chapitre et son sommaire"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-graph.webp",
-                "alt": "Graphe des connaissances : la liste des 490 chapitres par catégorie et leurs points reliés, regroupés par couleur",
+                "alt": "Graphe des connaissances : les 490 chapitres reliés entre eux, regroupés par couleur selon leurs 12 catégories",
                 "label": "Le graphe des connaissances"
               }
             ]

@@ -39,3 +39,4 @@ Connexion instable (26/12/2026) : un commit poussé après chaque feuille ; les 
 - Images ajoutées en l'absence de Louis (sa consigne du 27/12/2026) : elles restent sur `redesign/space` jusqu'à sa validation.
 - L2 : la copie (`~/vm/ft_linux/work.qcow2`) porte le noyau renommé et la clé d'essai ; `./ssh.sh` s'y connecte, captures brutes dans `captures/`.
 - S1 : `docs/design/tree/piscine.py` rend les six images depuis `code/piscine_*.txt` ; les programmes de démonstration ne sont pas publiés. Les défauts relevés vont à la séance de correction, aucune image ne les montre.
+- 27/12/2026 : trois captures de Devpedia refaites sur le nouveau site publié (accueil, chapitre des pointeurs, graphe ; 1280 x 800 au facteur 1,5), à valider par Louis.

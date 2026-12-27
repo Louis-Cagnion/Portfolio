@@ -924,19 +924,19 @@
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia.webp",
-                "alt": "Devpedia home page: the twelve categories on the left, the introduction of the site and a \"Where to start?\" table",
+                "alt": "Devpedia home page: search and categories on the left, the site presentation, quick access, then the 12 categories and their 490 chapters",
                 "label": "The home page"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-chapter.webp",
-                "alt": "Chapter \"What does a computer execute?\": chapter tree on the left, text and example in the middle, page outline on the right",
+                "alt": "Chapter on pointers: the chapter tree on the left, text and code in the middle, the page outline on the right",
                 "label": "A chapter and its outline"
               },
               {
                 "type": "image",
                 "src": "assets/projects/devpedia/devpedia-graph.webp",
-                "alt": "Knowledge graph: the list of the 490 chapters by category and their linked dots, grouped by colour",
+                "alt": "Knowledge graph: the 490 chapters linked together, grouped by colour into their 12 categories",
                 "label": "The knowledge graph"
               }
             ]
