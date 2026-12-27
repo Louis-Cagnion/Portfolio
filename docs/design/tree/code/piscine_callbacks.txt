@@ -1,0 +1,25 @@
+1	/* Démonstration : passer une fonction à une autre fonction. */
+2	#include <stdio.h>
+3	
+4	int	*ft_map(int *tab, int length, int (*f)(int));
+5	int	ft_any(char **tab, int (*f)(char *));
+6	int	ft_count_if(char **tab, int length, int (*f)(char *));
+7	int	ft_is_sort(int *tab, int length, int (*f)(int, int));
+8	
+9	static int	twice(int value) { return (value * 2); }
+10	static int	starts_with_a(char *word) { return (word[0] == 'a'); }
+11	static int	compare(int a, int b) { return (a - b); }
+12	
+13	int	main(void)
+14	{
+15		int		values[] = {1, 2, 3, 4};
+16		char	*words[] = {"abeille", "chat", "ane", NULL};
+17		int		*doubled = ft_map(values, 4, twice);
+18	
+19		printf("doublés      : %d %d %d %d\n",
+20			doubled[0], doubled[1], doubled[2], doubled[3]);
+21		printf("un mot en a  : %d\n", ft_any(words, starts_with_a));
+22		printf("mots en a    : %d\n", ft_count_if(words, 3, starts_with_a));
+23		printf("déjà trié    : %d\n", ft_is_sort(values, 4, compare));
+24		return (0);
+25	}

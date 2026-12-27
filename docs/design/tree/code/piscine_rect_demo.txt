@@ -1,0 +1,12 @@
+$ cc demo/rect.c rushs/rush00/ex00/*.c && ./a.out
+ABBBBBBBC
+B       B
+B       B
+CBBBBBBBA
+
+ABBBC
+
+A
+B
+B
+C

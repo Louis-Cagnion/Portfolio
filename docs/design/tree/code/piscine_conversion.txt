@@ -1,0 +1,21 @@
+1	/* Démonstration : lire un entier écrit dans une base quelconque. */
+2	#include <stdio.h>
+3	
+4	int	ft_atoi(char *str);
+5	int	ft_atoi_base(char *str, char *base);
+6	
+7	static void	show(char *text, char *base)
+8	{
+9		printf("\"%s\" en base \"%s\" = %d\n", text, base, ft_atoi_base(text, base));
+10	}
+11	
+12	int	main(void)
+13	{
+14		printf("atoi(\"  --+-+1234ab\") = %d\n", ft_atoi("  --+-+1234ab"));
+15		printf("atoi(\"-2147483648\") = %d\n", ft_atoi("-2147483648"));
+16		show("101010", "01");
+17		show("  ---2a", "0123456789abcdef");
+18		show("52", "01234567");
+19		show("vn", "poneyvif");
+20		return (0);
+21	}

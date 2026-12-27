@@ -1,0 +1,5 @@
+$ cc demo/pointers.c C01/ex0[2347]/*.c && ./a.out
+swap(3, 8)        : a = 8, b = 3
+17 / 5            : quotient 3, reste 2
+42 / 8, sur place : a = 5, b = 2
+tableau inversé   : 6 5 4 3 2 1

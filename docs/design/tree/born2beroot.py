@@ -52,6 +52,7 @@ section { flex: auto; min-width: 0; }
 section + section { padding-left: 40px; border-left: 1px solid var(--accent-edge); }
 .line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.35em; }
 .command { color: var(--accent); font-weight: 700; }
+.comment { color: var(--dim); }
 """
 # Contrôle joué dans la page : polices chargées, aucune ligne hors de l'image, et le
 # texte descend assez bas (sinon la fiche demande la vue IDE).
@@ -168,6 +169,7 @@ def terminal_html(shot):
         lines = ''
         for line in ide.read_code(name).split('\n'):
             kind = ' command' if line.startswith('$ ') else ''
+            kind = ' comment' if line.startswith('$ # ') else kind
             lines += f'<div class="line{kind}">{escape(line)}</div>'
         columns += f'<section>{lines}</section>'
     return f"""<!doctype html>

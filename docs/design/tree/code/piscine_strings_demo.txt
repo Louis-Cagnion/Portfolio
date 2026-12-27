@@ -1,0 +1,7 @@
+$ cc demo/strings.c C02/ex0[079]/*.c C02/ex10/*.c C03/ex0[02]/*.c && ./a.out
+copie      : salut, comment tu vas ? quarante-deux mots+chiffres
+majuscules : SALUT, COMMENT TU VAS ? QUARANTE-DEUX MOTS+CHIFFRES
+capitales  : Salut, Comment Tu Vas ? Quarante-Deux Mots+Chiffres
+abc / abd  : -1
+strlcpy    : Piscine
+strcat     : Piscine !

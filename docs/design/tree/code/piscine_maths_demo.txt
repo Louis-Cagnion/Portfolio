@@ -1,0 +1,7 @@
+$ cc demo/maths.c C05/ex0[13457]/*.c && ./a.out
+10! = 3628800
+2 puissance 16 = 65536
+racine carrée de 144 = 12
+Fibonacci : 0 1 1 2 3 5 8 13 21 34 55 89 144
+Nombres premiers sous 60 : 2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59
+Le premier après 1000 : 1009

@@ -1,0 +1,4 @@
+$ cc C10/ex00/*.c -o display_file && ./display_file demo/notes.txt
+Une piscine de 42 commence par le terminal,
+puis le C, fonction apres fonction.
+On lit, on essaie, on se trompe, on recommence.

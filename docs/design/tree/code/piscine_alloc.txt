@@ -1,0 +1,27 @@
+1	/* Démonstration : allouer des chaînes et des tableaux. */
+2	#include <stdio.h>
+3	#include <stdlib.h>
+4	
+5	int		*ft_range(int min, int max);
+6	char	*ft_strjoin(int size, char **strs, char *sep);
+7	char	**ft_split(char *str, char *charset);
+8	
+9	int	main(void)
+10	{
+11		int		*range = ft_range(5, 12);
+12		char	*list[] = {"un", "deux", "trois"};
+13		char	*joined = ft_strjoin(3, list, ", ");
+14		char	**words = ft_split("  un, deux;trois  ,, quatre ", " ,;");
+15	
+16		printf("de 5 à 12 : ");
+17		for (int i = 0; i < 7; i++)
+18			printf("%d ", range[i]);
+19		printf("\nréunies  : %s\n", joined);
+20		printf("découpée : ");
+21		for (int i = 0; words[i]; i++)
+22			printf("[%s]", words[i]);
+23		printf("\n");
+24		free(range);
+25		free(joined);
+26		return (0);
+27	}

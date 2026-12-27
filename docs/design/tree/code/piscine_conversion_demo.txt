@@ -1,0 +1,7 @@
+$ cc demo/conversion.c C04/ex0[35]/*.c && ./a.out
+atoi("  --+-+1234ab") = -1234
+atoi("-2147483648") = -2147483648
+"101010" en base "01" = 42
+"  ---2a" en base "0123456789abcdef" = -42
+"52" en base "01234567" = 42
+"vn" en base "poneyvif" = 42

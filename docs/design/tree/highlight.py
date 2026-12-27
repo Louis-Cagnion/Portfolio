@@ -4,6 +4,10 @@ from html import escape
 
 TOKEN = re.compile(
     r'(?P<comment>/\*(?:.*?\*/|[^\n]*)|//[^\n]*)'
+    # Directive du préprocesseur (violet), puis fichier inclus entre chevrons (orange).
+    r'|(?P<directive>(?m:^)[ \t]*#[ \t]*(?:include|define|ifndef|ifdef|endif|if|else|elif'
+    r'|pragma|undef)\b)'
+    r'|(?P<header>(?<=include )<[^>\n]*>)'
     r'|(?P<string>"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|`(?:\\.|[^`\\])*`)'
     r'|(?P<digit>\b\d+\b)'
     r'|(?P<word>[A-Za-z_]\w*)'
@@ -21,6 +25,23 @@ STORAGE = frozenset(
 STD_TYPES = frozenset('std string ostringstream'.split())
 # Un nom suivi de « ( », ou une clé qui reçoit une fonction.
 CALLED = re.compile(r'\s*(\(|:\s*\()')
+
+
+# Dans une chaîne : marqueur de format (%d, %s) et séquence d'échappement (\n).
+IN_STRING = re.compile(
+    r'(?P<placeholder>%[-+#0]*\d*(?:\.\d+)?(?:hh|h|ll|l|z)?[diouxXfFeEgGcspn%])'
+    r'|(?P<escape>\\(?:x[0-9a-fA-F]+|[0-7]{1,3}|.))'
+)
+
+
+def string_html(text):
+    """HTML d'une chaîne, ses marqueurs de format et échappements colorés à part."""
+    parts, end = '', 0
+    for match in IN_STRING.finditer(text):
+        parts += escape(text[end:match.start()], quote=False)
+        kind, end = match.lastgroup, match.end()
+        parts += f'<i class="{kind}">{escape(match.group(), quote=False)}</i>'
+    return parts + escape(text[end:], quote=False)
 
 
 def word_class(word, rest):
@@ -54,7 +75,7 @@ def paint_tokens(source, token, classify):
             if index:
                 lines.append('')
             if piece:
-                piece = escape(piece, quote=False)
+                piece = string_html(piece) if kind == 'string' else escape(piece, quote=False)
                 lines[-1] += f'<b class="{kind}">{piece}</b>' if kind else piece
 
     for match in token.finditer(source):
@@ -62,6 +83,8 @@ def paint_tokens(source, token, classify):
         text, kind, end = match.group(), match.lastgroup, match.end()
         if kind == 'word':
             kind = classify(text, source[end:])
+        elif kind in ('directive', 'header'):
+            kind = {'directive': 'control', 'header': 'string'}[kind]
         elif kind == 'arrow':
             kind = 'storage'
         elif kind == 'bracket':

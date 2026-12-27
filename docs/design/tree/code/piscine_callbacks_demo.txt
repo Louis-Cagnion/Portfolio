@@ -1,0 +1,5 @@
+$ cc demo/callbacks.c C11/ex0[1-4]/*.c && ./a.out
+doublés      : 2 4 6 8
+un mot en a  : 1
+mots en a    : 2
+déjà trié    : 1

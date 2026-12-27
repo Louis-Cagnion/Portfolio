@@ -1,11 +1,21 @@
-$ sh demo/scripts.sh
---- scripts shell, sans leur extension
+$ # Quelques fichiers d'essai
+$ find . -type f | sort
+./backup.sh
+./README
+./scripts/deploy.sh
+./scripts/notes.txt
+./scripts/util/clean.sh
+$ # Les scripts shell trouvés, sans leur extension
+$ sh ../find_sh.sh
 backup
 clean
 deploy
---- fichiers et dossiers comptés
+$ # Le nombre de fichiers et de dossiers
+$ sh ../count_files.sh
 8
---- liste du dossier sur une ligne
+$ # Le contenu du dossier sur une ligne, les dossiers suivis d'un /
+$ sh ../midLS
 scripts/, backup.sh, README
---- addition de deux nombres en bases inventées
+$ # L'addition de deux nombres écrits dans des bases inventées
+$ FT_NBR1=\\\'\?\"\\\"\'\\ FT_NBR2=rcrdmddd sh ../add_chelou.sh
 Salut

@@ -58,6 +58,7 @@ Restrictions et secours (interface web) :
   - une fenêtre VS Code : explorateur du dépôt, fichier ouvert, vrai code recopié avec ses numéros de ligne ;
   - l'image montre la composante principale annoncée par la fiche, jamais un détail annexe (gestion mémoire, options) ;
   - un terminal intégré montre la sortie réelle du projet, jamais inventée ;
+  - une image par thème (Louis, 27/12/2026) : chaque image porte sur une seule chose (tri, conversion, mémoire...) ; plusieurs fonctions du thème, et l'éditeur montre le code qui produit chaque résultat du terminal ; couleurs de l'éditeur de Louis (« #include » violet, fichiers inclus orange) ;
   - remplissage (Louis, 27/12/2026) : un terminal plein cadre seulement si les commandes remplissent au moins les deux tiers de l'image, ou s'il n'y a pas de code à montrer (machine virtuelle) ; sinon la vue IDE, commandes dans son terminal intégré ; avec quelque chose de graphique à montrer, de petites fenêtres de terminal sur la vue graphique conviennent aussi (bureau de ft_linux). Contrôle : le rendu d'un terminal plein cadre échoue sous les deux tiers (`born2beroot.py`) ;
   - projet d'école : fragment seulement, le reste replié, jamais la solution d'un exercice ;
   - aucun login, e-mail, chemin ni nom de machine ; code d'un dépôt privé : accord de Louis d'abord.

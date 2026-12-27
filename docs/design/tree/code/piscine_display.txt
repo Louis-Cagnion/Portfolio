@@ -1,0 +1,18 @@
+1	/* Démonstration : les combinaisons de chiffres et l'affichage d'un entier. */
+2	#include <stdio.h>
+3	
+4	void	ft_print_combn(int n);
+5	void	ft_putnbr(int nb);
+6	
+7	int	main(void)
+8	{
+9		setbuf(stdout, NULL);
+10		printf("Combinaisons de 2 chiffres :\n");
+11		ft_print_combn(2);
+12		printf("\n\nCombinaisons de 8 chiffres :\n");
+13		ft_print_combn(8);
+14		printf("\n\nLe plus petit entier : ");
+15		ft_putnbr(-2147483648);
+16		printf("\n");
+17		return (0);
+18	}

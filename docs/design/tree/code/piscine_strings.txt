@@ -1,0 +1,25 @@
+1	/* Démonstration : copier, transformer, comparer et concaténer des chaînes. */
+2	#include <stdio.h>
+3	
+4	char			*ft_strcpy(char *dest, char *src);
+5	char			*ft_strupcase(char *str);
+6	char			*ft_strcapitalize(char *str);
+7	int				ft_strcmp(char *s1, char *s2);
+8	char			*ft_strcat(char *dest, char *src);
+9	unsigned int	ft_strlcpy(char *dest, char *src, unsigned int size);
+10	
+11	int	main(void)
+12	{
+13		char	text[64] = "salut, comment tu vas ? quarante-deux mots+chiffres";
+14		char	copy[64];
+15		char	small[8];
+16	
+17		printf("copie      : %s\n", ft_strcpy(copy, text));
+18		printf("majuscules : %s\n", ft_strupcase(copy));
+19		printf("capitales  : %s\n", ft_strcapitalize(text));
+20		printf("abc / abd  : %d\n", ft_strcmp("abc", "abd"));
+21		ft_strlcpy(small, "Piscine42", sizeof(small));
+22		printf("strlcpy    : %s\n", small);
+23		printf("strcat     : %s\n", ft_strcat(small, " !"));
+24		return (0);
+25	}

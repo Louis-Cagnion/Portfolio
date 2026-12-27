@@ -529,3 +529,39 @@ main {
     width: 19px;
     height: 19px;
 }
+
+/* Terminal à droite de l'éditeur : deux colonnes, les lignes longues reviennent à la ligne. */
+.panel-right main {
+    flex-direction: row;
+}
+
+.panel-right .panel {
+    width: 720px;
+    border-top: 0;
+    border-left: 1px solid #80808059;
+}
+
+.panel-right .group {
+    min-width: 0;
+}
+
+.panel-right .output {
+    white-space: pre-wrap;
+    padding-right: 24px;
+}
+
+.panel-right .output span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Dans une chaîne, couleurs « Dark Modern » : marqueur de format et échappement. */
+.placeholder {
+    color: #9cdcfe;
+    font-style: normal;
+}
+
+.escape {
+    color: #d7ba7d;
+    font-style: normal;
+}

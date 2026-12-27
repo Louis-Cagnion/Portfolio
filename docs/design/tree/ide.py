@@ -26,6 +26,7 @@ FONTS = ('https://fonts.googleapis.com/css2?'
 # rendu remplace par l'invite zsh.
 # `paint` : coloration d'un autre langage que ceux de highlight.py ;
 # `side` : largeur de l'explorateur en pixels, pour des noms longs (320 sinon).
+# `panel` : « right » place le terminal à droite de l'éditeur (sous lui sinon).
 # `minimum` : lignes de code exigées, pour un fichier court (20 sinon).
 SHOTS = [
     {
@@ -508,7 +509,7 @@ def terminal(name, folder):
             command = terminal_line(line[len(start):])
             rows.append(f'<span>{lead}<b class="prompt-command">{command}</b></span>')
         else:
-            rows.append(f'<span>{terminal_line(line)}</span>')
+            rows.append(f'<span>{terminal_line(line) or "&#8203;"}</span>')
     rows.append(f'<span>{waiting}</span><i class="block"></i>')
     lines = ''.join(f'<div class="output">{row}</div>' for row in rows)
     views = ''.join(f'<span class="view">{view}</span>'
@@ -542,6 +543,8 @@ def page_html(shot, tree_rows, open_folders):
     foot = ''.join(outline(paths, key) for key, paths in FOOT.items())
     column = cursor_column(groups, shot['cursor'])
     columns = f"grid-template-columns: 68px {shot.get('side', 320)}px 1fr"
+    layout = 'split-view' if len(groups) > 1 else 'single'
+    layout += f" panel-{shot.get('panel', 'bottom')}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -550,7 +553,7 @@ def page_html(shot, tree_rows, open_folders):
 <link rel="stylesheet" href="{(HERE / 'ide.css').as_uri()}">
 </head>
 <body style="--font: {shot['font']}px; --first: {len(groups[0])}">
-<div class="window {'split-view' if len(groups) > 1 else 'single'}" style="{columns}">
+<div class="window {layout}" style="{columns}">
   <div class="title-bar"><i class="logo"></i>{menus}
     <span class="title">{escape(name)} - {escape(shot['repo'])} - Visual Studio Code</span>
     <i class="controls">─&#8195;☐&#8195;✕</i></div>

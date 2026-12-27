@@ -1,5 +1,9 @@
-$ cc demo/memory.c C01/ex08/*.c C07/ex0[145]/*.c && ./a.out
--7 3 7 28 36
-5 6 7 8 9 10 11
-[un][deux][trois][quatre]
--2a en binaire : -101010
+$ cc demo/memory.c C02/ex1[12]/*.c && ./a.out
+Une chaîne :
+00007ffe3a69e940: 4c61 2070 6973 6369 6e65 2063 6f6d 6d65  La piscine comme
+00007ffe3a69e950: 6e63 6520 7061 7220 7772 6974 652e 0a09  nce par write...
+00007ffe3a69e960: 5075 6973 2076 6965 6e6e 656e 7420 6c65  Puis viennent le
+00007ffe3a69e970: 7320 706f 696e 7465 7572 732e            s pointeurs.
+
+Caractères non imprimables :
+La piscine commence par write.\0a\09Puis viennent les pointeurs.

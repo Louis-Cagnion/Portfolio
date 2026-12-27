@@ -1,0 +1,18 @@
+1	/* Démonstration : le rectangle du premier rush, à plusieurs tailles. */
+2	#include <unistd.h>
+3	
+4	int	rush(int x, int y);
+5	
+6	static void	show(int width, int height)
+7	{
+8		rush(width, height);
+9		write(1, "\n\n", 2);
+10	}
+11	
+12	int	main(void)
+13	{
+14		show(9, 4);
+15		show(5, 1);
+16		show(1, 4);
+17		return (0);
+18	}

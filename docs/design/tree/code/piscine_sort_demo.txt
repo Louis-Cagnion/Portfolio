@@ -1,0 +1,4 @@
+$ cc demo/sort.c C01/ex08/*.c C11/ex0[67]/*.c && ./a.out
+-7 0 3 7 28 36
+abeille chat renard zebre
+zebre renard chat abeille

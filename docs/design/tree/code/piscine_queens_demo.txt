@@ -1,0 +1,12 @@
+$ cc demo/queens.c C05/ex08/*.c && ./a.out | head -n 6
+Chaque chiffre donne la ligne de la dame d'une colonne :
+0257948136
+0258693147
+0258693174
+0286931475
+0358297146
+$ ./a.out | tail -n 4
+9741306825
+9741306852
+9742051863
+724 solutions

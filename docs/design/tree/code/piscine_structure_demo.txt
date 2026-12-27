@@ -1,5 +1,4 @@
-$ cc -IC08/ex01 -IC08/ex05 demo/structure.c C08/ex0[45]/*.c
-$ ./a.out piscine libft
+$ cc -IC08/ex01 -IC08/ex05 demo/structure.c C08/ex0[45]/*.c && ./a.out piscine libft
 I have an even number of arguments.
 piscine
 7
@@ -7,7 +6,3 @@ piscine
 libft
 5
 libft
-$ cc C10/ex00/*.c -o display && ./display demo/structure.c | head -n 3
-/* Démonstration : macros d'un en-tête et tableau de structures. */
-#include <stdio.h>
-#include "ft_boolean.h"

@@ -2034,8 +2034,8 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/terminal-scripts/ide.webp",
-                "alt": "VS Code : un script de démonstration lance les scripts shell de la Piscine sur une petite arborescence ; au terminal, les scripts trouvés, leur compte, la liste sur une ligne et « Salut »",
+                "src": "assets/projects/terminal-scripts/terminal.webp",
+                "alt": "Terminal : quatre scripts shell lancés sur quelques fichiers d'essai, chacun annoncé par une ligne : les scripts trouvés, leur nombre, le contenu du dossier sur une ligne, et l'addition de deux nombres en bases inventées, qui donne « Salut »",
                 "label": "Les premiers scripts shell"
               }
             ]
@@ -2065,9 +2065,27 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/c-foundations/ide.webp",
-                "alt": "VS Code : un programme de démonstration appelle les fonctions de conversion de base et d'affichage mémoire ; au terminal, les résultats, le relevé en hexadécimal et des arguments triés",
-                "label": "Conversions de base et mémoire"
+                "src": "assets/projects/c-foundations/display.webp",
+                "alt": "VS Code : les combinaisons de 2 et de 8 chiffres, puis le plus petit entier ; les résultats au terminal",
+                "label": "Affichage avec write"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/strings.webp",
+                "alt": "VS Code : copie, majuscules, capitales, comparaison et concaténation d'une chaîne ; les résultats au terminal",
+                "label": "Chaînes de caractères"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/conversion.webp",
+                "alt": "VS Code : des textes lus comme des entiers, dans les bases 2, 8, 16 et une base inventée ; les résultats au terminal",
+                "label": "Conversions de base"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/memory.webp",
+                "alt": "VS Code : une chaîne affichée octet par octet en hexadécimal, puis ses caractères non imprimables ; les résultats au terminal",
+                "label": "Affichage de la mémoire"
               }
             ]
           },
@@ -2094,9 +2112,27 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/memory-pointers/ide.webp",
-                "alt": "VS Code : un programme de démonstration trie un tableau, alloue une suite d'entiers, découpe une chaîne et convertit une base ; les résultats au terminal",
-                "label": "Tableaux, allocation et découpage"
+                "src": "assets/projects/memory-pointers/pointers.webp",
+                "alt": "VS Code : échange de deux valeurs, division avec reste et tableau inversé, par leurs adresses ; les résultats au terminal",
+                "label": "Pointeurs"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/sort.webp",
+                "alt": "VS Code : des entiers et des mots triés, puis retriés dans l'ordre inverse par une fonction passée en argument ; les résultats au terminal",
+                "label": "Tri"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/alloc.webp",
+                "alt": "VS Code : une suite d'entiers allouée, des mots réunis et une chaîne découpée ; les résultats au terminal",
+                "label": "Allocation dynamique"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/callbacks.webp",
+                "alt": "VS Code : des fonctions passées à d'autres fonctions pour transformer, compter et vérifier un tableau ; les résultats au terminal",
+                "label": "Pointeurs sur fonctions"
               }
             ]
           },
@@ -2123,9 +2159,15 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/program-structure/ide.webp",
-                "alt": "VS Code : un programme de démonstration emploie les macros d'un en-tête et affiche un tableau de structures ; au terminal, puis un fichier relu par le programme d'affichage",
-                "label": "En-têtes, structures et fichiers"
+                "src": "assets/projects/program-structure/structure.webp",
+                "alt": "VS Code : les macros d'un en-tête et un tableau de structures affiché ; les résultats au terminal",
+                "label": "En-têtes et structures"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/files.webp",
+                "alt": "VS Code : un fichier texte relu par le programme d'affichage ; les résultats au terminal",
+                "label": "Lecture d'un fichier"
               }
             ]
           },
@@ -2152,9 +2194,15 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/recursion-data/ide.webp",
-                "alt": "VS Code : un programme de démonstration appelle les fonctions du module C05 ; au terminal, les solutions des dix dames, leur total de 724, factorielle, puissance, Fibonacci et un nombre premier",
-                "label": "La récursivité et les mathématiques"
+                "src": "assets/projects/recursion-data/maths.webp",
+                "alt": "VS Code : factorielle, puissance, racine carrée, suite de Fibonacci et nombres premiers ; les résultats au terminal",
+                "label": "Récursivité et nombres"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/queens.webp",
+                "alt": "VS Code : les solutions du problème des dix dames et leur total, 724 ; les résultats au terminal",
+                "label": "Le problème des dix dames"
               }
             ]
           },
@@ -2182,15 +2230,21 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/rushes/skyscraper.webp",
-                "alt": "VS Code : le script de mesure du Skyscraper et, au terminal, une grille 7×7 résolue avec ses indices",
-                "label": "Skyscraper 7×7 résolu"
+                "src": "assets/projects/rushes/rect.webp",
+                "alt": "VS Code : des rectangles dessinés en caractères à trois tailles ; les résultats au terminal",
+                "label": "Rush00 : rectangles"
               },
               {
                 "type": "image",
                 "src": "assets/projects/rushes/bsq.webp",
-                "alt": "VS Code : une carte d'obstacles ouverte dans l'éditeur ; au terminal, le rectangle dessiné en caractères, puis le plus grand carré libre trouvé dans la carte",
-                "label": "Rectangle et plus grand carré libre"
+                "alt": "VS Code : à gauche la boucle principale de BSQ ; à droite, au terminal, la carte avec son plus grand carré libre marqué de x",
+                "label": "BSQ : le plus grand carré"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/skyscraper.webp",
+                "alt": "VS Code : une grille Skyscraper 7×7 résolue avec ses indices ; les résultats au terminal",
+                "label": "Skyscraper 7×7 résolu"
               }
             ]
           }

@@ -32,8 +32,13 @@ def piscine_shot(
     file,
     **shot,
 ):
-    """Réglages communs ; `name` désigne l'extrait et la transcription de code/."""
+    """
+    Réglages communs ; `name` désigne l'extrait et la transcription de code/. La police
+    est la plus grande qui fait tenir l'éditeur et le terminal dans la hauteur.
+    """
     total = len((render.HERE / f'code/piscine_{name}.txt').read_text('utf-8').splitlines())
+    output = render.HERE / f'code/piscine_{name}_demo.txt'
+    rows = len(output.read_text('utf-8').splitlines())
     return {
         'image': image,
         'list': 'piscine.txt',
@@ -43,77 +48,80 @@ def piscine_shot(
         'excerpt': f'piscine_{name}.txt',
         'terminal': f'piscine_{name}_demo.txt',
         'total': total,
-        'minimum': 7,
+        'minimum': 3,
         'cursor': total,
-        'crumbs': [[]],
+        'crumbs': [['main()']],
         'language': 'C',
         'indent': 'Tab Size: 4',
         'eol': 'LF',
-        'font': 20,
+        'font': min(22, int(940 / (1.36 * total + 1.3 * (rows + 1)))),
         **shot,
     }
 
 
+def demo_shot(name, project):
+    """Image d'un programme de démonstration du dossier demo."""
+    return piscine_shot(name, f'{project}/{name}', f'demo/{name}.c')
+
+
+# Une image par thème : nom de la démonstration -> fiche.
+DEMOS = {
+    'display': 'c-foundations',
+    'strings': 'c-foundations',
+    'conversion': 'c-foundations',
+    'memory': 'c-foundations',
+    'pointers': 'memory-pointers',
+    'sort': 'memory-pointers',
+    'alloc': 'memory-pointers',
+    'callbacks': 'memory-pointers',
+    'structure': 'program-structure',
+    'maths': 'recursion-data',
+    'queens': 'recursion-data',
+    'rect': 'rushes',
+}
 SHOTS = [
+    *(demo_shot(name, project) for name, project in DEMOS.items()),
     piscine_shot(
-        'scripts',
-        'terminal-scripts/ide',
-        'demo/scripts.sh',
-        language='Shell Script',
-        paint=born2beroot.shell_highlight,
+        'files',
+        'program-structure/files',
+        'demo/notes.txt',
+        crumbs=[[]],
+        language='Plain Text',
+        paint=plain,
     ),
+    # BSQ (demande de Louis) : sa boucle principale à gauche, le carré trouvé à droite.
     piscine_shot(
-        'foundations',
-        'c-foundations/ide',
-        'demo/foundations.c',
-        crumbs=[['main()']],
-        font=21,
-    ),
-    piscine_shot(
-        'memory',
-        'memory-pointers/ide',
-        'demo/memory.c',
-        crumbs=[['main()']],
-        font=21,
-    ),
-    piscine_shot(
-        'structure',
-        'program-structure/ide',
-        'demo/structure.c',
-        crumbs=[['main(int, char **)']],
-        font=19,
-    ),
-    piscine_shot(
-        'recursion',
-        'recursion-data/ide',
-        'demo/recursion.c',
-        crumbs=[['main()']],
-        font=20,
+        'bsq',
+        'rushes/bsq',
+        'BSQ_final/BSQ/srcs/bsq.c',
+        crumbs=[['loop_main(char *, int)']],
+        total=114,
+        cursor=80,
+        side=300,
+        panel='right',
+        font=18,
     ),
     piscine_shot(
         'skyscraper',
         'rushes/skyscraper',
         'rushs/rush01/ex00/speedtest.sh',
+        crumbs=[[]],
         language='Shell Script',
         paint=born2beroot.shell_highlight,
         open=['rushs', 'rushs/rush01', 'rushs/rush01/ex00'],
         cursor=2,
-        font=18,
-    ),
-    piscine_shot(
-        'bsq',
-        'rushes/bsq',
-        'demo/plan.map',
-        language='Plain Text',
-        paint=plain,
-        font=18,
     ),
 ]
+# Scripts shell : ils sont les réponses des exercices, aucun code à montrer ; un terminal
+# commenté remplit l'image.
+SCRIPTS = {'columns': ['piscine_scripts_demo.txt'], 'font': 34}
 
 
 def main():
     """Produit et contrôle les images des fiches."""
     with tempfile.TemporaryDirectory() as folder:
+        render.render(Path(folder), 'terminal-scripts/terminal',
+                      born2beroot.terminal_html(SCRIPTS))
         for shot in SHOTS:
             render.render_shot(Path(folder), shot)
 

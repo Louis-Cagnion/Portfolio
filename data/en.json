@@ -2025,8 +2025,8 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/terminal-scripts/ide.webp",
-                "alt": "VS Code: a demo script runs the Piscine shell scripts on a small tree; in the terminal, the scripts found, their count, the one-line listing and \"Salut\"",
+                "src": "assets/projects/terminal-scripts/terminal.webp",
+                "alt": "Terminal: four shell scripts run on a few sample files, each announced by one line: the scripts found, the file count, the folder listed on one line, and the sum of two numbers in made-up bases, which gives \"Salut\"",
                 "label": "The first shell scripts"
               }
             ]
@@ -2056,9 +2056,27 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/c-foundations/ide.webp",
-                "alt": "VS Code: a demo program calls the base conversion and memory display functions; in the terminal, the results, the hexadecimal dump and sorted arguments",
-                "label": "Base conversions and memory"
+                "src": "assets/projects/c-foundations/display.webp",
+                "alt": "VS Code: all combinations of 2 and of 8 digits, then the smallest integer; results in the terminal",
+                "label": "Display with write"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/strings.webp",
+                "alt": "VS Code: copy, upper case, capitalisation, comparison and concatenation of a string; results in the terminal",
+                "label": "Strings"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/conversion.webp",
+                "alt": "VS Code: texts read as integers, in bases 2, 8, 16 and a made-up base; results in the terminal",
+                "label": "Base conversions"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/memory.webp",
+                "alt": "VS Code: a string printed byte by byte in hexadecimal, then its non-printable characters; results in the terminal",
+                "label": "Memory display"
               }
             ]
           },
@@ -2085,9 +2103,27 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/memory-pointers/ide.webp",
-                "alt": "VS Code: a demo program sorts an array, allocates a range of integers, splits a string and converts a base; the results in the terminal",
-                "label": "Arrays, allocation and splitting"
+                "src": "assets/projects/memory-pointers/pointers.webp",
+                "alt": "VS Code: swapping two values, division with remainder and a reversed array, through their addresses; results in the terminal",
+                "label": "Pointers"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/sort.webp",
+                "alt": "VS Code: integers and words sorted, then sorted in reverse by a function passed as an argument; results in the terminal",
+                "label": "Sorting"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/alloc.webp",
+                "alt": "VS Code: an allocated range of integers, joined words and a split string; results in the terminal",
+                "label": "Dynamic allocation"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/callbacks.webp",
+                "alt": "VS Code: functions passed to other functions to transform, count and check an array; results in the terminal",
+                "label": "Function pointers"
               }
             ]
           },
@@ -2114,9 +2150,15 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/program-structure/ide.webp",
-                "alt": "VS Code: a demo program uses the macros of a header and prints an array of structures; in the terminal, then a file read back by the display program",
-                "label": "Headers, structures and files"
+                "src": "assets/projects/program-structure/structure.webp",
+                "alt": "VS Code: the macros of a header and a printed array of structures; results in the terminal",
+                "label": "Headers and structures"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/files.webp",
+                "alt": "VS Code: a text file read back by the display program; results in the terminal",
+                "label": "Reading a file"
               }
             ]
           },
@@ -2143,9 +2185,15 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/recursion-data/ide.webp",
-                "alt": "VS Code: a demo program calls the C05 module functions; in the terminal, the ten queens solutions, their total of 724, factorial, power, Fibonacci and a prime",
-                "label": "Recursion and mathematics"
+                "src": "assets/projects/recursion-data/maths.webp",
+                "alt": "VS Code: factorial, power, square root, Fibonacci sequence and prime numbers; results in the terminal",
+                "label": "Recursion and numbers"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/queens.webp",
+                "alt": "VS Code: the solutions of the ten queens puzzle and their total, 724; results in the terminal",
+                "label": "The ten queens puzzle"
               }
             ]
           },
@@ -2173,15 +2221,21 @@
             "media": [
               {
                 "type": "image",
-                "src": "assets/projects/rushes/skyscraper.webp",
-                "alt": "VS Code: the Skyscraper timing script and, in the terminal, a solved 7×7 grid with its clues",
-                "label": "A solved 7×7 Skyscraper"
+                "src": "assets/projects/rushes/rect.webp",
+                "alt": "VS Code: rectangles drawn with characters at three sizes; results in the terminal",
+                "label": "Rush00: rectangles"
               },
               {
                 "type": "image",
                 "src": "assets/projects/rushes/bsq.webp",
-                "alt": "VS Code: a map of obstacles open in the editor; in the terminal, the rectangle drawn with characters, then the largest free square found in the map",
-                "label": "Rectangle and largest free square"
+                "alt": "VS Code: on the left the BSQ main loop; on the right, in the terminal, the map with its largest free square marked with x",
+                "label": "BSQ: the largest square"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/skyscraper.webp",
+                "alt": "VS Code: a solved 7×7 Skyscraper grid with its clues; results in the terminal",
+                "label": "A solved 7×7 Skyscraper"
               }
             ]
           }

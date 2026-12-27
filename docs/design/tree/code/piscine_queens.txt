@@ -1,0 +1,15 @@
+1	/* Démonstration : placer dix dames sur un échiquier de 10 sur 10. */
+2	#include <stdio.h>
+3	
+4	int	ft_ten_queens_puzzle(void);
+5	
+6	int	main(void)
+7	{
+8		int	solutions;
+9	
+10		setbuf(stdout, NULL);
+11		printf("Chaque chiffre donne la ligne de la dame d'une colonne :\n");
+12		solutions = ft_ten_queens_puzzle();
+13		printf("%d solutions\n", solutions);
+14		return (0);
+15	}
