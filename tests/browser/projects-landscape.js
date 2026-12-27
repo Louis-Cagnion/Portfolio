@@ -25,6 +25,7 @@ import {
   plain,
   projectsData,
   rest,
+  sleep,
   sunOf,
 } from './projects-probe.js';
 import { test } from './runner.js';
@@ -36,6 +37,7 @@ const SIZES = [
   { width: 667, height: 375 },
 ];
 const PORTRAIT = { width: 390, height: 844 };
+const ROTATION_MS = 600; // recadrage observé après le changement de taille
 const PHONE_RATIO = 1.25; // hauteur du système zoomé en largeurs (hors Piscine)
 const LANDSCAPE_TILT = 0.62; // ry / rx des orbites zoomées en paysage, comme au bureau
 const PORTRAIT_TILT = 0.9; // ry / rx des orbites zoomées en portrait
@@ -202,8 +204,27 @@ async function runPortrait() {
   });
 }
 
-/** Joue les trois cas du paysage de Projets (hors du filtre `widths`). */
+/** Un système zoomé en portrait puis tourné en paysage reprend l'inclinaison du paysage. */
+async function runRotation() {
+  const ctx = { group: GROUP, section: 'projects', width: PORTRAIT.width, lang: 'fr' };
+  const name = 'portrait tourné en paysage pendant le zoom : orbites à 0,62';
+  await test(ctx, name, async () => {
+    const { site } = await openZoomed(PORTRAIT, 0);
+    try {
+      const [landscape] = SIZES;
+      site.frame.style.width = `${landscape.width}px`;
+      site.frame.style.height = `${landscape.height}px`;
+      await sleep(ROTATION_MS);
+      return tiltProblems(site, LANDSCAPE_TILT);
+    } finally {
+      site.close();
+    }
+  });
+}
+
+/** Joue les quatre cas du paysage de Projets (hors du filtre `widths`). */
 export async function runProjectsLandscape() {
+  await runRotation();
   for (const size of SIZES) {
     await runLandscape(size);
     await runLandscapeTilt(size);

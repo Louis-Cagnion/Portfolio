@@ -428,6 +428,7 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     if (run || !built || view.zoomedIndex < 0) return;
     const system = built.systems[view.zoomedIndex];
     if (state.phone) plan.style.height = `${zoomedHeight(system)}px`;
+    setTilt(system, focusTilt(state.phone)); // téléphone tourné : portrait ou paysage
     place(settled(system));
     renderAll();
   }).observe(plan);
