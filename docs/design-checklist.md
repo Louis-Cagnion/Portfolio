@@ -295,11 +295,12 @@ Tranchées le 08/10/2026 : le rendu de la maquette fait foi.
 - `--faint` (`#66739c`) et encre de `.engrave-text`, sous 4,5:1.
 - Cibles sous 44px de la maquette (`MOCKUP_SIZED` et zones SVG, disque à 320 px compris), hauteurs de barre de la maquette, 6px entre les puces.
 - Textes du parcours à 768 px (environ 9px et 7,7px).
+- Compétences sur téléphone, retour à la vue d'ensemble : la hauteur, la marge et le remplissage du panneau changent à chaque image pendant qu'il se replie (`.skills-layout.leaving .focus-panel`), au lieu de `transform` et `opacity` seuls.
 
 Ajouts appliqués (invisibles au repos) :
 
 - Focus : anneau de 2px en `:focus-visible` sur les éléments SVG, anneau sombre `#3b2507` du disque et trait du sillon focalisé, focus sur le h2 (`tabindex="-1"`) après un changement de rubrique, étoiles `.st-g` focalisables, éléments `.dim` sortis de la tabulation.
-- Fiche avec `inert` et boucle de focus ; `scroll-padding-bottom: 88px` et `--bar-h` mesuré.
+- Fiche avec `inert` et boucle de focus ; `scroll-padding-bottom: calc(40px + 3rem)` (88 px à la police par défaut) et `--bar-h` mesuré.
 - Mouvement réduit en `animation: none` et `transition: none`, ciel figé.
 - États `:active` et survol sous `@media (hover: hover)` ; bordures `--line` traitées comme décoratives.
 - Une boucle `requestAnimationFrame` par rubrique ; graisses 600 et 700 de la Mono chargées.
