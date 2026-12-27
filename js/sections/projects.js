@@ -380,7 +380,7 @@ export function mount(root) {
         ? planets[k + 1].nodes.g
         : null;
       const openIfActive = () => {
-        if (g.closest('.sys.on')) open(planet.id, g);
+        if (g.closest('.sys.on') && !zoom.entering()) open(planet.id, g);
       };
       g.addEventListener('click', openIfActive);
       onActivate(g, openIfActive);

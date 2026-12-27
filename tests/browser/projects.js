@@ -481,6 +481,47 @@ async function sunClickTests(site, ctx, text, systems) {
   });
 }
 
+const ENTRANCE_MOMENTS = [300, 600]; // ms après le clic sur le soleil : entrée en cours
+
+/** Pendant l'entrée du zoom, ni clic ni Entrée sur une planète n'ouvrent sa fiche. */
+async function entranceTests(site, ctx, text, systems) {
+  const system = systems[0];
+  for (const wait of ENTRANCE_MOMENTS) {
+    const name = `planète activée ${wait} ms après le soleil : aucune fiche avant l'arrivée`;
+    await test(ctx, name, async () => {
+      const sun = sunOf(site, text, system);
+      const planet = planetOf(site, system.projects[0]);
+      if (!sun || !planet) return ['soleil ou planète introuvable'];
+      await clickAtCentre(site, sun);
+      await sleep(wait);
+      planet.dispatchEvent(new site.win.MouseEvent('click', { bubbles: true }));
+      press(site, planet, 'Enter');
+      await sleep(SHEET_CHECK_MS);
+      const early = sheetOpen(site);
+      await rest(site);
+      const problems = early ? ['fiche ouverte pendant l\'entrée'] : [];
+      await backToRest(site);
+      return problems;
+    });
+  }
+  await test(ctx, 'planète activée après l\'entrée : sa fiche s\'ouvre', async () => {
+    const sun = sunOf(site, text, system);
+    const planet = planetOf(site, system.projects[0]);
+    if (!sun || !planet) return ['soleil ou planète introuvable'];
+    await zoomIn(site, sun, 'clic');
+    planet.focus();
+    press(site, planet, 'Enter');
+    let problems = [];
+    try {
+      await waitFor(() => sheetOpen(site), 2500, 'fiche ouverte');
+    } catch (error) {
+      problems = [error.message];
+    }
+    await backToRest(site);
+    return problems;
+  });
+}
+
 // ---------- Lancement ----------
 
 async function runSite(width, lang, datas, mainWidth) {
@@ -502,6 +543,7 @@ async function runSite(width, lang, datas, mainWidth) {
     await listTests(site, ctx, text, systems);
     await triggerTests(site, ctx, text, systems);
     await sunClickTests(site, ctx, text, systems);
+    if (width === mainWidth) await entranceTests(site, ctx, text, systems);
     await backFocusTests(site, ctx, text, systems);
     await runInert(site, ctx, text, systems);
     await raiseTests(site, ctx, text, systems);
