@@ -1,7 +1,7 @@
-# Arbre : Attractivité (chantier « Liens directs » : L1 à L3 faites, L4 en cours)
+# Arbre : Attractivité (chantier « Clarté de l'accueil » à découper)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : L4, reste le rendu à montrer à Louis puis la publication ; Louis a choisi le 27/12/2026 « Retour ferme » et `?lang=` dans les liens
+Prochaine feuille prête : aucune, maquettes de la clarté de l'accueil à découper
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -30,11 +30,11 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] M9 checker : suite complète, rendu et restrictions de `plan.md` ; dépend de M8 ; lot publié et validé par Louis le 27/12/2026
 - [x] Accès rapide (contact en clair, liens des dépôts et des publications LinkedIn)
 - [x] Partage : image composée tenue à jour par un hook (`tools/share-image/`), titre « développeur tech », publié sur `main` le 27/12/2026 et carte vérifiée avec « Post Inspector »
-- Liens directs vers une fiche et une constellation (`#projects/<id>`, `#skills/<id>`)
+- [x] Liens directs vers une fiche et une constellation (`#projects/<id>`, `#skills/<id>`)
   - [x] L1 tests rouges (Node et groupe navigateur `liens`) ; fait par : sonnet/high
   - [x] L2 adresse et historique, fiches de projet ; fait par : sonnet/high
   - [x] L3 constellations ; fait par : sonnet/high
-  - [~] L4 : relecture et suite complète faites (3144 réussis, 6 échecs niches connus) ; restent le rendu à montrer à Louis et la publication sur `main`
+  - [x] L4 : relecture, suite complète (3144 réussis, 6 échecs niches connus) et publication sur `main` le 27/12/2026 (`2814075`) ; Louis a choisi « Retour ferme » et `?lang=` dans les liens
 - Clarté de l'accueil
 
 ## Faits pour la suite
