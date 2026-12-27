@@ -1,7 +1,7 @@
 /* Corps de la fiche d'un projet (V1.F5, 18/10/2026). Le corps suit les blocs du projet et rien
 d'autre : son premier paragraphe est le premier bloc de texte (le résumé n'est pas affiché),
-ses paragraphes et puces (p et li de #sBody) sont les blocs dans l'ordre, suivis d'un
-paragraphe par lien, et aucun élément ne répète le précédent. Un cas par projet de
+ses paragraphes et puces (p et li de #sBody) sont les blocs dans l'ordre, suivis d'un seul
+paragraphe qui réunit les liens, et aucun élément ne répète le précédent. Un cas par projet de
 data/fr.json, ouvert par un clic sur son entrée de la liste, à 390 et 1280 px. */
 import { click, waitFor } from './harness.js';
 import {
@@ -39,7 +39,7 @@ function bodyProblems(site, project) {
   const lead = normalize(body.querySelector('p')?.textContent);
   if (head.type === 'text' && lead !== plain(head.html))
     problems.push(`premier paragraphe « ${lead.slice(0, SHOWN)} » au lieu du bloc`);
-  const expected = wanted.length + project.links.length;
+  const expected = wanted.length + Math.min(project.links.length, 1);
   if (texts.length !== expected)
     problems.push(`${texts.length} éléments au lieu de ${expected} (blocs et liens)`);
   const at = wanted.findIndex((text, i) => texts[i] !== text);

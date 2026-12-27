@@ -15,6 +15,10 @@ Constats de l'évaluation du site publié (15/11/2026) : aucune image, 4 fiches 
 
 - Demande de Louis du 27/12/2026 : à la place du post habituel, une vidéo générée par IA (comme le teaser d'essai du Portfolio) qui présente dans l'ordre : le Système, désormais disponible sur toutes les plateformes et plus seulement sur PC, et « en anglais » (le Système ou la vidéo : à préciser au script) ; les nouveautés du Portfolio ; la refonte graphique et la mise à jour de Devpedia. Étapes : (1) chercher comment marchent les vidéos virales de ce type et reproduire leur style de présentation ; (2) écrire le script avec Louis ; (3) générer la ou les vidéos ; (4) Louis poste la version retenue avec un court texte qui dit ce qu'elle présente et les hashtags.
 
+## Défaut en ligne
+
+- Fiches à plusieurs illustrations à 320 px : les vignettes font 54 x 34 px au lieu de 44 px de haut au moins (`.illus .thumbs`, `css/illustrations.css`, quatre colonnes) ; montrer le correctif à Louis dans Chrome avant `main`.
+
 ## Piscine
 
 - Holy graph de la piscine retrouvé par Louis (26/12/2026), avec les dépôts de rendu : s'en servir pour vérifier et compléter le système Piscine (`data/*.json`) ; usage précis à demander à Louis. Extraits de code : mise en valeur seulement, jamais la solution d'un exercice.
