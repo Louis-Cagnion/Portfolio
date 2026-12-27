@@ -1231,7 +1231,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/steps.webp",
+                "alt": "Schéma en huit étapes : disque et machine virtuelle, chaîne d'outils temporaire, système en chroot, configuration, noyau, GRUB, premier démarrage et interface graphique en bonus",
+                "label": "Les huit étapes de la construction"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/requirements.webp",
+                "alt": "Schéma des quatre partitions du disque et des exigences du sujet tenues : nom du noyau, emplacement des sources, nom de machine, SysV, udev et GRUB, accès à Internet et installation d'un paquet",
+                "label": "Ce que le sujet impose"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/grub.webp",
+                "alt": "Menu GRUB de la distribution, avec sa seule entrée « GNU/Linux, Linux 6.16.1-student »",
+                "label": "Le menu de démarrage"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/boot.webp",
+                "alt": "Messages de démarrage : init SysV monte les systèmes de fichiers, configure le réseau, lance SSH, puis affiche l'invite de connexion « student login »",
+                "label": "Le démarrage jusqu'à la connexion"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/proofs.webp",
+                "alt": "Terminal : version du noyau, partitions, contenu de /boot et de /usr/src, entrée GRUB, puis sed compilé et installé depuis ses sources et version d'OpenSSH",
+                "label": "Les preuves au terminal"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/desktop.webp",
+                "alt": "Bureau Fluxbox avec fond d'écran et deux terminaux : partitions et noyau dans l'un, OpenSSH, archives de sources et accès à Internet dans l'autre",
+                "label": "Le bureau Fluxbox, en bonus"
+              }
+            ]
           },
           {
             "id": "little_penguin_1",

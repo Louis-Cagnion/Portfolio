@@ -1,0 +1,21 @@
+$ tar -xf /sources/sed-4.9.tar.xz && cd sed-4.9
+$ ./configure --prefix=/usr | tail -n 4
+config.status: executing depfiles commands
+config.status: executing po-directories commands
+config.status: creating po/POTFILES
+config.status: creating po/Makefile
+$ make -j6 | grep 'sed/sed'
+  CC       sed/sed-compile.o
+  CC       sed/sed-debug.o
+  CC       sed/sed-execute.o
+  CC       sed/sed-mbcs.o
+  CC       sed/sed-regexp.o
+  CC       sed/sed-sed.o
+  CC       sed/sed-utils.o
+  CCLD     sed/sed
+$ make install | grep 'sed/sed'
+  /usr/bin/install -c sed/sed '/usr/bin'
+$ sed --version | head -n 1
+sed (GNU sed) 4.9
+$ ssh -V
+OpenSSH_10.0p2, OpenSSL 3.5.2 5 Aug 2025

@@ -1,0 +1,19 @@
+$ uname -r
+6.16.1-student
+$ hostname
+student
+$ lsblk
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0   60G  0 disk
+|-sda1   8:1    0    1G  0 part /boot
+|-sda2   8:2    0    4G  0 part [SWAP]
+|-sda3   8:3    0   30G  0 part /
+`-sda4   8:4    0   25G  0 part /usr/src
+sr0     11:0    1 1024M  0 rom
+$ ls /boot
+System.map-6.16.1  config-6.16.1  grub  lost+found  vmlinuz-6.16.1-student
+$ ls /usr/src
+kernel-6.16.1  lost+found
+$ grep -A1 menuentry /boot/grub/grub.cfg
+menuentry "GNU/Linux, Linux 6.16.1-student" {
+        linux   /vmlinuz-6.16.1-student root=/dev/sda3 ro net.ifnames=0

@@ -1228,7 +1228,44 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/steps.webp",
+                "alt": "Eight-step diagram: disk and virtual machine, temporary toolchain, system built in a chroot, configuration, kernel, GRUB, first boot and graphical interface as a bonus",
+                "label": "The eight build steps"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/requirements.webp",
+                "alt": "Diagram of the four disk partitions and of the subject requirements met: kernel name, source location, hostname, SysV, udev and GRUB, Internet access and package installation",
+                "label": "What the subject requires"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/grub.webp",
+                "alt": "GRUB menu of the distribution, with its single entry \"GNU/Linux, Linux 6.16.1-student\"",
+                "label": "The boot menu"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/boot.webp",
+                "alt": "Boot messages: SysV init mounts the file systems, sets up the network, starts SSH, then shows the \"student login\" prompt",
+                "label": "Booting up to the login prompt"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/proofs.webp",
+                "alt": "Terminal: kernel version, partitions, contents of /boot and /usr/src, GRUB entry, then sed built and installed from its sources and the OpenSSH version",
+                "label": "Proof in the terminal"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/ft_linux/desktop.webp",
+                "alt": "Fluxbox desktop with a wallpaper and two terminals: partitions and kernel in one, OpenSSH, source archives and Internet access in the other",
+                "label": "The Fluxbox desktop, as a bonus"
+              }
+            ]
           },
           {
             "id": "little_penguin_1",
