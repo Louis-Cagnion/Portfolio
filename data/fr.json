@@ -1488,7 +1488,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/push_swap/run.webp",
-                "alt": "Terminal : push_swap trie sept nombres, ses premières instructions (pb, rb, rra, pa) puis le checker qui répond « OK »",
+                "alt": "VS Code : l'en-tête de push_swap, avec la liste chaînée et les prototypes des mouvements ; au terminal, push_swap trie sept nombres (pb, rb, rra, pa), en 14 instructions, et le checker répond « OK »",
                 "label": "Un tri vérifié par le checker"
               }
             ]
@@ -2031,7 +2031,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/terminal-scripts/ide.webp",
+                "alt": "VS Code : un script de démonstration lance les scripts shell de la Piscine sur une petite arborescence ; au terminal, les scripts trouvés, leur compte, la liste sur une ligne et « Salut »",
+                "label": "Les premiers scripts shell"
+              }
+            ]
           },
           {
             "id": "c-foundations",
@@ -2055,7 +2062,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/ide.webp",
+                "alt": "VS Code : un programme de démonstration appelle les fonctions de conversion de base et d'affichage mémoire ; au terminal, les résultats, le relevé en hexadécimal et des arguments triés",
+                "label": "Conversions de base et mémoire"
+              }
+            ]
           },
           {
             "id": "memory-pointers",
@@ -2077,7 +2091,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/ide.webp",
+                "alt": "VS Code : un programme de démonstration trie un tableau, alloue une suite d'entiers, découpe une chaîne et convertit une base ; les résultats au terminal",
+                "label": "Tableaux, allocation et découpage"
+              }
+            ]
           },
           {
             "id": "program-structure",
@@ -2099,7 +2120,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/ide.webp",
+                "alt": "VS Code : un programme de démonstration emploie les macros d'un en-tête et affiche un tableau de structures ; au terminal, puis un fichier relu par le programme d'affichage",
+                "label": "En-têtes, structures et fichiers"
+              }
+            ]
           },
           {
             "id": "recursion-data",
@@ -2121,7 +2149,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/ide.webp",
+                "alt": "VS Code : un programme de démonstration appelle les fonctions du module C05 ; au terminal, les solutions des dix dames, leur total de 724, factorielle, puissance, Fibonacci et un nombre premier",
+                "label": "La récursivité et les mathématiques"
+              }
+            ]
           },
           {
             "id": "rushes",
@@ -2144,7 +2179,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/skyscraper.webp",
+                "alt": "VS Code : le script de mesure du Skyscraper et, au terminal, une grille 7×7 résolue avec ses indices",
+                "label": "Skyscraper 7×7 résolu"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/bsq.webp",
+                "alt": "VS Code : une carte d'obstacles ouverte dans l'éditeur ; au terminal, le rectangle dessiné en caractères, puis le plus grand carré libre trouvé dans la carte",
+                "label": "Rectangle et plus grand carré libre"
+              }
+            ]
           }
         ]
       }

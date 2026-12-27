@@ -1,0 +1,11 @@
+$ sh demo/scripts.sh
+--- scripts shell, sans leur extension
+backup
+clean
+deploy
+--- fichiers et dossiers comptés
+8
+--- liste du dossier sur une ligne
+scripts/, backup.sh, README
+--- addition de deux nombres en bases inventées
+Salut

@@ -1,0 +1,13 @@
+1	#!/bin/bash
+2	clues="${1:-0 0 5 3 0 2 0 4 5 2 3 0 0 0 5 0 0 0 0 2 2 0 0 0 4 5 0 0}"
+3	N="${2:-20}"
+4	total=0
+5	
+6	for i in $(seq 1 $N); do
+7	    t=$( (/usr/bin/time -p ./Skyscraper "$clues") 2>&1 | grep real | awk '{print $2}' )
+8	    echo "Run $i: $t s"
+9	    total=$(echo "$total + $t" | bc)
+10	done
+11	
+12	average=$(echo "scale=2; $total / $N" | bc)
+13	echo "Average time over $N runs: $average s"

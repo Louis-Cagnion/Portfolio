@@ -1,0 +1,7 @@
+$ ARG="7 2 9 1 5 8 3"
+$ ./push_swap $ARG | head -8 | paste -sd' '
+pb pb rb pb pb rra pa pa
+$ ./push_swap $ARG | wc -l
+14
+$ ./push_swap $ARG | ./checker $ARG
+OK

@@ -82,6 +82,8 @@ TERMINAL = {
     'name': 'proofs',
     'columns': ['ft_linux_system.txt', 'ft_linux_package.txt'],
     'font': 19,
+    # Machine virtuelle : aucun code à montrer.
+    'min_fill': 0,
 }
 # Captures d'écran de la machine, converties au format des images du site.
 SCREENS = ('grub', 'boot', 'desktop')

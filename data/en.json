@@ -1485,7 +1485,7 @@
               {
                 "type": "image",
                 "src": "assets/projects/push_swap/run.webp",
-                "alt": "Terminal: push_swap sorts seven numbers, its first instructions (pb, rb, rra, pa), then the checker answers \"OK\"",
+                "alt": "VS Code: the push_swap header, with the linked list and the move prototypes; in the terminal, push_swap sorts seven numbers (pb, rb, rra, pa) in 14 instructions and the checker answers \"OK\"",
                 "label": "A sort verified by the checker"
               }
             ]
@@ -2022,7 +2022,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/terminal-scripts/ide.webp",
+                "alt": "VS Code: a demo script runs the Piscine shell scripts on a small tree; in the terminal, the scripts found, their count, the one-line listing and \"Salut\"",
+                "label": "The first shell scripts"
+              }
+            ]
           },
           {
             "id": "c-foundations",
@@ -2046,7 +2053,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/c-foundations/ide.webp",
+                "alt": "VS Code: a demo program calls the base conversion and memory display functions; in the terminal, the results, the hexadecimal dump and sorted arguments",
+                "label": "Base conversions and memory"
+              }
+            ]
           },
           {
             "id": "memory-pointers",
@@ -2068,7 +2082,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/memory-pointers/ide.webp",
+                "alt": "VS Code: a demo program sorts an array, allocates a range of integers, splits a string and converts a base; the results in the terminal",
+                "label": "Arrays, allocation and splitting"
+              }
+            ]
           },
           {
             "id": "program-structure",
@@ -2090,7 +2111,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/program-structure/ide.webp",
+                "alt": "VS Code: a demo program uses the macros of a header and prints an array of structures; in the terminal, then a file read back by the display program",
+                "label": "Headers, structures and files"
+              }
+            ]
           },
           {
             "id": "recursion-data",
@@ -2112,7 +2140,14 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/recursion-data/ide.webp",
+                "alt": "VS Code: a demo program calls the C05 module functions; in the terminal, the ten queens solutions, their total of 724, factorial, power, Fibonacci and a prime",
+                "label": "Recursion and mathematics"
+              }
+            ]
           },
           {
             "id": "rushes",
@@ -2135,7 +2170,20 @@
               }
             ],
             "links": [],
-            "media": []
+            "media": [
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/skyscraper.webp",
+                "alt": "VS Code: the Skyscraper timing script and, in the terminal, a solved 7×7 grid with its clues",
+                "label": "A solved 7×7 Skyscraper"
+              },
+              {
+                "type": "image",
+                "src": "assets/projects/rushes/bsq.webp",
+                "alt": "VS Code: a map of obstacles open in the editor; in the terminal, the rectangle drawn with characters, then the largest free square found in the map",
+                "label": "Rectangle and largest free square"
+              }
+            ]
           }
         ]
       }

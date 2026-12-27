@@ -20,6 +20,8 @@ TERMINALS = [
         'name': 'minitalk/terminals',
         'columns': ['minitalk_server.txt', 'minitalk_client.txt'],
         'font': 38,
+        # À refaire en vue IDE après la correction de ses défauts (Louis).
+        'min_fill': 0,
     },
     {
         'name': 'pipex/shell',

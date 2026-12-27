@@ -1,0 +1,5 @@
+$ cc demo/memory.c C01/ex08/*.c C07/ex0[145]/*.c && ./a.out
+-7 3 7 28 36
+5 6 7 8 9 10 11
+[un][deux][trois][quatre]
+-2a en binaire : -101010

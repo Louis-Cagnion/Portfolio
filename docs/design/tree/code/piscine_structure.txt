@@ -1,0 +1,23 @@
+1	/* Démonstration : macros d'un en-tête et tableau de structures. */
+2	#include <stdio.h>
+3	#include "ft_boolean.h"
+4	#include "ft_stock_str.h"
+5	
+6	struct s_stock_str	*ft_strs_to_tab(int ac, char **av);
+7	void				ft_show_tab(struct s_stock_str *par);
+8	
+9	t_bool	ft_is_even(int nbr)
+10	{
+11		return (EVEN(nbr));
+12	}
+13	
+14	int	main(int argc, char **argv)
+15	{
+16		setbuf(stdout, NULL);
+17		if (ft_is_even(argc - 1) == TRUE)
+18			printf(EVEN_MSG);
+19		else
+20			printf(ODD_MSG);
+21		ft_show_tab(ft_strs_to_tab(argc - 1, argv + 1));
+22		return (0);
+23	}

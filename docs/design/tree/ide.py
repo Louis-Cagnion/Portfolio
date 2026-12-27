@@ -383,7 +383,7 @@ def read_excerpt(name, minimum=20):
 
 def icon(name):
     """Icône d'un fichier : les lettres colorées de son type."""
-    kind, letters = ICONS.get(name) or ICONS[Path(name).suffix]
+    kind, letters = ICONS.get(name) or ICONS.get(Path(name).suffix, ('purple', '≡'))
     return f'<i class="seti {kind}">{letters}</i>'
 
 

@@ -1,0 +1,9 @@
+$ cc demo/foundations.c C02/ex12/*.c C04/ex05/*.c && ./a.out
+101010 en base 2 : 42
+"  ---2a" en base 16 : -42
+00007ffc0dcb5840: 4c61 2070 6973 6369 6e65 2063 6f6d 6d65  La piscine comme
+00007ffc0dcb5850: 6e63 6520 7061 7220 7772 6974 652e       nce par write.
+$ cc C06/ex03/*.c -o sort_params && ./sort_params pomme banane cerise
+banane
+cerise
+pomme

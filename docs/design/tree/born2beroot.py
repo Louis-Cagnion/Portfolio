@@ -35,10 +35,13 @@ SHELL = re.compile(
     re.M,
 )
 INSIDE_STRING = re.compile(r'(\$\{?\w+\}?)')
-# Image en terminal : nom et transcriptions de code/, une par colonne.
+# Image en terminal : nom et transcriptions de code/, une par colonne ; `min_fill` : part
+# de la hauteur à remplir (2/3 sinon), 0 quand il n'y a aucun code à montrer.
 TERMINALS = [
-    {'name': 'partitions', 'columns': ['b2br_partitions.txt'], 'font': 26},
-    {'name': 'policies', 'columns': ['b2br_passwords.txt', 'b2br_sudo.txt'], 'font': 19},
+    {'name': 'partitions', 'columns': ['b2br_partitions.txt'], 'font': 26,
+     'min_fill': 0},
+    {'name': 'policies', 'columns': ['b2br_passwords.txt', 'b2br_sudo.txt'], 'font': 19,
+     'min_fill': 0},
 ]
 TERMINAL_CSS = """
 html, body { margin: 0; background: var(--void); }
@@ -50,7 +53,8 @@ section + section { padding-left: 40px; border-left: 1px solid var(--accent-edge
 .line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.35em; }
 .command { color: var(--accent); font-weight: 700; }
 """
-# Contrôle joué dans la page : polices chargées, aucune ligne hors de l'image.
+# Contrôle joué dans la page : polices chargées, aucune ligne hors de l'image, et le
+# texte descend assez bas (sinon la fiche demande la vue IDE).
 TERMINAL_CHECK = """
 const fonts = ['22px "Cascadia Mono"', 'bold 22px "Cascadia Mono"'];
 Promise.all(fonts.map((font) => document.fonts.load(font))).then((faces) => {
@@ -60,6 +64,10 @@ Promise.all(fonts.map((font) => document.fonts.load(font))).then((faces) => {
             return element.scrollWidth > element.clientWidth
                 || box.right > 1920 || box.bottom > 1200 - 16;
         }).map((element) => element.textContent);
+        const bottom = Math.max(...[...document.querySelectorAll('.line')]
+            .map((element) => element.getBoundingClientRect().bottom));
+        if (bottom < 1200 * Number(document.body.dataset.fill))
+            cut.push(`terminal rempli à ${Math.round(bottom / 12)} % de la hauteur`);
         const row = document.querySelector('.line').getBoundingClientRect().height;
         const font = faces.every((face) => face.length > 0);
         document.body.dataset.report = JSON.stringify({ font, cut, row });
@@ -170,7 +178,7 @@ def terminal_html(shot):
 <link rel="stylesheet" href="{TOKENS_CSS}">
 <style>{TERMINAL_CSS}</style>
 </head>
-<body style="--font: {shot['font']}px">
+<body data-fill="{shot.get('min_fill', 2 / 3)}" style="--font: {shot['font']}px">
 {columns}
 <script>{TERMINAL_CHECK}</script>
 </body>

@@ -7,6 +7,8 @@ tests/fixtures/piscine-modules.json ; ils se retrouvent, sans perdre un texte, d
     une espace, `tags` = tags d'origine sans doublon (ordre d'apparition), deux blocs :
     texte « Modules de ce groupe : » puis liste d'items « <titre du module> : <phrase> » ;
   - chaque phrase et chaque résumé d'origine se retrouve mot pour mot, une fois ;
+  - aucun lien ; au moins une image, dans assets/projects/<id> (Louis, 26/12/2026 : tous les
+    projets hors entreprise sont illustrés) ;
   - l'introduction du système dit que chaque planète regroupe des modules.
 Lancer : node --test (depuis la racine du dépôt).
 */
@@ -84,9 +86,13 @@ describe('Piscine regroupée par notion : fiche d\'un groupe de plusieurs module
         assert.deepEqual(project().tags, unique(modules.flatMap((m) => m.tags)));
       });
 
-      test(`${lang} ${group.id} : ni lien ni média`, () => {
+      test(`${lang} ${group.id} : aucun lien, des images rangées sous sa fiche`, () => {
         assert.deepEqual(project().links, []);
-        assert.deepEqual(project().media, []);
+        assert.ok(project().media.length, 'aucune image');
+        for (const item of project().media) {
+          assert.equal(item.type, 'image');
+          assert.ok(item.src.startsWith(`assets/projects/${group.id}/`), item.src);
+        }
       });
     }
   }

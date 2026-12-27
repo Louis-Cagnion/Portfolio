@@ -1,0 +1,23 @@
+1	/* Démonstration : la récursivité et les mathématiques du module C05. */
+2	#include <stdio.h>
+3	
+4	int	ft_iterative_factorial(int nb);
+5	int	ft_recursive_power(int nb, int power);
+6	int	ft_fibonacci(int index);
+7	int	ft_find_next_prime(int nb);
+8	int	ft_ten_queens_puzzle(void);
+9	
+10	int	main(void)
+11	{
+12		int	solutions;
+13	
+14		setbuf(stdout, NULL);
+15		solutions = ft_ten_queens_puzzle();
+16		printf("%d solutions des dix dames\n", solutions);
+17		printf("10! = %d\n", ft_iterative_factorial(10));
+18		printf("2 puissance 16 = %d\n", ft_recursive_power(2, 16));
+19		for (int i = 0; i <= 12; i++)
+20			printf("%d ", ft_fibonacci(i));
+21		printf("\npremier nombre premier après 1000 : %d\n", ft_find_next_prime(1000));
+22		return (0);
+23	}
