@@ -185,12 +185,6 @@ posée sur la page assombrie ; l'écran en haut, la légende et les commandes de
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lightbox .btn {
-    transition: none;
-  }
-}
-
 @keyframes lightbox-in {
   from {
     opacity: 0;

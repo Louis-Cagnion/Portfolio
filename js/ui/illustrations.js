@@ -33,12 +33,13 @@ function playMark() {
  * @param {object} item média
  * @param {object} texts textes `ui.viewer`
  * @param {string} alt texte de remplacement de l'image
+ * @param {string} [id] identifiant de l'image, ou de son message d'absence
  *
  * @returns {Node[]} nœuds à poser dans le bouton
  */
-function preview(item, texts, alt) {
+function preview(item, texts, alt, id) {
   return [
-    mediaImage(item, texts, { alt }),
+    mediaImage(item, texts, { alt, id }),
     item.type === 'video' ? playMark() : null,
   ].filter(Boolean);
 }
@@ -55,7 +56,10 @@ function preview(item, texts, alt) {
  */
 function build(win, { title, media, illustrations, viewer }, start, onChoose) {
   let current = start;
-  const shot = el('button', { type: 'button', class: 'shot' });
+  const shot = el(
+    'button',
+    { type: 'button', class: 'shot', 'aria-describedby': 'sIllusShot' },
+  );
   const legend = el('p', { class: 'legend', 'aria-live': 'polite' });
   const thumbs = media.length > 1
     ? media.map((item) => el(
@@ -75,7 +79,7 @@ function build(win, { title, media, illustrations, viewer }, start, onChoose) {
     const item = media[index];
     const label = labelOf(item);
     shot.replaceChildren(
-      ...preview(item, viewer, item.alt),
+      ...preview(item, viewer, item.alt, 'sIllusShot'),
       ...(item.type === 'video' ? [] : [zoomMark()]),
     );
     shot.setAttribute('aria-label', format(illustrations.zoom, { title: label }));

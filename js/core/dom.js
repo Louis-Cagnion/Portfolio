@@ -142,3 +142,17 @@ export function setRich(target, html, field) {
   if (problems.length)
     console.error(`setRich : HTML hors liste blanche dans ${field} : ${problems.join(' ; ')}`);
 }
+
+/**
+ * @brief Lie Entrée et Espace d'un nœud à une action (la touche n'y défile pas).
+ *
+ * @param {Element} node nœud focalisable
+ * @param {() => void} action rappel
+ */
+export function onActivate(node, action) {
+  node.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    action();
+  });
+}

@@ -71,6 +71,6 @@ export async function openRelated(id, button) {
     await warpGone();
     await openProject(id, button);
   } catch (error) {
-    console.error(`skills : projet lié « ${id} » non ouvert`, error);
+    console.error(`projet « ${id} » non ouvert`, error);
   }
 }

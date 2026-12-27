@@ -13,7 +13,8 @@ const ZOOM_PATH = 'M9.5 2H14v4.5M14 2 9.5 6.5M6.5 14H2V9.5M2 14l4.5-4.5';
  *
  * @param {{ type: string, src: string, poster?: string }} item média
  * @param {{ imageMissing: string, videoMissing: string }} texts textes `ui.viewer`
- * @param {Record<string, unknown>} attributes attributs de l'image (`alt` compris)
+ * @param {Record<string, unknown>} attributes attributs de l'image (`alt` compris) ; son
+ *   `id` passe au message, pour le bouton qui s'y réfère (aria-describedby)
  *
  * @returns {HTMLImageElement | null} img.whole ; null pour une vidéo sans image d'attente
  */
@@ -24,7 +25,7 @@ export function mediaImage({ type, src, poster }, texts, attributes) {
   const img = el('img', { ...attributes, class: 'whole', src: source });
   img.addEventListener('error', () => {
     const message = film ? texts.videoMissing : texts.imageMissing;
-    img.replaceWith(el('span', { class: 'missing' }, message));
+    img.replaceWith(el('span', { class: 'missing', id: attributes.id }, message));
   });
   return img;
 }

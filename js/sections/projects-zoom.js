@@ -9,7 +9,7 @@ demande aucune image, il avance dans `step(dt)` (progression cumulée des pas de
 Mouvement réduit : l'état final est posé sur-le-champ, sans image ni transition.
 
 Couture avec projects.js : `createZoom({ parts, state, renderAll, showSystem })` rend
-`{ enter, exit, step, toPlanet, release }` ; `state.view = { u, camera: { cx, w, cy, h },
+`{ enter, entering, exit, step, toPlanet, release }` ; `state.view = { u, camera: { cx, w, cy, h },
 zoomedIndex }` est tenu à jour (unité d'écran, caméra, système zoomé), `renderAll` replace
 les planètes. `exit({ quiet })` (Échap) rend le focus au soleil sans anneau, dès le début.
 */
@@ -128,8 +128,8 @@ function focusSun(sun, quiet) {
  * @param {object} context fermetures de `mount` : `parts` (nœuds fixes), `state` (`built`,
  *   `view`, `phone`), `renderAll` (replace les planètes), `showSystem` (en-tête et intro)
  *
- * @returns {object} commandes du zoom : `enter(index)`, `exit(options)`, `step(dt)`,
- *   `toPlanet(planet)` (Promise résolue à l'arrivée de la caméra) et `release()`
+ * @returns {object} commandes du zoom : `enter(index)`, `entering()`, `exit(options)`,
+ *   `step(dt)`, `toPlanet(planet)` (Promise résolue à l'arrivée de la caméra) et `release()`
  */
 export function createZoom({ parts, state, renderAll, showSystem }) {
   const { plan, layout, head } = parts;
@@ -379,6 +379,9 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
       start('release', system, planetsOf(system.index));
   };
 
+  /** Vrai pendant l'entrée d'un zoom : les planètes n'ouvrent pas encore leur fiche. */
+  const entering = () => run?.kind === 'in';
+
   /** Un pointeur sur le plan ou une planète focalisée au clavier arrête la rotation. */
   const held = () => hovered || plan.querySelector('.sys.on .planet:focus-visible') !== null;
 
@@ -425,9 +428,10 @@ export function createZoom({ parts, state, renderAll, showSystem }) {
     if (run || !built || view.zoomedIndex < 0) return;
     const system = built.systems[view.zoomedIndex];
     if (state.phone) plan.style.height = `${zoomedHeight(system)}px`;
+    setTilt(system, focusTilt(state.phone)); // téléphone tourné : portrait ou paysage
     place(settled(system));
     renderAll();
   }).observe(plan);
 
-  return { enter, exit, step, toPlanet, release };
+  return { enter, entering, exit, step, toPlanet, release };
 }

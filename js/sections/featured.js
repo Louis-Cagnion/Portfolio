@@ -33,18 +33,24 @@ function featuredOf(projects) {
  * @brief Premier média dans un bouton qui ouvre la suite en grand, avec son repère.
  *
  * @param {object[]} media médias du projet, au moins un
- * @param {string} title titre du projet sans balise
+ * @param {{ title: string, id: string }} shown titre sans balise et identifiant du projet
  * @param {object} texts textes { featured: home.featured, viewer: ui.viewer }
  *
  * @returns {HTMLButtonElement} button.zoom > img + span.zoom-mark ; l'image introuvable est
  *   remplacée par son message (ui/media-preview.js)
  */
-function zoomable(media, title, { featured, viewer }) {
+function zoomable(media, { title, id }, { featured, viewer }) {
   const [first] = media;
+  const shot = `featured-shot-${id}`;
   const button = el(
     'button',
-    { type: 'button', class: 'zoom', 'aria-label': format(featured.zoom, { title }) },
-    mediaImage(first, viewer, { ...SHOT_SIZE, alt: first.alt, loading: 'lazy' }),
+    {
+      type: 'button',
+      class: 'zoom',
+      'aria-label': format(featured.zoom, { title }),
+      'aria-describedby': shot,
+    },
+    mediaImage(first, viewer, { ...SHOT_SIZE, id: shot, alt: first.alt, loading: 'lazy' }),
     zoomMark(media.length),
   );
   button.addEventListener('click', () => {
@@ -68,7 +74,7 @@ function card(project, index, texts) {
   const titleId = `featured-${project.id}`;
   const media = project.media ?? [];
   const view = media.length
-    ? zoomable(media, title, texts)
+    ? zoomable(media, { title, id: project.id }, texts)
     : el('p', { class: 'soon' }, texts.featured.soon);
   const frame = el('div', { class: 'porthole' }, el('div', { class: 'glass' }, view));
   const heading = el('h3', { id: titleId }, title);

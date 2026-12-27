@@ -6,7 +6,7 @@ dans css/projects.css.
 Structure et mécanique de la maquette.
 */
 import { hideDetail, showDetail } from '../core/address.js';
-import { BREAKPOINTS, el, setRich, svg } from '../core/dom.js';
+import { BREAKPOINTS, el, onActivate, setRich, svg } from '../core/dom.js';
 import { format } from '../core/i18n.js';
 import { reduced, watchReduced } from '../core/motion.js';
 import { initSheet } from '../ui/sheet.js';
@@ -47,20 +47,6 @@ const projectsOf = (systems) => systems.flatMap((system) => system.projects);
 const idsOf = (systems) => systems
   .map((system) => [system.id, ...system.projects.map((project) => project.id)].join())
   .join('|');
-
-/**
- * @brief Lie Entrée et Espace d'un nœud à une action (la touche n'y défile pas).
- *
- * @param {Element} node nœud focalisable
- * @param {() => void} action fonction sans argument ni retour
- */
-function onActivate(node, action) {
-  node.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    action();
-  });
-}
 
 /**
  * @brief Éléments fixes de la rubrique, construits une fois et insérés d'un bloc.
@@ -380,7 +366,7 @@ export function mount(root) {
         ? planets[k + 1].nodes.g
         : null;
       const openIfActive = () => {
-        if (g.closest('.sys.on')) open(planet.id, g);
+        if (g.closest('.sys.on') && !zoom.entering()) open(planet.id, g);
       };
       g.addEventListener('click', openIfActive);
       onActivate(g, openIfActive);
@@ -388,10 +374,19 @@ export function mount(root) {
     });
   };
 
+  /** Rang du système dont le soleil ou une planète a le focus, -1 sinon. */
+  const focusedSystem = () => {
+    const { activeElement } = document;
+    const sun = state.built?.systems.find((system) => system.sun === activeElement);
+    const planet = state.built?.planets.find((each) => each.nodes.g === activeElement);
+    return sun?.index ?? planet?.systemIndex ?? -1;
+  };
+
   /** Construit le plan (nœuds neufs, zoom remis au repos) depuis les données affichées. */
   const build = () => {
     const { projects, view } = state;
     state.phone = narrow.matches;
+    const focused = focusedSystem();
     const built = buildSystems(projects.systems, projects, {
       phone: state.phone,
       width: parts.plan.clientWidth,
@@ -406,6 +401,8 @@ export function mount(root) {
     Object.assign(view, restView(built.width, built.unit));
     wire(built);
     fit();
+    // Les nœuds sont neufs : le focus clavier ne tombe pas sur la page
+    built.systems[focused]?.sun.focus({ preventScroll: true });
   };
 
   /** Refait les textes des systèmes, des planètes et de la liste sans toucher aux nœuds. */

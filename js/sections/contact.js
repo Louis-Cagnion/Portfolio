@@ -53,7 +53,7 @@ export function mount(root) {
   const title = el('h2', { tabindex: '-1' });
   const question = el('h3');
   const message = el('p');
-  const status = el('p', { class: 'rec-status', role: 'status' });
+  const status = el('p', { class: 'rec-status', id: 'recStatus', role: 'status' });
   const hint = el('button', { type: 'button', class: 'rec-hint' });
   let art = null;
   let lineLinks = []; // liens en clair, dans l'ordre des sillons
@@ -265,8 +265,9 @@ export function mount(root) {
     disc.addEventListener('keydown', () => {
       state.pointer = 'keyboard';
     });
-    disc.addEventListener('click', () => {
-      if (disc.classList.contains('locked')) openDisc();
+    disc.addEventListener('click', (event) => {
+      // Verrouillé, le pointeur n'atteint aucun sillon : un clic venu d'un lien est au clavier.
+      if (disc.classList.contains('locked') && !event.target.closest('a')) openDisc();
     });
     hint.addEventListener('click', () => (state.open ? closeDisc() : openDisc()));
     document.addEventListener('pointerdown', (event) => {
@@ -285,6 +286,7 @@ export function mount(root) {
         arrange();
         disc.classList.remove('open');
       }
+      if (state.armed >= 0) disarm(); // verrouillé, ce sillon ne se toucherait plus
       syncDisc();
     });
   };

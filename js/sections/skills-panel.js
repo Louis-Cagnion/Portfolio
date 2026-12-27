@@ -1,24 +1,16 @@
 /*
-Panneau de compétence de la rubrique Compétences : retour, titre de la constellation, une puce
-par étoile, fiche de l'étoile (nom, niveau, flèches, description, projets liés).
-Balisage et remplissage de la maquette ; styles dans css/skills.css (flèches, retour et titre
-dans css/panel.css).
+Panneau de compétence de Compétences : retour, titre de la constellation, puces des étoiles,
+fiche de l'étoile. Styles : css/skills.css et css/panel.css.
 
-Contrat :
-  createPanel(root, { onBack, onStar, onRelated }) -> { show, update }
-  show(index, texts)  affiche l'étoile de rang `index` de `texts.stars` (construit les puces
-                      si leur nombre change, sinon réécrit seulement les textes)
-  update(texts)       réécrit les textes sans rien reconstruire (bascule de langue) : le focus
-                      reste où il est
-  texts = { ui, title, stars } : `ui` est `skills` de data/*.json (back, chipsLabel, prev,
-  next, related, levels, levelNotes), `title` le titre de la constellation et `stars` les
-  étoiles DANS L'ORDRE DU PARCOURS : { name, level, description, projects: [{ id, title }] }.
-  La fiche écrit `description`, puis `ui.levelNotes[level]` (même phrase pour un niveau),
-  ou `levelNote` de l'étoile quand elle en a une propre.
-  onBack() : retour à la vue d'ensemble ; onStar(i) : puce ou flèche vers le rang `i` ;
-  onRelated(id, button) : projet lié, le module n'ouvre rien lui-même.
-Le DOM se construit une fois ; seul `#skill` est `aria-live`, avec ce qui change seulement.
-La classe `.traveling` (fondu pendant un saut) est posée par l'appelant sur `#skill`.
+createPanel(root, { onBack, onStar, onRelated }) -> { show(index, texts), update(texts) }
+  show affiche l'étoile de rang `index` (puces reconstruites si leur nombre change) ;
+  update réécrit les textes sans rien reconstruire (bascule de langue) : le focus reste.
+  texts = { ui, title, stars } : `skills` de data/*.json, titre de la constellation, étoiles
+  dans l'ordre du parcours { name, level, description, projects: [{ id, title }] } ; la fiche
+  écrit `description`, puis `levelNote` de l'étoile ou `ui.levelNotes[level]`.
+  onBack() : vue d'ensemble ; onStar(i) : rang visé ; onRelated(id, button) : projet lié.
+Le DOM se construit une fois ; seul `#skill` est `aria-live`. La classe `.traveling` (fondu
+pendant un saut) y est posée par l'appelant.
 */
 import { el, setRich } from '../core/dom.js';
 import { levelRank } from '../core/levels.js';
