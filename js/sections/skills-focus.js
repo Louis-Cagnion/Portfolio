@@ -11,6 +11,7 @@ Une seule boucle `requestAnimationFrame`, qui lit `performance.now()` à chaque 
 progression ne dépend jamais de l'argument du rappel (origine différente dans une iframe).
 */
 import { hideDetail, showDetail } from '../core/address.js';
+import { onActivate } from '../core/dom.js';
 import { LEVELS } from '../core/levels.js';
 import { ease, lerp, reduced, scrollBehavior, watchReduced } from '../core/motion.js';
 import { initSheet } from '../ui/sheet.js';
@@ -40,20 +41,6 @@ const ENTER_MS = 1000;
 const DIVE_MS = 950;
 const JUMP_MS = 1400;
 const EXIT_MS = 1200;
-
-/**
- * @brief Lie Entrée et Espace d'un nœud à une action (la touche n'y défile pas).
- *
- * @param {Element} node nœud focalisable
- * @param {() => void} action rappel
- */
-export function onActivate(node, action) {
-  node.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    action();
-  });
-}
 
 /**
  * @brief Fixe la hauteur du plan en pixels, animée par la transition de css/skills.css.
@@ -261,6 +248,8 @@ export function createFocus({ root, parts, state, camera, onRelated, limit }) {
       node.setAttribute('tabindex', on ? '-1' : '0');
       if (on && mine) node.removeAttribute('role');
       else node.setAttribute('role', 'button');
+      if (on && !mine) node.setAttribute('aria-hidden', 'true'); // effacée : non annoncée
+      else node.removeAttribute('aria-hidden');
     });
   };
 

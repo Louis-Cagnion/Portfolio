@@ -89,6 +89,7 @@ async function deployCases(kit) {
         need(problems, style.pointerEvents === 'none', `${label} : pointeur actif`);
         const hit = order.filter((el) => group.contains(el));
         need(problems, !hit.length, `${label} : ${hit.length} élément(s) tabulable(s)`);
+        need(problems, group.getAttribute('aria-hidden') === 'true', `${label} : annoncée`);
       });
       return problems.slice(0, 8);
     });

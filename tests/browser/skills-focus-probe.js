@@ -446,6 +446,8 @@ export function restProblems(kit, k, before) {
   const left = site.doc.querySelectorAll('#constSvg :is(.sel, .dim, .cur, .walk)').length;
   need(problems, !left, `${left} élément(s) encore .sel, .dim, .cur ou .walk`);
   need(problems, found.panel.inert, '.focus-panel pas inert');
+  const muted = site.doc.querySelectorAll('#constSvg .group[aria-hidden]').length;
+  need(problems, !muted, `${muted} constellation(s) encore aria-hidden au repos`);
   need(problems, !textOf(found.panel), '.focus-panel non vide au repos');
   groupEls(site).forEach((group, i) => {
     need(problems, group.getAttribute('role') === 'button', `constellation ${i} sans role`);

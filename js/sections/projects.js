@@ -6,7 +6,7 @@ dans css/projects.css.
 Structure et mécanique de la maquette.
 */
 import { hideDetail, showDetail } from '../core/address.js';
-import { BREAKPOINTS, el, setRich, svg } from '../core/dom.js';
+import { BREAKPOINTS, el, onActivate, setRich, svg } from '../core/dom.js';
 import { format } from '../core/i18n.js';
 import { reduced, watchReduced } from '../core/motion.js';
 import { initSheet } from '../ui/sheet.js';
@@ -47,20 +47,6 @@ const projectsOf = (systems) => systems.flatMap((system) => system.projects);
 const idsOf = (systems) => systems
   .map((system) => [system.id, ...system.projects.map((project) => project.id)].join())
   .join('|');
-
-/**
- * @brief Lie Entrée et Espace d'un nœud à une action (la touche n'y défile pas).
- *
- * @param {Element} node nœud focalisable
- * @param {() => void} action fonction sans argument ni retour
- */
-function onActivate(node, action) {
-  node.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    action();
-  });
-}
 
 /**
  * @brief Éléments fixes de la rubrique, construits une fois et insérés d'un bloc.

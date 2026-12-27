@@ -12,13 +12,13 @@ Le déploiement d'une constellation, la plongée sur un astre et le panneau de c
 dans skills-focus.js (caméra, séquences) et skills-panel.js (panneau).
 Structure et mécanique de la maquette (HTML et construction).
 */
-import { BREAKPOINTS, el, svg } from '../core/dom.js';
+import { BREAKPOINTS, el, onActivate, svg } from '../core/dom.js';
 import { format } from '../core/i18n.js';
 import { LEVELS_DESCENDING, levelRank } from '../core/levels.js';
 import { makeCamera } from '../core/motion.js';
 import { fitHeight, screenBounds } from '../core/viewport.js';
 import { bodyIcon } from './skills-art.js';
-import { createFocus, onActivate } from './skills-focus.js';
+import { createFocus } from './skills-focus.js';
 import { gridOf, overviewCamera } from './skills-layout.js';
 import { openRelated } from './skills-related.js';
 import { buildOverview, placeLabels, reflow, retext } from './skills-scene.js';
