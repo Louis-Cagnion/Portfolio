@@ -794,7 +794,17 @@
                 "html": "Et oui, ça compte. Sa refonte spatiale a été réalisée avec Claude Code et des skills de design, que j'utilise pour produire des rendus graphiques modernes."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "Vous pouvez en savoir plus",
+                "label": "sur GitHub",
+                "href": "https://github.com/Louis-Cagnion/Portfolio"
+              },
+              {
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7531099938332614656/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -830,8 +840,12 @@
             "links": [
               {
                 "intro": "Vous pouvez y jeter un œil",
-                "label": "ici",
+                "label": "sur GitHub",
                 "href": "https://github.com/Louis-Cagnion/Chatbot"
+              },
+              {
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7451267704898043904/"
               }
             ],
             "media": [
@@ -871,6 +885,14 @@
                 "intro": "Vous pouvez retrouver ce projet gratuitement en ligne via",
                 "label": "ce lien",
                 "href": "https://louis-cagnion.github.io/Heartopia_map_tracking/"
+              },
+              {
+                "label": "sur GitHub",
+                "href": "https://github.com/Louis-Cagnion/Heartopia_map_tracking"
+              },
+              {
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7461880309450444800/"
               }
             ],
             "media": [
@@ -918,6 +940,14 @@
                 "intro": "Vous pouvez consulter le site",
                 "label": "ici",
                 "href": "https://louis-cagnion.github.io/Devpedia/"
+              },
+              {
+                "label": "sur GitHub",
+                "href": "https://github.com/Louis-Cagnion/Devpedia"
+              },
+              {
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7488832742684770304/"
               }
             ],
             "media": [
@@ -952,7 +982,17 @@
                 "html": "Mes solutions aux exercices de Codewars, en C et en Python. La plus difficile est un Skyscraper de niveau Kyu 1, le plus haut du site, que j'ai fini par résoudre en 0,5 s sur une grille 6×6, puis en 0,01 s en 7×7 après avoir élagué les possibilités dès les indices. On y trouve aussi un interpréteur d'assembleur écrit en C et la série RoboScript, un petit langage à interpréter en Python."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "Vous pouvez en savoir plus",
+                "label": "sur GitHub",
+                "href": "https://github.com/Louis-Cagnion/Codewars"
+              },
+              {
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7507201253605572608/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1106,7 +1146,13 @@
                 "html": "Ma boîte à expériences, où je m'autorise tout, surtout la manière la plus compliquée : trois variantes de printf recodées de zéro (fprintf, sprintf, asprintf), un système solaire modélisé en C++ orienté objet qui classe les planètes par masse, diamètre, température ou gravité, et quelques utilitaires du quotidien, comme un convertisseur de couleurs RGB vers Pantone ou un suivi de séances de sport."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "Vous pouvez en savoir plus",
+                "label": "sur GitHub",
+                "href": "https://github.com/Louis-Cagnion/Creativity-box"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1138,7 +1184,13 @@
                 ]
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "Vous pouvez en savoir plus",
+                "label": "sur GitHub",
+                "href": "https://github.com/Louis-Cagnion/Games"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1183,7 +1235,13 @@
                 ]
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "Vous pouvez en savoir plus",
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7531086873532878849/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1230,7 +1288,13 @@
                 "html": "Le disque est trop gros pour être publié : seule sa somme de contrôle est rendue. Claude Code a préparé les blocs de commandes et les tests de vérification, que j'ai lancés dans la machine. Cette distribution m'a ensuite servi de machine pour le projet Little Penguin 1."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "Vous pouvez en savoir plus",
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7531090657365372929/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1301,7 +1365,13 @@
                 ]
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "Vous pouvez en savoir plus",
+                "label": "sur LinkedIn",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7534674166751342593/"
+              }
+            ],
             "media": [
               {
                 "type": "image",

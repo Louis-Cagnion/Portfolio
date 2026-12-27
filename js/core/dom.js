@@ -21,6 +21,18 @@ const MAX_REPORTED = 5; // fautes citées par console.error, les suivantes sont 
 const EXCERPT_LENGTH = 40;
 
 /**
+ * @brief Attributs d'un lien : vers un autre site (https:), il s'ouvre dans un nouvel onglet,
+ *   le visiteur garde le portfolio.
+ *
+ * @param {string} href adresse
+ *
+ * @returns {Record<string, string>} href, avec target et rel pour un autre site
+ */
+export const linkAttributes = (href) => (
+  href.startsWith('https:') ? { href, target: '_blank', rel: 'noopener' } : { href }
+);
+
+/**
  * @brief Remplit `node` : attributs (null ou false omis, true vide) puis enfants.
  *
  * @param {Element} node élément à remplir
@@ -70,8 +82,9 @@ export function svg(tag, attrs = {}, ...children) {
  * @brief Remplace le contenu de `target` par un texte riche limité à une liste blanche.
  *
  * Seules <strong>, <em> et <a href> en https: ou mailto: (sans autre attribut) deviennent des
- * éléments ; toute autre balise reste du texte visible et une seule console.error nomme
- * `field`. Une balise ouverte et jamais fermée englobe la fin du texte.
+ * éléments (un lien https: s'ouvre dans un nouvel onglet) ; toute autre balise reste du texte
+ * visible et une seule console.error nomme `field`. Une balise ouverte et jamais fermée
+ * englobe la fin du texte.
  *
  * @param {Element} target élément à remplir
  * @param {string} html texte de data/*.json
@@ -105,7 +118,7 @@ export function setRich(target, html, field) {
     const closing = opening ? null : CLOSE_TAG.exec(source);
     if (opening) {
       flush();
-      const node = opening[1] ? el(opening[1]) : el('a', { href: opening[2] });
+      const node = opening[1] ? el(opening[1]) : el('a', linkAttributes(opening[2]));
       parent.append(node);
       open.push(node);
       parent = node;

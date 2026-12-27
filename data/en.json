@@ -794,7 +794,17 @@
                 "html": "Yes, this counts. Its space-themed redesign was built with Claude Code and design skills, which I use to produce modern graphical renderings."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "You can find out more",
+                "label": "on GitHub",
+                "href": "https://github.com/Louis-Cagnion/Portfolio"
+              },
+              {
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7531099938332614656/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -830,8 +840,12 @@
             "links": [
               {
                 "intro": "You can check it out",
-                "label": "here",
+                "label": "on GitHub",
                 "href": "https://github.com/Louis-Cagnion/Chatbot"
+              },
+              {
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7451267704898043904/"
               }
             ],
             "media": [
@@ -871,6 +885,14 @@
                 "intro": "You can find this project for free online via",
                 "label": "this link",
                 "href": "https://louis-cagnion.github.io/Heartopia_map_tracking/"
+              },
+              {
+                "label": "on GitHub",
+                "href": "https://github.com/Louis-Cagnion/Heartopia_map_tracking"
+              },
+              {
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7461880309450444800/"
               }
             ],
             "media": [
@@ -918,6 +940,14 @@
                 "intro": "You can check out the site",
                 "label": "here",
                 "href": "https://louis-cagnion.github.io/Devpedia/"
+              },
+              {
+                "label": "on GitHub",
+                "href": "https://github.com/Louis-Cagnion/Devpedia"
+              },
+              {
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7488832742684770304/"
               }
             ],
             "media": [
@@ -952,7 +982,17 @@
                 "html": "My solutions to Codewars exercises, in C and Python. The hardest is a Kyu 1 Skyscraper, the highest level on the site, which I eventually solved in 0.5 s on a 6×6 grid, then in 0.01 s on 7×7 after pruning possibilities straight from the clues. There is also an assembly interpreter written in C and the RoboScript series, a small language to interpret in Python."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "You can find out more",
+                "label": "on GitHub",
+                "href": "https://github.com/Louis-Cagnion/Codewars"
+              },
+              {
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7507201253605572608/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1106,7 +1146,13 @@
                 "html": "My experiment box, where I allow myself anything, especially the most complicated way: three variants of printf recoded from scratch (fprintf, sprintf, asprintf), a solar system modelled in object-oriented C++ that ranks planets by mass, diameter, temperature or gravity, and a few everyday utilities, such as an RGB to Pantone colour converter or a workout tracker."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "You can find out more",
+                "label": "on GitHub",
+                "href": "https://github.com/Louis-Cagnion/Creativity-box"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1138,7 +1184,13 @@
                 ]
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "You can find out more",
+                "label": "on GitHub",
+                "href": "https://github.com/Louis-Cagnion/Games"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1180,7 +1232,13 @@
                 ]
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "You can find out more",
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7531086873532878849/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1227,7 +1285,13 @@
                 "html": "The disk is too big to publish: only its checksum is handed in. Claude Code prepared the command blocks and the verification tests, which I ran in the machine. This distribution then served as the machine for the Little Penguin 1 project."
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "You can find out more",
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7531090657365372929/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
@@ -1298,7 +1362,13 @@
                 ]
               }
             ],
-            "links": [],
+            "links": [
+              {
+                "intro": "You can find out more",
+                "label": "on LinkedIn (in French)",
+                "href": "https://www.linkedin.com/feed/update/urn:li:activity:7534674166751342593/"
+              }
+            ],
             "media": [
               {
                 "type": "image",
