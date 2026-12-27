@@ -5,25 +5,27 @@ Hublot : porthole.css ; .hud et .btn : layout.css.
 */
 
 .featured h2 {
+  margin: 12px 0 4px;
+  font-size: 1.5rem;
   overflow-wrap: break-word;
 }
 
 .featured-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
+  gap: 16px;
 }
 
 .featured .project,
 .featured .heading {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
 }
 
 .featured .project {
-  padding: 16px;
+  padding: 14px;
 }
 
 .featured h3 {
@@ -64,6 +66,7 @@ Hublot : porthole.css ; .hud et .btn : layout.css.
   max-width: 100%;
   min-height: 44px;
   margin-top: auto;
+  padding-block: 9px;
 }
 
 /* Repère de l'accueil : cible de 44 px au doigt. */
@@ -104,54 +107,116 @@ Hublot : porthole.css ; .hud et .btn : layout.css.
 /* ───── Au-dessus de 55em : vedette à gauche, deux petits panneaux empilés à droite ───── */
 @media (min-width: 55.0625em) {
   .featured-list {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto auto;
   }
 
   .featured .project:first-child {
     grid-row: 1 / span 2;
-    padding: 22px;
   }
 
   .featured .project:first-child h3 {
-    font-size: min(1.45rem, 2.4vw);
+    font-size: 1.1rem;
   }
 
-  .featured .project:first-child .summary {
-    font-size: 1.12rem;
+  .featured .summary {
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+}
+
+/* Le bloc tient sur un écran : la capture de la vedette se borne à la hauteur disponible. */
+@media (min-width: 55.0625em) and (min-height: 501px) {
+  .featured .project:first-child .porthole {
+    align-self: center;
+    width: min(100%, max(300px, calc((100vh - 380px) * 1.6)));
   }
 
+  /* Petit panneau : vignette à gauche, texte à droite. */
   .featured .project:not(:first-child) {
-    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 14px;
   }
 
-  /* Petit panneau : vignette et titre côte à côte dès qu'il est assez large. */
-  @container (min-width: 22em) {
-    .featured .heading {
-      flex-direction: row;
-      align-items: center;
-    }
+  .featured .project:not(:first-child) .heading {
+    display: contents;
+  }
 
-    .featured .heading .porthole {
-      flex: 0 0 42%;
-      align-self: center;
-      padding: 7px;
-      border-radius: 20px;
-    }
+  .featured .project:not(:first-child) .porthole {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+    padding: 6px;
+    border-radius: 18px;
+  }
 
-    .featured .heading .glass {
-      border-radius: 12px;
-    }
+  .featured .project:not(:first-child) .glass {
+    border-radius: 12px;
+  }
 
-    .featured .heading h3 {
-      flex: 1 1 0;
-      min-width: 0;
-      font-size: 0.95rem;
-    }
+  .featured .project:not(:first-child) > :not(.heading),
+  .featured .project:not(:first-child) h3 {
+    grid-column: 2;
+  }
 
-    .featured .heading .soon {
-      font-size: 0.8rem;
-    }
+  .featured .project:not(:first-child) h3 {
+    font-size: 0.95rem;
+  }
+
+  .featured .project:not(:first-child) .summary {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .featured .project:not(:first-child) .open {
+    justify-self: start;
+  }
+}
+
+/* ───── Téléphone en portrait : petits panneaux réduits à la vignette, au titre et au
+   bouton ; la vedette garde sa capture entière, sans résumé ───── */
+@media (max-width: 55em) and (min-height: 501px) {
+  .featured .project:not(:first-child) {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: 12px;
+    align-content: start;
+  }
+
+  .featured .project:not(:first-child) .heading {
+    display: contents;
+  }
+
+  .featured .project:not(:first-child) .porthole {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding: 6px;
+    border-radius: 18px;
+  }
+
+  .featured .project:not(:first-child) .glass {
+    border-radius: 12px;
+  }
+
+  .featured .project:not(:first-child) h3 {
+    grid-column: 2;
+    align-self: end;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .featured .project:not(:first-child) .open {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    margin: 0;
+  }
+
+  .featured .summary,
+  .featured .project:not(:first-child) .tags {
+    display: none;
   }
 }
 

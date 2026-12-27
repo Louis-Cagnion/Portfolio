@@ -137,15 +137,8 @@ Les titres, .btn et .hud viennent de css/layout.css. Chargée après lui par ind
 }
 
 /* ───── Dossier du pilote : intitulé à gauche, texte à droite (une colonne à 700 px) ───── */
-.kicker {
-  font: 400 0.85rem var(--mono);
-  color: var(--accent);
-  margin: 80px 0 0;
-  overflow-wrap: anywhere;
-}
-
 .dossier h2 {
-  margin: 6px 0 22px;
+  margin: 48px 0 22px;
   overflow-wrap: anywhere;
 }
 

@@ -51,7 +51,7 @@
     "pitch": "Apprentice Tech Developer at Groupe Tressol-Chabrier, trained at 42 Perpignan. Starting from scratch in 2024, I develop applications, dashboards and data pipelines, from design to production.",
     "ctas": { "projects": "See my projects", "contact": "Contact me" },
     "telemetry": {
-      "title": "Telemetry",
+      "title": "My journey (telemetry)",
       "rows": [
         { "label": "Lift-off", "value": "42 piscine, 2024", "live": false },
         { "label": "42 common core", "value": "Completed in 18 months", "live": false },
@@ -72,7 +72,7 @@
     },
     "dossier": {
       "kicker": "Pilot file",
-      "title": "About me",
+      "title": "Who I am (pilot file)",
       "entries": [
         {
           "label": "Education",

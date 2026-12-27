@@ -1,7 +1,7 @@
-# Arbre : Attractivité (chantier « Clarté de l'accueil » à découper)
+# Arbre : Attractivité (tous les chantiers faits)
 
 Statuts : [ ] à faire, [~] en cours, [x] faite, [v] validée, [!] bloquée
-Prochaine feuille prête : aucune, maquettes de la clarté de l'accueil à découper
+Prochaine feuille prête : aucune
 Moniteur : claude-sonnet-5-6 / high
 
 Constats et décisions de chaque chantier : section « Attractivité » de `todo.md`. Les feuilles des chantiers suivants se découpent à leur tour venu.
@@ -35,7 +35,7 @@ Constats et décisions de chaque chantier : section « Attractivité » de `todo
   - [x] L2 adresse et historique, fiches de projet ; fait par : sonnet/high
   - [x] L3 constellations ; fait par : sonnet/high
   - [x] L4 : relecture, suite complète (3144 réussis, 6 échecs niches connus) et publication sur `main` le 27/12/2026 (`2814075`) ; Louis a choisi « Retour ferme » et `?lang=` dans les liens
-- Clarté de l'accueil
+- [x] Clarté de l'accueil : maquette C choisie par Louis le 27/12/2026 (`docs/design/plan.md`, A5)
 
 ## Faits pour la suite
 - P1 : le repère de `js/sections/home.js` a son écouteur et son observateur vers le dossier, à retargeter à l'intégration.

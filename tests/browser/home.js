@@ -5,7 +5,7 @@
   button.btn[data-go=contact]), aside.hud.telemetry (h3, dl.rows > div > dt + dd)], puis
   a.cue#cue[href="#featured"] avec un span[aria-hidden=true], section#featured, puis
   section.dossier#dossier
-  (p.kicker, h2, dl.hud.dossier-body > div > dt + dd) ; css/home.css chargé ;
+  (h2, dl.hud.dossier-body > div > dt + dd) ; css/home.css chargé ;
 - textes (data/fr.json:31-62, data/en.json) : home.mission, name, pitch, ctas, telemetry.title,
   telemetry.rows[] ({label, value, live}), dossier.kicker, title, entries[] ({label, html}) ;
   une seule dd.live, celle de la ligne live: true ; le repère affiche home.featured.title
@@ -168,7 +168,7 @@ function structureProblems(site) {
     ...(cue?.firstElementChild && cue.firstElementChild.textContent !== ARROW
       ? [`#cue span : ${JSON.stringify(cue.firstElementChild.textContent)} pour ${ARROW}`]
       : []),
-    ...childrenProblems('section.dossier', dossier, ['p.kicker', 'h2', 'dl.hud.dossier-body']),
+    ...childrenProblems('section.dossier', dossier, ['h2', 'dl.hud.dossier-body']),
     ...pairsProblems('dl.dossier-body', body),
   ];
 }
@@ -234,7 +234,6 @@ async function textProblems(site, lang) {
     const label = 'texte de a#cue (home.featured.title)';
     expectEqual(problems, label, cueText(cue), home.featured.title);
   }
-  same('home.dossier.kicker', '#dossier .kicker', home.dossier.kicker);
   same('home.dossier.title', '#dossier h2', home.dossier.title);
   const entries = find(site, '.dossier-body')?.children.length ?? 0;
   const entryCount = home.dossier.entries.length;

@@ -269,7 +269,8 @@ function layoutProblems(site, width) {
     fail('panneaux de droite non empilés');
   if (Math.abs(first.top - star.top) > TOLERANCE)
     fail('premier panneau pas aligné sur le haut de la vedette');
-  if ([first, second].some((b) => b.width >= star.width || b.height >= star.height))
+  // Deux colonnes égales (plan.md, A5) : la vedette l'emporte par sa hauteur.
+  if ([first, second].some((b) => b.width > star.width + TOLERANCE || b.height >= star.height))
     fail('panneaux de droite pas plus petits que la vedette');
   return problems;
 }

@@ -35,7 +35,8 @@ const ERROR_KEYS = [
   'langSwitch',
   'langHint',
 ];
-// Textes imposés, validés par Louis (08/10/2026) ; dossier : surtitre, titre, intitulés.
+// Textes imposés, validés par Louis (08/10/2026, titre du dossier le 27/12/2026) ; dossier :
+// libellé du repère, titre, intitulés.
 const PLAN_TEXTS = {
   fr: {
     unexpected: 'L\'intrication quantique a tenté de se faire avec les particules d\'une ' +
@@ -43,7 +44,7 @@ const PLAN_TEXTS = {
     mission: 'Mission : de la piscine 42 à l\'intelligence artificielle',
     dossier: [
       'Dossier du pilote',
-      'Je me présente',
+      'Qui je suis (dossier du pilote)',
       'Formation',
       'Entraînement continu',
       'Projets passion',
@@ -55,7 +56,7 @@ const PLAN_TEXTS = {
     mission: 'Mission: from the 42 piscine to artificial intelligence',
     dossier: [
       'Pilot file',
-      'About me',
+      'Who I am (pilot file)',
       'Education',
       'Continuous training',
       'Passion projects',
@@ -180,7 +181,7 @@ describe('textes imposés (PLAN_TEXTS)', () => {
       expectText('home.mission', locale(lang).home?.mission, plan.mission);
     });
 
-    test(`${lang} : dossier du pilote (surtitre, titre, intitulés des entrées)`, () => {
+    test(`${lang} : dossier du pilote (libellé du repère, titre, intitulés)`, () => {
       const dossier = locale(lang).home?.dossier ?? {};
       const shown = [
         dossier.kicker,
