@@ -51,7 +51,7 @@
     "pitch": "Apprenti développeur tech au sein du Groupe Tressol-Chabrier, formé à 42 Perpignan. Parti de zéro en 2024, je développe des applications, des tableaux de bord et des pipelines de données, de la conception à la mise en production.",
     "ctas": { "projects": "Voir mes projets", "contact": "Me contacter" },
     "telemetry": {
-      "title": "Télémétrie",
+      "title": "Mon parcours (télémétrie)",
       "rows": [
         { "label": "Décollage", "value": "Piscine 42, 2024", "live": false },
         { "label": "Tronc commun 42", "value": "Terminé en 18 mois", "live": false },
@@ -72,7 +72,7 @@
     },
     "dossier": {
       "kicker": "Dossier du pilote",
-      "title": "Je me présente",
+      "title": "Qui je suis (dossier du pilote)",
       "entries": [
         {
           "label": "Formation",

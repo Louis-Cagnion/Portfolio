@@ -90,10 +90,9 @@ export function mount(root) {
     cueLabel,
     el('span', { 'aria-hidden': 'true' }, ARROW),
   );
-  const kicker = el('p', { class: 'kicker' });
   const title = el('h2', { tabindex: '-1' });
   const entries = el('dl', { class: 'hud dossier-body' });
-  const dossier = el('section', { class: 'dossier', id: 'dossier' }, kicker, title, entries);
+  const dossier = el('section', { class: 'dossier', id: 'dossier' }, title, entries);
   const featured = createFeatured();
   const pilot = { section: dossier, title };
   let target = pilot;
@@ -127,7 +126,6 @@ export function mount(root) {
     toContact.textContent = home.ctas.contact;
     telemetryTitle.textContent = home.telemetry.title;
     rows.replaceChildren(...home.telemetry.rows.map(telemetryRow));
-    kicker.textContent = home.dossier.kicker;
     title.textContent = home.dossier.title;
     entries.replaceChildren(...home.dossier.entries.map(dossierRow));
   };
