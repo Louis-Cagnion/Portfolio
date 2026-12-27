@@ -61,21 +61,16 @@ function placeStars(group, origin, center, size) {
 /**
  * @brief Construit la vue d'ensemble : un groupe SVG par constellation, dans la grille.
  *
- * Aucune dimension d'écran n'est lue : tout est en unités du dessin (la caméra de skills.js
- * cadre ensuite). Les étoiles sont `tabindex="-1"` au repos.
+ * En unités du dessin, sans lire l'écran (la caméra de skills.js cadre) ; étoiles au repos
+ * en `tabindex="-1"`.
  *
- * @param {object} options
- * @param {object[]} options.groups `skills.groups` de la langue affichée
- * @param {object} options.text `skills` de la langue affichée (`explore`)
- * @param {boolean} options.phone grille de téléphone (2 colonnes) plutôt que de bureau
- * @param {boolean} [options.flat] téléphone en paysage bas : 4 colonnes
+ * @param {object} options `groups` (`skills.groups`), `text` (`skills`), `phone` (2 colonnes),
+ *   `flat` facultatif (paysage bas : 4 colonnes)
  *
- * @returns {{ children: SVGElement[], width: number, baseWidth: number, height: number,
- *   scale: number, groups: object[] }} nœuds à placer dans le svg (skillsDefs d'abord),
- *   taille de la grille (`baseWidth` : largeur colonnes jointives), échelle de repos et, par
- *   constellation, `{ id, node, title, center, cell, stars }` :
- *   `cell` est sa cellule `{ x, y, width, height }`, `stars` suit l'ordre du parcours, `{ id,
- *   name, level, x, y, element, body, hit, label }` (`name` complet, jamais lu dans `label`)
+ * @returns {object} `children` (nœuds du svg, skillsDefs d'abord), `width`, `baseWidth`
+ *   (colonnes jointives), `height`, `scale` (repos) et `groups` : par constellation
+ *   `{ id, node, title, center, cell, stars }`, étoiles dans l'ordre du parcours
+ *   `{ id, name, level, x, y, element, body, hit, label }` (`name` complet)
  */
 export function buildOverview({ groups, text, phone, flat }) {
   const grid = gridOf(groups.length, { phone, flat });
