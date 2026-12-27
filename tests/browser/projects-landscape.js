@@ -37,6 +37,7 @@ const SIZES = [
   { width: 667, height: 375 },
 ];
 const PORTRAIT = { width: 390, height: 844 };
+const DESK = { width: 1280, height: 800 };
 const ROTATION_MS = 600; // recadrage observé après le changement de taille
 const PHONE_RATIO = 1.25; // hauteur du système zoomé en largeurs (hors Piscine)
 const LANDSCAPE_TILT = 0.62; // ry / rx des orbites zoomées en paysage, comme au bureau
@@ -222,8 +223,27 @@ async function runRotation() {
   });
 }
 
-/** Joue les quatre cas du paysage de Projets (hors du filtre `widths`). */
+/** Focus sur une planète, fenêtre passée sous 880 px : il va au soleil du même système. */
+async function runResizeFocus() {
+  const ctx = { group: GROUP, section: 'projects', width: DESK.width, lang: 'fr' };
+  const name = 'bureau réduit au téléphone, planète focalisée : focus au soleil du système';
+  await test(ctx, name, async () => {
+    const { site, text, system } = await openZoomed(DESK, 0);
+    try {
+      planetOf(site, system.projects[0]).focus();
+      site.frame.style.width = `${PORTRAIT.width}px`;
+      await sleep(ROTATION_MS);
+      if (site.doc.activeElement === sunOf(site, text, system)) return [];
+      return [`focus sur ${describe(site.doc.activeElement)}`];
+    } finally {
+      site.close();
+    }
+  });
+}
+
+/** Joue les cinq cas du paysage de Projets (hors du filtre `widths`). */
 export async function runProjectsLandscape() {
+  await runResizeFocus();
   await runRotation();
   for (const size of SIZES) {
     await runLandscape(size);

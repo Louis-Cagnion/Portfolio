@@ -388,10 +388,19 @@ export function mount(root) {
     });
   };
 
+  /** Rang du système dont le soleil ou une planète a le focus, -1 sinon. */
+  const focusedSystem = () => {
+    const { activeElement } = document;
+    const sun = state.built?.systems.find((system) => system.sun === activeElement);
+    const planet = state.built?.planets.find((each) => each.nodes.g === activeElement);
+    return sun?.index ?? planet?.systemIndex ?? -1;
+  };
+
   /** Construit le plan (nœuds neufs, zoom remis au repos) depuis les données affichées. */
   const build = () => {
     const { projects, view } = state;
     state.phone = narrow.matches;
+    const focused = focusedSystem();
     const built = buildSystems(projects.systems, projects, {
       phone: state.phone,
       width: parts.plan.clientWidth,
@@ -406,6 +415,8 @@ export function mount(root) {
     Object.assign(view, restView(built.width, built.unit));
     wire(built);
     fit();
+    // Les nœuds sont neufs : le focus clavier ne tombe pas sur la page
+    built.systems[focused]?.sun.focus({ preventScroll: true });
   };
 
   /** Refait les textes des systèmes, des planètes et de la liste sans toucher aux nœuds. */
