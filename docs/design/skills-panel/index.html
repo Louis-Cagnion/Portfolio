@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panneau abaissé pendant un saut</title>
+    <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../css/tokens.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: var(--void);
+            color: var(--text);
+            font: 400 15px/1.5 var(--sans);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+        }
+
+        iframe {
+            display: block;
+            border: 1px solid var(--accent-edge);
+            border-radius: 24px;
+        }
+
+        aside {
+            max-width: 22em;
+        }
+
+        a {
+            color: var(--accent);
+        }
+    </style>
+    <script type="module">
+        import { install } from './panel.js';
+
+        const SIZES = { 320: 640, 390: 844, 430: 932 };
+        const WAIT_MS = 15000;
+
+        const asked = new URLSearchParams(location.search).get('w');
+        const width = Object.hasOwn(SIZES, asked) ? Number(asked) : 390;
+        const frame = document.querySelector('iframe');
+        frame.width = width;
+        frame.height = SIZES[width];
+        /* Le téléphone entier tient dans la fenêtre de l'ordinateur. */
+        const scale = Math.min(1, (innerHeight - 24) / SIZES[width]);
+        frame.style.zoom = scale;
+        const status = document.querySelector('[role="status"]');
+
+        /* Constellation « Langages » déployée : sept étoiles, les plus longues rangées. */
+        const ready = (site) => site.document.querySelector('#skillsLayout.focus .chips button');
+
+        const mount = async () => {
+            const site = frame.contentWindow;
+            const start = performance.now();
+            while (!ready(site)) {
+                if (performance.now() - start > WAIT_MS) throw new Error('site non chargé');
+                await new Promise((resolve) => setTimeout(resolve, 50));
+            }
+            install(site);
+            status.textContent = 'Touche une puce, une étoile ou une flèche dans le téléphone.';
+        };
+
+        frame.addEventListener('load', () => mount().catch((error) => {
+            status.textContent = `Maquette non affichée : ${error.message}`;
+            console.error(error);
+        }));
+        frame.src = '../../../index.html#skills/languages';
+    </script>
+</head>
+<body>
+    <iframe title="Portfolio sur téléphone"></iframe>
+    <aside>
+        <h1>Panneau abaissé</h1>
+        <p role="status">Chargement…</p>
+        <p>
+            Pendant le saut, le panneau descend au-dessus de la barre d'onglets (titre et deux
+            rangées de puces), puis remonte dès l'arrivée.
+        </p>
+        <p>
+            Largeur : <a href="?w=320">320</a>, <a href="?w=390">390</a>,
+            <a href="?w=430">430</a>.
+        </p>
+    </aside>
+</body>
+</html>
