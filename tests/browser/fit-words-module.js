@@ -297,6 +297,24 @@ function measureCases() {
       },
     },
     {
+      /* La mesure met chaque texte sur une ligne : le conteneur défilant ne doit pas
+      raccourcir entre-temps, le navigateur ramènerait son défilement en haut. */
+      name: 'mesure de paragraphes : le défilement de leur conteneur ne bouge pas',
+      width: 160,
+      text: 'mot court '.repeat(40),
+      run: ({ box, p }) => {
+        // Plus haute que les trois textes mis chacun sur une ligne : rien n'y dépasserait
+        box.style.cssText += ';height:300px;overflow:auto';
+        const others = [p.cloneNode(true), p.cloneNode(true)];
+        box.append(...others);
+        box.scrollTop = 150;
+        const before = box.scrollTop;
+        fitWords([p, ...others]);
+        return box.scrollTop === before
+          ? [] : [`scrollTop ${box.scrollTop} au lieu de ${before}`];
+      },
+    },
+    {
       name: 'élément masqué : laissé tel quel',
       width: 100,
       text: LONG_WORD,

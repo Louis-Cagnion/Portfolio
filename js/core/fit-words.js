@@ -18,7 +18,8 @@ const FLOWLESS = ['inline', 'contents']; // sans boîte propre : la place est ce
 /* Px laissés libres par un plafond : la largeur d'un mot ne suit pas exactement sa taille
 (arrondis du rendu, 0,2 px mesurés sur « piscine, » en IBM Plex Mono). */
 export const FIT_MARGIN_PX = 0.5;
-const SAVED = ['overflow-wrap', 'white-space']; // styles en ligne posés le temps des mesures
+// Styles en ligne posés le temps des mesures
+const SAVED = ['overflow-wrap', 'white-space', 'min-height'];
 /* Tours de mesure d'un appel : plafonner un texte peut changer la place d'un voisin. */
 export const MAX_ROUNDS = 3;
 /* Retours d'un élément à une mise en page déjà vue tant que son texte, la fenêtre et les
@@ -304,7 +305,8 @@ function trackReturns(el, record) {
  * ajusté au contenu), la place lue est celle que lui laisse la page. Le plus long morceau
  * (classé au canvas) est ensuite remesuré dans la page en `white-space: nowrap`, sur une
  * seule ligne : crénage et arrondis du rendu dépassent parfois le canvas de quelques
- * dixièmes de px. Les éléments qui ont épuisé MAX_REFITS retours gardent leur taille.
+ * dixièmes de px. Les éléments qui ont épuisé MAX_REFITS retours gardent leur taille. Chacun
+ * garde aussi sa hauteur : une page raccourcie ramènerait son défilement en haut.
  *
  * @param {HTMLElement[]} stale éléments périmés, affichés
  */
@@ -316,10 +318,12 @@ function refit(stale) {
     return { el, record: last?.input === input ? last : fresh };
   });
   const open = entries.filter(({ record }) => record.refits < MAX_REFITS);
+  for (const entry of open) entry.height = entry.el.offsetHeight;
   for (const entry of open) {
     entry.saved = SAVED.map((name) => entry.el.style.getPropertyValue(name));
     entry.el.style.removeProperty('font-size');
     entry.el.style.overflowWrap = 'anywhere';
+    entry.el.style.minHeight = `${entry.height}px`;
   }
   for (const entry of open) {
     entry.natural = parseFloat(getComputedStyle(entry.el).fontSize);

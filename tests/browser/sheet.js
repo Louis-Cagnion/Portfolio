@@ -16,9 +16,8 @@ checklist §2 Liens en ligne, checklist §7, Échap à fiche dialog) :
   rendu à `origin`, sinon à la planète du projet (`.planet[aria-label]` égal au titre, dans
   #projects), sinon au h2 de #projects (tabindex="-1") ; mouvement réduit (matchMedia
   bouchonné, voir warp.js) : ouverture et fermeture immédiates.
-Fixtures du banc dans #projects (en plus des vraies planètes) : un bouton d'origine et deux
-`svg g.planet[role=button][tabindex=0][aria-label]` (un autre projet, puis le projet) ;
-les replis du focus sont dans sheet-focus.js. */
+Fixtures ajoutées à #projects : un bouton d'origine et deux `g.planet` focalisables (un autre
+projet, puis le projet) ; les replis du focus sont dans sheet-focus.js. */
 import {
   ROOT,
   bounded,
@@ -516,7 +515,7 @@ async function updateTest(ctx, site, views) {
     site, async (ctl, p) => {
       await switchTo(site, 'en');
       try {
-        const { origin } = addFixtures(site, views.fr);
+        const { origin } = addFixtures(site, views.fr, { planet: false });
         ctl.open(views.fr, origin);
         await rest(site);
         const link = tabbables(site).find((el) => el.localName === 'a');
@@ -528,8 +527,9 @@ async function updateTest(ctx, site, views) {
         await rest(site);
         const problems = [...renderedProblems(site, views.en)];
         if (scrolled <= 0) problems.push('la fiche ne défile pas (texte le plus long)');
-        if (!near(p.sheet.scrollTop, scrolled, 1))
-          problems.push(`scrollTop ${p.sheet.scrollTop} au lieu de ${scrolled}`);
+        const kept = Math.min(scrolled, p.sheet.scrollHeight - p.sheet.clientHeight);
+        if (!near(p.sheet.scrollTop, kept, 1))
+          problems.push(`scrollTop ${p.sheet.scrollTop} au lieu de ${kept}`);
         if (site.doc.activeElement !== link) problems.push(`focus sur ${focusText(site)}`);
         if (!ctl.isOpen()) problems.push('isOpen() faux après update()');
         return [...problems, ...await noForeignText(site, 'en')];
